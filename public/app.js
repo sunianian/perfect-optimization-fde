@@ -186,7 +186,9 @@ function renderWire(state) {
     parts.push(state.game.rentDays > 0 ? `房租倒计时 ${state.game.rentDays} 天` : "房租今天到期");
   }
   if ((t.eventsObserved ?? 0) > 0) parts.push(`事件利用 ${t.eventsUsed}/${t.eventsObserved}`);
-  parts.push("当然，选择权在您。");
+  parts.push(finite(state.game?.rentDays) && state.game.rentDays === 0
+    ? "房东不认‘我昨天赚得还行’。"
+    : "选择权在你，账本在我这儿。");
   const text = ` ${parts.join("  ◆  ")} `;
   if (text === lastWireText) return;
   lastWireText = text;
@@ -199,7 +201,7 @@ function renderVerdict(state) {
   const t = state.totals || {};
   const days = state.days || [];
   if (!days.length) {
-    el.innerHTML = "还没有营业日结账。今晚的决定只能您自己来——这很危险。";
+    el.innerHTML = "还没开张。今晚的每个烂主意都得你自己拿，想想都危险。";
     return;
   }
   const last = days[days.length - 1];
@@ -213,12 +215,14 @@ function renderVerdict(state) {
     `第 ${last.day} 夜，账上净增 <b>${escapeHtml(fmtSigned(last.profit, last.basis === "wealth-delta"))}</b>${suffix}。`,
   ];
   if ((t.decisions ?? 0) > 0) {
-    parts.push(`小蛛已替您处理 <b>${fmtInt(t.decisions)}</b> 个决策，约省 <b>${escapeHtml(fmtDuration(t.savedSeconds))}</b>。`);
+    parts.push(`小蛛替你动了 <b>${fmtInt(t.decisions)}</b> 次脑子，省下约 <b>${escapeHtml(fmtDuration(t.savedSeconds))}</b>。这时间归你，别又拿来犹豫。`);
   }
   if (finite(state.game?.rentDays)) {
-    parts.push(state.game.rentDays > 0 ? `距交租还有 <b>${fmtInt(state.game.rentDays)}</b> 天。` : "今天交租。");
+    parts.push(state.game.rentDays > 0
+      ? `离交租还有 <b>${fmtInt(state.game.rentDays)}</b> 天，够你继续装作忘了。`
+      : "今天交租，房东只认钱。");
   }
-  parts.push("您只需继续签字。");
+  parts.push("字还得你签。店名义上是你的。");
   el.innerHTML = parts.join("");
 }
 
@@ -482,7 +486,7 @@ function renderPulse(state) {
         return `<article class="customer-card" style="--fc:${color}">
           <div class="customer-top">
             <span class="customer-name">${escapeHtml(c.name)}</span>
-            <span class="customer-faction">${escapeHtml(faction?.name || c.factionId || "未知派系")}</span>
+            <span class="customer-faction">${escapeHtml(faction?.name || c.factionName || c.factionId || "未知派系")}</span>
             ${c.wanted ? '<span class="customer-tag">通缉</span>' : ""}${c.isAug ? '<span class="customer-tag">改造体</span>' : ""}
             <span class="customer-pill ${escapeHtml(outcome)}">${escapeHtml(outcomeLabel)}</span>
           </div>

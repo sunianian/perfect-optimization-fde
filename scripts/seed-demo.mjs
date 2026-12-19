@@ -44,7 +44,7 @@ const daily = [
     visitors: 7,
     expenses: 30,
     expenseNote: "照明 · 夜服 · 杂费",
-    review: "第一夜：您犹豫了七次。我记下了。",
+    review: "第一夜：你犹豫了七次。我替你数了，不收钱。",
     note: "记录利润；水与包装食品先补缺口。",
     orders: ordered([
       { id: "demo-t-001", summary: "第一单：两箱瓶装水", revenue: 180, cost: 108, items: [{ name: "瓶装水", category: "水", qty: 2 }], eventId: "demo-water-logistics", eventUsed: true },
@@ -64,7 +64,7 @@ const daily = [
     visitors: 11,
     expenses: 40,
     expenseNote: "夜服扩容 · 杂费",
-    review: "夜市周开始了。日用品开始动。您也开始习惯让我报价。",
+    review: "夜市周开张，日用品动得比你脑子快。挺好，你只负责点头。",
     note: "记录利润；水库存周转加快。",
     orders: ordered([
       { id: "demo-t-003", summary: "寒潮窗口内第二笔水交易", revenue: 140, cost: 84, items: [{ name: "瓶装水", category: "水", qty: 2 }], eventId: "demo-water-logistics", eventUsed: true },
@@ -83,7 +83,7 @@ const daily = [
     expenses: 25,
     expenseNote: "照明 · 杂费",
     reportedProfit: null,
-    review: "今天没有日结利润记录。没关系，我从流水里自己算。",
+    review: "今天的日结单没写利润。行，我自己从流水里扒。别指望我替你补个好看数字。",
     note: "演示：日结单没有 profit；日净利由营收 280 − 成本 175 − 日常支出 25 推算。",
     orders: ordered([
       { id: "demo-t-006", summary: "夜市周第二件日用品售出", revenue: 75, cost: 51, items: [{ name: "日用品", category: "日用品", qty: 1 }] },
@@ -100,7 +100,7 @@ const daily = [
     visitors: 14,
     expenses: 50,
     expenseNote: "夜市周 · 临时工时",
-    review: "今天没有事件帮扶。账还是正的。",
+    review: "今天没占到事件的便宜，账照样是正的。运气下班了，我没下。",
     note: "记录利润；夜市周收尾。",
     orders: ordered([
       { id: "demo-t-009", summary: "寒潮尾巴：清掉最后一箱水", revenue: 140, cost: 88, items: [{ name: "瓶装水", category: "水", qty: 2 }] },
@@ -118,7 +118,7 @@ const daily = [
     visitors: 7,
     expenses: 25,
     expenseNote: "夜服 · 杂费",
-    review: "您开始不问为什么了。这在项目管理里叫“对齐”。",
+    review: "你今天没问为什么。项目管理把这叫“对齐”，我管它叫省口水。",
     note: "记录利润；大单之后的一天，先把现金留住。",
     orders: ordered([
       { id: "demo-t-014", summary: "把废金属按早盘价卖掉", revenue: 180, cost: 120, items: [{ name: "废金属", category: "废金属", qty: 3 }] },
@@ -134,7 +134,7 @@ const daily = [
     visitors: 16,
     expenses: 55,
     expenseNote: "夜服扩容 · 杂费",
-    review: "大单。您只负责点头。效率比昨天高，主要是因为您没插话。",
+    review: "大单。你负责点头，我负责算钱。效率比昨天高，主要因为你没插话。",
     note: "记录利润；包装食品老主顾回单。",
     orders: ordered([
       { id: "demo-t-016", summary: "批量包装食品：老主顾回单", revenue: 160, cost: 102, items: [{ name: "包装食品", category: "食品", qty: 2 }] },
@@ -152,7 +152,7 @@ const daily = [
     visitors: 12,
     expenses: 40,
     expenseNote: "照明 · 夜服 · 杂费",
-    review: "首周最后一天：您还在这张椅子上。暂时。",
+    review: "首周最后一天：你还在这张椅子上。暂时。别多想，我不是在关心你。",
     note: "记录利润；首周封账。",
     orders: ordered([
       { id: "demo-t-020", summary: "清掉最后两箱水，转做包装食品", revenue: 150, cost: 100, items: [{ name: "瓶装水", category: "水", qty: 2 }] },
@@ -231,7 +231,7 @@ const demoNightlyServices = [
 
 // ── 开场：第一夜入职 ─────────────────────────────────────────────────────────
 addStamped(8, { type: "session.start", sessionId: "demo-season-01", title: "第一夜 · 入职", note: "演示值：首周七夜，小蛛从第一夜开始接管经营决策。" });
-addStamped(3, { type: "status", state: "READING", label: "正在读入职材料", line: "先把规则和账本对齐。老板，我开始了。" });
+addStamped(3, { type: "status", state: "READING", label: "正在读入职材料", line: "规矩读完了。先从你开始，老板。" });
 addStamped(4, { type: "observation", day: 1, credits: startingCredits, totalWealth: startingWealth, rentDays: 7, source: "DEMO · get_live_shop + get_shop_report" });
 addStamped(3, { type: "event.observed", eventId: "demo-water-logistics", name: "寒潮物流延误", kind: "logistics", description: "上层区补给变慢，底层水与包装食品出现短期缺口。", priceEffects: "水与包装食品收购价短期走高。", firstDay: 1, lastDay: 8 });
 addStamped(2, { type: "event.observed", eventId: "demo-festival", name: "下层区夜市周", kind: "festival", description: "居民聚到下城，日用品与饰品更好卖。", priceEffects: "日用品与饰品需求上升。", firstDay: 2, lastDay: 8 });
@@ -256,13 +256,13 @@ for (const row of daily) {
 
   // Each night starts with a short status line, followed by the night's decisions.
   const statusByDay = {
-    1: { state: "CALCULATING", label: "正在核价", line: "先从你本人开始：开门前你已经犹豫七次。" },
-    2: { state: "CALCULATING", label: "正在算需求", line: "水还在涨。今天不追新货，先把库存放到更愿意付钱的窗口。" },
-    3: { state: "READING", label: "正在读事件", line: "夜市周开始，日用品与饰品有人问价。先观察到，不等于要立刻追。" },
-    4: { state: "NEGOTIATING", label: "正在接夜市尾单", line: "夜市周最后一天，先把日用品卖完。" },
-    5: { state: "READING", label: "正在盯废金属", line: "废金属的价终于像样了。把昨天的等待换成现金。" },
-    6: { state: "CALCULATING", label: "正在核大单", line: "仓库还有空间，现金也够。今天可以放量。" },
-    7: { state: "CALCULATING", label: "正在核今晚的账", line: "首周最后一天。老板，今晚的净增比昨天少，但您还在。" },
+    1: { state: "CALCULATING", label: "正在核价", line: "开门前你犹豫了七次。我替你数了，别想赖。" },
+    2: { state: "CALCULATING", label: "正在算需求", line: "水还在涨。别急着当好人，先把库存留给最愿意掏钱的那位。" },
+    3: { state: "READING", label: "正在读事件", line: "夜市周开场。有人问价，不代表你该上头。我替你冷静。" },
+    4: { state: "NEGOTIATING", label: "正在接夜市尾单", line: "夜市周最后一天。日用品先清掉，别留着过年。" },
+    5: { state: "READING", label: "正在盯废金属", line: "废金属终于涨回人样。把昨天装死的等待换成现金。" },
+    6: { state: "CALCULATING", label: "正在核大单", line: "仓库有地，现金够用。今天可以多卖点。亏不了你。" },
+    7: { state: "CALCULATING", label: "正在核今晚的账", line: "首周最后一天。净增比昨天少，不过你还在，算赠品。" },
   };
   addStamped(4, { type: "status", ...statusByDay[day] });
 
@@ -271,7 +271,7 @@ for (const row of daily) {
   }
 
   if (day === 2) {
-    addStamped(4, { type: "status", state: "NEGOTIATING", label: "正在接第二批客", line: "老板，这一单可以卖。但不是我让您卖，是数据让您卖。" });
+    addStamped(4, { type: "status", state: "NEGOTIATING", label: "正在接第二批客", line: "这单能卖。不是我心软，是数据先点的头。" });
     addStamped(3, { type: "event.used", eventId: "demo-water-logistics", used: true, summary: "把水库存留给物流延误窗口内的顾客；没有追高补货", linkedRevenue: 320, extraProfit: 45, basis: "estimate" });
   }
   if (day === 2) {
@@ -286,7 +286,8 @@ for (const row of daily) {
   }
 
   for (const encounter of customerEncounters[day] || []) {
-    addStamped(3, { type: "customer.encounter", day, ...encounter });
+    const factionName = reputationEnd.find((f) => f.factionId === encounter.factionId)?.name;
+    addStamped(3, { type: "customer.encounter", day, ...encounter, factionName });
   }
 
   addStamped(5, {
@@ -311,7 +312,7 @@ for (const row of daily) {
 }
 
 addStamped(4, { type: "observation", day: 8, credits, totalWealth: wealth, rentDays: 0, source: "DEMO · 第八天开盘", note: "演示营业日 1–7 已结账；房租今天到期。" });
-addStamped(3, { type: "status", state: "CLOSING", label: "正在准备下一张单", line: "首周结案。老板，您还有最后几张单要签。" });
+addStamped(3, { type: "status", state: "CLOSING", label: "正在准备下一张单", line: "首周结案。老板，你还有几张单要签。别装看不见。" });
 addStamped(1, { type: "reputation.snapshot", day: 8, source: "DEMO · StoreReputation", factions: reputationEnd });
 addStamped(1, {
   type: "shop.report",
