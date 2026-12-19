@@ -4,6 +4,8 @@
 
 《完美优化》直播间背后的 **FDE-07 执行控制台**：一个无需构建工具的本地 Node Web 服务，包含实时 Dashboard、OBS 人物叠加层、MCP 透明代理、规则速查和 GitHub Pages 静态快照。
 
+第三位常驻角色、前代 FDE-00「老浣」的设定见 [老浣角色卡](reference/完美优化-老浣角色卡.md)。
+
 **公共快照（演示数据）**：<https://sunianian.github.io/perfect-optimization-fde/>
 
 > GitHub Pages 是静态快照：任何人可以随时打开，但**不会自动实时刷新**。实时版由本机 `npm start` 提供。
