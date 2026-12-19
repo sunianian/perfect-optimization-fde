@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-19T10:00:37.327Z",
+  "generatedAt": "2026-12-19T10:11:35.120Z",
   "demo": true,
   "active": true,
   "sessionStartedAt": "2026-12-19T07:15:29.199Z",
@@ -28,9 +28,9 @@
     "default": 45
   },
   "baselineNote": "人工基线是用于估算的默认假设，不是实测值；请按你自己的操作速度调整。",
-  "staleSeconds": 68,
+  "staleSeconds": 726,
   "staleAfterSeconds": 180,
-  "isStale": false,
+  "isStale": true,
   "totals": {
     "decisions": 12,
     "timedDecisions": 12,

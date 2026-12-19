@@ -4,7 +4,7 @@
 
 《完美优化》直播间背后的 **FDE-07 执行控制台**：一个无需构建工具的本地 Node Web 服务，包含实时 Dashboard、OBS 人物叠加层、MCP 透明代理、规则速查和 GitHub Pages 静态快照。
 
-第三位常驻角色、前代 FDE-00「老浣」的设定见 [老浣角色卡](reference/完美优化-老浣角色卡.md)。
+FDE-07 的官方黑蜘蛛形象见 [FDE-07 黑蜘蛛角色卡](reference/完美优化-FDE-07角色卡.md)；第三位常驻角色、前代 FDE-00「老浣」的设定见 [老浣角色卡](reference/完美优化-老浣角色卡.md)。
 
 **公共快照（演示数据）**：<https://sunianian.github.io/perfect-optimization-fde/>
 
@@ -16,7 +16,7 @@
 ## 它现在能做什么
 
 - **实时 Dashboard**：现金、总资产、营业日净增、事件雷达、优化提案、FDE 行动时间线。
-- **OBS 人物叠加层**：一个真正的 FDE-07 人物形象（原创 SVG）——画面 470px 宽、透明底，包含当前忙什么、AI 角色配音标识和三格实时摘要。
+- **OBS 人物叠加层**：一个真正的 FDE-07 人物形象——老板设计的**黑蜘蛛透明立绘**（圆护目镜、旧保温罐、贴满补丁的行李箱、八条腿）。画面 470px 宽、透明底，包含当前忙什么、AI 角色配音标识和三格实时摘要。
 - **真实数据通道**：`scripts/mcp-proxy.mjs` 透明包着 `probably-stolen-mcp`，不改工具协议；工具调用、`get_live_shop` 的日/现金、`get_shop_report` 的 `totalWealth` 与 `reportEvents` 会自动进入事件账本。
 - **可审计的指标**：所有汇总都从 `data/events.jsonl` 推导，原始事件保留。省时、资产差、事件关联收入、额外收益分开标注，不混成一张“AI 战绩”。
 - **规则速查**：本地可搜索官方模组指南、MCP 实玩指南、工具说明和整理速查（`/api/rules/search?q=`）。网页右下角也直接可查。
@@ -166,7 +166,7 @@ node scripts/fde-ingest.mjs '{"type":"proposal","proposalId":"p-001","title":"�
 
 `overlay.html` 的字体和边框都按深色游戏画面设计；它显示的是：
 
-- 角色形象（原创 SVG，不是游戏内实体 NPC——这是 OBS 浏览器叠层）
+- 角色形象（老板设计的黑蜘蛛透明立绘，不是游戏内实体 NPC——这是 OBS 浏览器叠层）
 - `AI 角色配音` 固定标识
 - 当前状态与口语（来自 `status.line`）
 - 省时（估）/ 营业日净增 / 事件利用
@@ -212,7 +212,7 @@ fde-console/
 ├─ public/
 │  ├─ index.html / style.css / app.js       # Dashboard
 │  ├─ overlay.html / overlay.css / overlay.js # OBS 人物叠加层
-│  └─ assets/fde-07.svg       # 原创 FDE-07 人物形象
+│  └─ assets/fde-07.webp      # 老板设计的 FDE-07 黑蜘蛛立绘
 ├─ lib/
 │  ├─ metrics.mjs             # 所有指标由事件重新推导
 │  ├─ store.mjs               # JSONL 事件账本
@@ -240,7 +240,8 @@ npm test
 
 ## 许可与来源
 
-- 本目录的代码/文案/人物形象：MIT（见 `LICENSE`）。
+- 本目录的代码/文案：MIT（见 `LICENSE`）。
+- FDE-07 黑蜘蛛立绘、老浣小浣熊立绘由老板提供，不属于 MIT 授权范围；未经老板许可不要单独再分发。
 - 游戏《Probably Stolen》及其资产的版权属于原权利人。
 - `probably-stolen-mcp` 是 ctsquire 的 MIT 开源项目；本控制台不捆绑其代码，仅在运行时通过本地 stdio 调用。
 - 官方模组指南与 MCP 说明只在本地作为规则资料加载，不随公共仓库重新分发。

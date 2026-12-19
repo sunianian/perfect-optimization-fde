@@ -35,11 +35,11 @@ body.preview {
 .ai-tag { color: var(--amber); }
 .serial { color: var(--cyan); }
 .portrait-panel {
-  position: relative; height: 377px; margin: 10px 10px 0; overflow: hidden;
+  position: relative; height: 396px; margin: 10px 10px 0; overflow: hidden;
   border: 1px solid rgba(241,238,230,.18);
-  background: linear-gradient(145deg, #f1f3ef, #cfdcdc 50%, #8faeae);
+  background: radial-gradient(ellipse at 52% 40%, #f4f7f1 0%, #cad9d5 55%, #7f9e9d 100%);
 }
-.portrait-panel img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 24%; display: block; }
+.portrait-panel img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 50%; display: block; padding: 9px 10px 0; filter: drop-shadow(0 16px 18px rgba(3,12,19,.28)); }
 .scan {
   position: absolute; z-index: 2; left: 0; right: 0; height: 32px; top: -35px;
   background: linear-gradient(to bottom, transparent, rgba(118,216,211,.25), transparent);
