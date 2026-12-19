@@ -60,3 +60,14 @@ test('no recorded values stay null instead of being invented', () => {
   assert.equal(state.totals.eventsObserved, 0);
   assert.equal(state.counts.rawEvents, 0);
 });
+
+test('a later partial observation keeps earlier day, credits and rent fields', () => {
+  const state = deriveState([
+    { type: 'observation', day: 3, credits: 512, daysUntilRent: 5, ts: ts(1) },
+    { type: 'observation', totalWealth: 1170, ts: ts(2) },
+  ]);
+  assert.equal(state.game.day, 3);
+  assert.equal(state.game.credits, 512);
+  assert.equal(state.game.rentDays, 5);
+  assert.equal(state.game.totalWealth, 1170);
+});
