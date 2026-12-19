@@ -18,6 +18,7 @@
 - **真实数据通道**：`scripts/mcp-proxy.mjs` 透明包着 `probably-stolen-mcp`，不改工具协议；工具调用、`get_live_shop` 的日/现金、`get_shop_report` 的 `totalWealth` 与 `reportEvents` 会自动进入事件账本。
 - **可审计的指标**：所有汇总都从 `data/events.jsonl` 推导，原始事件保留。省时、资产差、事件关联收入、额外收益分开标注，不混成一张“AI 战绩”。
 - **规则速查**：本地可搜索官方模组指南、MCP 实玩指南、工具说明和整理速查（`/api/rules/search?q=`）。网页右下角也直接可查。
+- **FDE 可调用规则 CLI**：`node scripts/rules-query.mjs "罚款 被捕 条件"` 直接返回带来源章节的规则片段，无需 web 服务。
 - **公共页面**：`npm run build:pages` 生成 `docs/`，由 GitHub Pages 托管；页面会读取 `data.json` 静态快照并标注最后更新时间。
 
 ### 当前边界（必须先说清楚）
@@ -218,6 +219,7 @@ fde-console/
 │  ├─ seed-demo.mjs           # DEMO 三日账本（41 条事件）
 │  ├─ reset-data.mjs
 │  ├─ fde-ingest.mjs          # 记录高层事件
+│  ├─ rules-query.mjs         # 规则速查 CLI
 │  ├─ mcp-proxy.mjs           # DSH ↔ probably-stolen-mcp 透明代理
 │  └─ build-pages.mjs         # 构建静态 docs/
 ├─ knowledge/rules-digest.md  # 规则速查
