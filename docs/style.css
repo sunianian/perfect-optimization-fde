@@ -192,6 +192,26 @@ button, input { font: inherit; }
 .method-body code { color: var(--cyan); font: 11px var(--mono); }
 .method-body em { color: var(--amber); font-style: normal; }
 
+.retiree-card {
+  display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 26px; align-items: center;
+  position: relative; overflow: hidden; margin-top: 18px; padding: 14px 28px 0 16px;
+  border: 1px solid rgba(127,169,196,.3); border-radius: 4px; scroll-margin-top: 20px;
+  background: linear-gradient(110deg, #10252d 0%, #0b1c23 56%, #101d20 100%);
+}
+.retiree-card::after {
+  content: "FDE-00"; position: absolute; right: 22px; bottom: -14px;
+  color: rgba(127,169,196,.065); font: 700 96px/1 var(--mono); letter-spacing: .05em; pointer-events: none;
+}
+.retiree-art { position: relative; z-index: 1; align-self: end; }
+.retiree-art img { display: block; width: 100%; height: auto; filter: drop-shadow(0 16px 22px rgba(0,0,0,.36)); }
+.retiree-copy { position: relative; z-index: 1; padding: 14px 0; }
+.retiree-copy .kicker { color: var(--muted); letter-spacing: .14em; }
+.retiree-title { display: flex; align-items: baseline; gap: 13px; margin: 4px 0 2px; }
+.retiree-title h2 { margin: 0; color: var(--paper); font: 700 clamp(30px, 4vw, 50px)/1.15 var(--serif); letter-spacing: .08em; }
+.retiree-title span { color: var(--cyan); font: 11px/1 var(--mono); letter-spacing: .1em; }
+.retiree-role { margin: 4px 0 14px; color: var(--muted); font-size: 12px; letter-spacing: .04em; }
+.retiree-copy blockquote { margin: 0 0 12px; padding-left: 14px; border-left: 2px solid #7fa9c4; color: var(--paper-2); font: 600 clamp(18px, 2vw, 25px)/1.45 var(--serif); }
+.retiree-note { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
 .douyin-follow {
   display: flex; justify-content: space-between; align-items: center; gap: 28px;
   position: relative; overflow: hidden; margin-top: 18px; padding: 24px 30px 24px 34px;
@@ -236,8 +256,18 @@ button, input { font: inherit; }
   .portrait-wrap { height: 370px; }
   .brand h1 span { display: block; margin: 4px 0 0; }
   .kpi-value { font-size: 30px; }
+  .retiree-card { grid-template-columns: 150px minmax(0, 1fr); gap: 14px; padding: 10px 14px 0 8px; }
+  .retiree-copy { padding: 12px 0; }
+  .retiree-title h2 { font-size: 30px; }
+  .retiree-role { margin-bottom: 8px; }
+  .retiree-copy blockquote { font-size: 17px; }
+  .retiree-note { font-size: 11px; }
   .douyin-follow { flex-direction: column; align-items: flex-start; gap: 18px; padding: 22px; }
   .douyin-follow::after { display: none; }
   .douyin-qr { width: 175px; transform: none; }
   .footer { flex-direction: column; gap: 4px; }
+}
+@media (max-width: 540px) {
+  .retiree-card { grid-template-columns: 1fr; }
+  .retiree-art { max-width: 190px; margin: 0 auto; }
 }
