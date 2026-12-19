@@ -1,3 +1,235 @@
-# perfect-optimization-fde
+# 完美优化 · FDE-07 执行层
 
-Initializing repository...
+> 它没有背叛你。它只是完成了 KPI。
+
+《完美优化》直播间背后的 **FDE-07 执行控制台**：一个无需构建工具的本地 Node Web 服务，包含实时 Dashboard、OBS 人物叠加层、MCP 透明代理、规则速查和 GitHub Pages 静态快照。
+
+**公共快照（演示数据）**：<https://sunianian.github.io/perfect-optimization-fde/>
+
+> GitHub Pages 是静态快照：任何人可以随时打开，但**不会自动实时刷新**。实时版由本机 `npm start` 提供。
+> 当前公共页面里的数字和“寒潮物流延误”等事件全部是 **DEMO 演示数据**，不是游戏真实战绩。
+
+![FDE-07 控制台预览](screenshots/dashboard-preview-cropped.webp)
+
+## 它现在能做什么
+
+- **实时 Dashboard**：现金、总资产、营业日净增、事件雷达、优化提案、FDE 行动时间线。
+- **OBS 人物叠加层**：一个真正的 FDE-07 人物形象（原创 SVG）——画面 470px 宽、透明底，包含当前忙什么、AI 角色配音标识和三格实时摘要。
+- **真实数据通道**：`scripts/mcp-proxy.mjs` 透明包着 `probably-stolen-mcp`，不改工具协议；工具调用、`get_live_shop` 的日/现金、`get_shop_report` 的 `totalWealth` 与 `reportEvents` 会自动进入事件账本。
+- **可审计的指标**：所有汇总都从 `data/events.jsonl` 推导，原始事件保留。省时、资产差、事件关联收入、额外收益分开标注，不混成一张“AI 战绩”。
+- **规则速查**：本地可搜索官方模组指南、MCP 实玩指南、工具说明和整理速查（`/api/rules/search?q=`）。网页右下角也直接可查。
+- **公共页面**：`npm run build:pages` 生成 `docs/`，由 GitHub Pages 托管；页面会读取 `data.json` 静态快照并标注最后更新时间。
+
+### 当前边界（必须先说清楚）
+
+1. **它是执行层的观测/呈现/记录层，不是自带大模型的自动打游戏程序。** 真正做决策与调用工具的是你在 DSH 里的 FDE-07 会话 + `probably-stolen-mcp`。
+2. 游戏端桥还没在这台机器上启用，所以没有“真实游戏 e2e 已验证”的声明。公共页面是演示数据。
+3. “节省时间”是**估算**：`configured-human-baseline-estimate`，默认人工基线是可改的配置，不是实测。实测部分只有 AI 自己的 `decision.seconds`。
+4. `totalWealth` 是游戏的总资产估值，不是会计利润。日结缺少 `profit` 时，界面显示 `≈` 并使用 `wealthEnd - wealthStart`。
+5. 事件“关联收入”只是挂在事件上的成交额；“额外收益”必须有独立依据才会显示。不要把全部关联收入说成因果增益。
+6. 规则库不是“全部规则”的保证。它是可搜索的本地文档 + 整理速查；遇到不确定，以最新游戏状态和官方指南为准。
+
+## 一分钟启动
+
+```powershell
+cd fde-console
+
+# 可选：先灌入明确标注 DEMO 的三日演示账本
+npm run seed:demo
+
+npm start
+```
+
+然后打开：
+
+- **Dashboard**：<http://127.0.0.1:8787/>
+- **OBS 人物叠加层预览**：<http://127.0.0.1:8787/overlay.html?preview=1>
+- **OBS 浏览器源（无预览背景）**：`http://127.0.0.1:8787/overlay.html`
+
+不需要 `npm install`（只有 Node.js ≥22 内置模块）。
+
+清空演示账本：
+
+```powershell
+npm run reset
+```
+
+## 架构
+
+```text
+DSH 里的 FDE-07 会话
+  │（MCP stdio）
+  ▼
+scripts/mcp-proxy.mjs ────── 透明转发 JSON-RPC ─────► npx -y probably-stolen-mcp
+  │                                                  │
+  │ /api/ingest：工具状态、get_live_shop、             └─► Game Mods Bridge → Probably Stolen
+  │ get_shop_report、reportEvents
+  ▼
+server.mjs（127.0.0.1:8787）
+  ├─ SSE /api/stream → Dashboard + OBS overlay（实时）
+  ├─ data/events.jsonl（原始事件账本，逐行追加）
+  └─ scripts/build-pages.mjs → docs/ → GitHub Pages（静态快照）
+```
+
+## 接入真实游戏
+
+### 1. 让 FDE 真正能操作
+
+先按 [《完美优化》第一季直播方案](reference/完美优化-第一季直播方案.md) 的准备步骤：使用**试验存档**，游戏内启用 `Probably Stolen MCP Bridge`，先 `PROBABLY_STOLEN_READ_ONLY=1` 做只读彩排。
+
+### 2. 启动本地控制台
+
+`npm start`，确认 <http://127.0.0.1:8787/api/health> 返回 `ok: true`。
+
+### 3. 在 DSH 中把 MCP 命令换成透明代理
+
+原来如果配置的是：
+
+```text
+command: npx
+args: ["-y", "probably-stolen-mcp"]
+```
+
+改成：
+
+```text
+command: node
+args: ["D:\...\fde-console\scripts\mcp-proxy.mjs"]
+```
+
+环境变量沿用原来的 `PROBABLY_STOLEN_READ_ONLY`。代理会把原 MCP 的 stdout/stdin 原样转发，不会替换工具结果；它只旁听并把状态/观察写进 `/api/ingest`。
+
+可选环境变量：
+
+| 变量 | 默认 | 说明 |
+|---|---|---|
+| `FDE_CONSOLE_URL` | `http://127.0.0.1:8787` | 本地控制台 |
+| `FDE_INGEST_TOKEN` | 空 | 如果服务设置了该环境变量，控制台会要求 `Authorization: Bearer` |
+| `FDE_MCP_COMMAND` | `npx` | 也可指向本机 `probably-stolen-mcp` 的 `dist/main.js` 或 node |
+| `FDE_MCP_ARGS` | `["-y","probably-stolen-mcp@0.16.1"]` | JSON 数组 |
+
+代理自动完成：
+
+- `get_live_shop` → `day`、`credits`、`daysUntilRent` → `observation`
+- `get_shop_report` → `totalWealth`、`reportEvents` → `observation` / `event.observed`
+- 每次工具调用 → 现场状态 + 一条 `note` 时间线（耗时以 ms 记录）
+
+### 4. 让 FDE 记录高层事件（交易/决策/日结/事件利用）
+
+代理能“看到工具”，但只有 FDE 知道它为什么这样做、利润是否已确认、哪一单利用了事件。用 CLI 把这些问题记成结构化事件：
+
+```powershell
+# 一次决策（seconds 为本次 AI 实际处理用时；人工基线在 config.json）
+node scripts/fde-ingest.mjs '{"type":"decision","kind":"trade","summary":"接住第一单水交易","seconds":12,"outcome":"水卖出，废金属留在仓里"}'
+
+# 一个事件被利用（linkedRevenue 是关联成交，extraProfit 必须注明 basis）
+node scripts/fde-ingest.mjs '{"type":"event.used","eventId":"event-id-from-reportEvents","used":true,"summary":"寒潮窗口优先卖水库存","linkedRevenue":320,"extraProfit":45,"basis":"estimate"}'
+
+# 一个营业日结账（profit 有记录就传；没有就只传 wealth 头尾，让界面标 ≈）
+node scripts/fde-ingest.mjs '{"type":"day.close","day":1,"profit":160,"wealthStart":410,"wealthEnd":620,"trades":2,"note":"记录利润"}'
+
+# 优化提案状态
+node scripts/fde-ingest.mjs '{"type":"proposal","proposalId":"p-001","title":"先优化老板的犹豫时间","detail":"决策超过15秒，默认采用FDE-07的方案","status":"signed","day":1}'
+```
+
+也可以给 `fde-ingest.mjs` 传 `--file event.json` 或 `-`（从 stdin 读）。这需要 FDE 的会话有本地命令工具；若没有，可让老板的监听脚本代发。
+
+## 事件账本的字段
+
+事件是 JSON Lines，每行一个；`ts` 会被规范成 ISO 时间。`demo: true` 的事件会被界面识别为演示数据。
+
+| `type` | 必填/常用字段 | 用途 |
+|---|---|---|
+| `session.start` / `session.end` | `title`, `sessionId` | 值班状态 |
+| `status` | `state`, `label`, `line` | OBS 上“此刻在忙”与人物状态 |
+| `observation` | `day`, `credits`, `totalWealth`, `daysUntilRent` | 只更新实际带上的字段，后到的部分快照不会清空其他字段 |
+| `event.observed` | `eventId`, `name`, `kind`, `description`, `priceEffects`, `firstDay`, `lastDay` | 晨报事件 |
+| `event.used` | `eventId`, `used`, `summary`, `linkedRevenue`, `extraProfit`, `basis`（`estimate`/`measured`） | 是否利用、关联收入、额外收益 |
+| `decision` | `kind`, `summary`, `seconds`, 可选 `baselineSeconds` | 节省时间的计算基础 |
+| `trade` | `summary`, `revenue`, `cost`, `profit`, `eventId`, `eventUsed` | 交易与事件关联 |
+| `day.close` | `day`, `profit` 或 `wealthStart`/`wealthEnd` | 营业日账本 |
+| `proposal` | `title`, `detail`, `status` | “优化提案” |
+| `alert` / `note` | `message`, `detail`, `level` | 风控警告、过程记录 |
+
+指标口径详见代码里的 `lib/metrics.mjs` 顶部注释与页面底部“数据口径”。
+
+## OBS 设置
+
+1. 来源 → 浏览器 → 新建。
+2. URL：`http://127.0.0.1:8787/overlay.html`（**不要带 `?preview=1`**，那只是浏览器预览用）。
+3. 宽度 470、高度约 760；勾选“本地文件”关闭。页面底色透明。
+4. 打开“不可见时关闭来源”/“场景激活时刷新浏览器”可按需开启。
+5. OBS 里将它压到游戏捕获上面；位置、缩放按你的布局调。
+
+`overlay.html` 的字体和边框都按深色游戏画面设计；它显示的是：
+
+- 角色形象（原创 SVG，不是游戏内实体 NPC——这是 OBS 浏览器叠层）
+- `AI 角色配音` 固定标识
+- 当前状态与口语（来自 `status.line`）
+- 省时（估）/ 营业日净增 / 事件利用
+
+## 发布 GitHub Pages
+
+仓库的公开页面源是 `docs/`：
+
+```powershell
+npm run build:pages
+git add docs
+git commit -m "Publish FDE snapshot"
+git push
+```
+
+`build-pages.mjs` 会把当前事件账本推导成静态 `docs/data.json`。页面先尝试 `/api/state`，失败后读 `data.json`，所以同一份前端在本地实时和 Pages 静态快照都可运行。
+
+**重要**：Pages 上不会运行 Node 服务，也不能 SSE 实时推送。它的“最后更新”等于你上次发布快照的时间。要做真正秒级公共实时，需要额外后端或持续把快照推到 Pages；当前选择的是零服务器、免费、随时可访问的折中。
+
+发布前检查 `docs/data.json` / `docs/README.txt`，确认快照标记为 DEMO，或已去掉不适合公开的信息。
+
+## 安全与隐私
+
+- 本地服务默认仅绑定 `127.0.0.1:8787`；不要把端口转发到公网。
+- `data/events.jsonl`、`data/state.json` 不进 Git（`.gitignore`）。`docs/data.json` 是**主动发布**的公共快照。
+- 公开快照不包含令牌、本机路径或 API Key。不要把 `FDE_INGEST_TOKEN`、MCP 连接 token 写进 README/提交记录。
+- 真实直播时 `PROBABLY_STOLEN_READ_ONLY=1` 适用于只读彩排；动作模式只在试验档，并按《FDE-07 直播章程》的权限和审批边界执行。
+- 所有游戏操作只走游戏原生规则和 MCP 工具：不伪造数据，不用作弊，不修改存档文件。
+
+## 目录
+
+```text
+fde-console/
+├─ server.mjs                 # 本地 HTTP/SSE 服务：Dashboard + API
+├─ config.json                # 人工时间基线（可改）
+├─ public/
+│  ├─ index.html / style.css / app.js       # Dashboard
+│  ├─ overlay.html / overlay.css / overlay.js # OBS 人物叠加层
+│  └─ assets/fde-07.svg       # 原创 FDE-07 人物形象
+├─ lib/
+│  ├─ metrics.mjs             # 所有指标由事件重新推导
+│  ├─ store.mjs               # JSONL 事件账本
+│  └─ rules.mjs               # 本地规则库检索
+├─ scripts/
+│  ├─ seed-demo.mjs           # DEMO 三日账本（41 条事件）
+│  ├─ reset-data.mjs
+│  ├─ fde-ingest.mjs          # 记录高层事件
+│  ├─ mcp-proxy.mjs           # DSH ↔ probably-stolen-mcp 透明代理
+│  └─ build-pages.mjs         # 构建静态 docs/
+├─ knowledge/rules-digest.md  # 规则速查
+├─ tests/metrics.test.mjs
+├─ screenshots/
+└─ docs/                      # GitHub Pages 静态快照
+```
+
+## 测试
+
+```powershell
+npm test
+```
+
+（该测试只验证指标口径：节省时间、利润口径、事件利用、空数据不造数字。）
+
+## 许可与来源
+
+- 本目录的代码/文案/人物形象：MIT（见 `LICENSE`）。
+- 游戏《Probably Stolen》及其资产的版权属于原权利人。
+- `probably-stolen-mcp` 是 ctsquire 的 MIT 开源项目；本控制台不捆绑其代码，仅在运行时通过本地 stdio 调用。
+- 官方模组指南与 MCP 说明只在本地作为规则资料加载，不随公共仓库重新分发。

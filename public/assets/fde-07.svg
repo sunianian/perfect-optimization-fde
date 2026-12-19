@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 520" role="img" aria-labelledby="title desc">
+  <title id="title">FDE-07 人物形象</title>
+  <desc id="desc">一名穿白衬衫、深色西装、戴青色眼镜的 AI 驻场优化师。神情礼貌而冷静，像一张被放进企业提案里的员工证件照。</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f1f3ef"/>
+      <stop offset=".46" stop-color="#cfdcdc"/>
+      <stop offset="1" stop-color="#8faeae"/>
+    </linearGradient>
+    <linearGradient id="skin" x1=".25" y1="0" x2=".7" y2="1">
+      <stop offset="0" stop-color="#f4efdf"/>
+      <stop offset=".62" stop-color="#e0dfd0"/>
+      <stop offset="1" stop-color="#bbc7c4"/>
+    </linearGradient>
+    <linearGradient id="skinShade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c6d2cd"/>
+      <stop offset="1" stop-color="#aab9b6"/>
+    </linearGradient>
+    <linearGradient id="suit" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1e2c34"/>
+      <stop offset="1" stop-color="#0b1218"/>
+    </linearGradient>
+    <linearGradient id="lapel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2e424c"/>
+      <stop offset="1" stop-color="#152129"/>
+    </linearGradient>
+    <linearGradient id="hair" x1=".2" y1="0" x2=".9" y2="1">
+      <stop offset="0" stop-color="#40545d"/>
+      <stop offset=".6" stop-color="#1d2b33"/>
+      <stop offset="1" stop-color="#0c171e"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#76d8d3" stop-opacity=".8"/>
+      <stop offset=".5" stop-color="#e4ffff" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#76d8d3" stop-opacity=".74"/>
+    </linearGradient>
+    <linearGradient id="shirt" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#ccd8d7"/>
+    </linearGradient>
+    <linearGradient id="tie" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#436b70"/>
+      <stop offset="1" stop-color="#152f39"/>
+    </linearGradient>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+    <filter id="glow" x="-40%" y="-60%" width="180%" height="220%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="frame"><rect x="1" y="1" width="428" height="518" rx="2"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <rect width="430" height="520" fill="url(#bg)"/>
+    <circle cx="216" cy="207" r="187" fill="#eef7f3" opacity=".48"/>
+    <circle cx="216" cy="207" r="167" fill="none" stroke="#648d92" stroke-opacity=".23" stroke-width="1"/>
+    <path d="M0 433H430M0 469H430" stroke="#537c82" stroke-opacity=".23"/>
+    <path d="M32 0V520M398 0V520" stroke="#537c82" stroke-opacity=".19"/>
+    <text x="28" y="38" fill="#41666c" font-family="Consolas, monospace" font-size="14" letter-spacing="2">FDE-07 / CLIENT SUCCESS</text>
+    <text x="402" y="38" text-anchor="end" fill="#41666c" font-family="Consolas, monospace" font-size="12">07</text>
+    <g opacity=".12" fill="none" stroke="#27545c">
+      <path d="M20 62H410M20 72H410M20 82H410M20 92H410"/>
+    </g>
+
+    <!-- shoulders and suit -->
+    <path d="M20 542C36 447 86 397 156 370L274 370C344 397 394 447 410 542Z" fill="url(#suit)"/>
+    <path d="M48 542C64 467 100 428 156 406L188 542Z" fill="#12212a"/>
+    <path d="M382 542C366 467 330 428 274 406L242 542Z" fill="#0b151c"/>
+
+    <!-- shirt -->
+    <path d="M159 363L214 395L271 363L292 454L248 542H182L138 454Z" fill="url(#shirt)"/>
+    <path d="M186 382L214 420L185 450L169 397Z" fill="#f9faf6"/>
+    <path d="M242 382L214 420L243 450L259 397Z" fill="#d5e0de"/>
+
+    <!-- neck -->
+    <path d="M180 307L180 370C194 389 234 389 250 370L250 307Z" fill="url(#skinShade)"/>
+    <path d="M184 350C201 370 227 371 247 351" fill="none" stroke="#819c9b" stroke-width="2" opacity=".55"/>
+
+    <!-- lapels -->
+    <path d="M158 368L111 426L171 478L184 422L159 395Z" fill="url(#lapel)"/>
+    <path d="M272 368L319 426L259 478L246 422L271 395Z" fill="url(#lapel)"/>
+    <path d="M112 426L133 438L128 487L171 478Z" fill="#172831"/>
+    <path d="M318 426L297 438L302 487L259 478Z" fill="#101f28"/>
+
+    <!-- tie -->
+    <path d="M214 397L229 414L220 443L229 481L214 516L199 481L208 443L199 414Z" fill="url(#tie)"/>
+    <path d="M214 397L220 443L208 443Z" fill="#76d8d3" opacity=".47"/>
+    <path d="M214 447V505" stroke="#93c9c2" stroke-opacity=".38" stroke-width="2"/>
+    <g fill="#a8ede4" opacity=".82">
+      <circle cx="214" cy="459" r="2"/><circle cx="214" cy="475" r="2"/><circle cx="214" cy="491" r="2"/>
+    </g>
+
+    <!-- ears -->
+    <ellipse cx="134" cy="219" rx="17" ry="34" fill="#c8d3ce"/>
+    <ellipse cx="296" cy="219" rx="17" ry="34" fill="#bdcbc8"/>
+    <path d="M130 207C120 211 123 238 137 243" fill="none" stroke="#789594" stroke-width="2"/>
+    <path d="M300 207C310 211 307 238 293 243" fill="none" stroke="#6f8c8b" stroke-width="2"/>
+
+    <!-- hair back / silhouette -->
+    <path d="M135 207C128 145 160 101 214 97C273 95 307 146 298 218L283 180L146 182Z" fill="url(#hair)"/>
+    <path d="M155 139C166 95 245 83 281 113C259 104 219 104 196 118C175 130 163 148 155 170Z" fill="#526970"/>
+
+    <!-- face -->
+    <path d="M143 180C148 124 178 104 214 104C252 104 282 128 287 180L285 243C277 292 251 324 214 330C178 323 153 292 144 244Z" fill="url(#skin)"/>
+    <path d="M146 226C161 250 173 260 189 267C172 291 167 271 155 254Z" fill="#d0d9d2" opacity=".38"/>
+    <path d="M282 226C267 250 255 260 239 267C256 291 261 271 273 254Z" fill="#b9c8c2" opacity=".35"/>
+
+    <!-- hairline and side locks -->
+    <path d="M138 203C137 162 151 127 180 108C197 99 230 94 251 104C284 116 301 153 292 205C282 179 265 155 238 143C213 154 190 166 174 185C160 195 150 208 146 225Z" fill="url(#hair)"/>
+    <path d="M146 194C139 213 143 243 149 259L157 223Z" fill="#22323a"/>
+    <path d="M283 194C291 213 288 241 281 259L273 223Z" fill="#16252e"/>
+    <path d="M179 115C192 108 224 104 249 113" fill="none" stroke="#92a6aa" stroke-width="2" opacity=".42"/>
+    <path d="M179 115L200 129M202 107L220 119M229 105L246 125" stroke="#71868c" stroke-width="2" opacity=".45"/>
+
+    <!-- brows -->
+    <path d="M170 177C181 169 192 169 203 173" fill="none" stroke="#253a43" stroke-width="4" stroke-linecap="round"/>
+    <path d="M258 173C270 169 282 171 292 179" fill="none" stroke="#1c3039" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- cyan glasses / visor -->
+    <g filter="url(#glow)">
+      <path d="M149 191Q178 179 211 189L211 223Q182 234 147 221Z" fill="url(#glass)" opacity=".78"/>
+      <path d="M279 191Q250 179 217 189L217 223Q246 234 281 221Z" fill="url(#glass)" opacity=".78"/>
+      <path d="M211 194H217" stroke="#bff8f4" stroke-width="4"/>
+      <path d="M149 191L132 198M279 191L298 198" stroke="#bff8f4" stroke-width="3" opacity=".7"/>
+      <rect x="150" y="190" width="61" height="34" rx="8" fill="none" stroke="#e1ffff" stroke-width="1.2" opacity=".85"/>
+      <rect x="217" y="190" width="64" height="34" rx="8" fill="none" stroke="#d6ffff" stroke-width="1.2" opacity=".85"/>
+    </g>
+    <!-- eyes under glass -->
+    <g>
+      <path d="M165 207Q181 197 197 207Q182 214 165 207Z" fill="#0c222a"/>
+      <path d="M232 207Q248 197 265 207Q249 214 232 207Z" fill="#0c222a"/>
+      <ellipse cx="182" cy="206" rx="4.5" ry="5" fill="#a8fff0"/>
+      <ellipse cx="249" cy="206" rx="4.5" ry="5" fill="#a8fff0"/>
+      <circle cx="183" cy="204" r="1.3" fill="#ffffff"/>
+      <circle cx="250" cy="204" r="1.3" fill="#ffffff"/>
+    </g>
+
+    <!-- nose and mouth -->
+    <path d="M215 216C212 235 208 245 211 252C215 257 223 256 227 251" fill="none" stroke="#8faaa7" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M193 278Q214 287 237 277" fill="none" stroke="#657f7e" stroke-width="3" stroke-linecap="round"/>
+    <path d="M205 293Q214 297 224 292" fill="none" stroke="#b3c4c0" stroke-width="2" stroke-linecap="round"/>
+    <path d="M175 253Q183 267 196 270M253 253Q246 267 233 270" fill="none" stroke="#d6dccf" stroke-width="2" opacity=".44"/>
+
+    <!-- headset ear piece and mic -->
+    <rect x="111" y="203" width="18" height="41" rx="8" fill="#1a2e37" stroke="#76d8d3" stroke-opacity=".6"/>
+    <path d="M119 233C119 272 146 296 174 300" fill="none" stroke="#2b4a54" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="176" cy="300" r="5" fill="#76d8d3" opacity=".88"/>
+    <path d="M128 182C141 116 280 83 315 173" fill="none" stroke="#152b34" stroke-width="6" stroke-linecap="round"/>
+    <path d="M131 174C158 113 272 103 308 169" fill="none" stroke="#76d8d3" stroke-width="1.3" opacity=".55"/>
+
+    <!-- identity pin on chest -->
+    <g transform="translate(286 407) rotate(5)">
+      <rect width="73" height="37" rx="2" fill="#e9eee9" stroke="#0b161e" stroke-width="2"/>
+      <rect width="73" height="9" fill="#76d8d3"/>
+      <text x="8" y="26" font-family="Consolas, monospace" font-size="13" font-weight="700" fill="#172830">FDE-07</text>
+    </g>
+
+    <!-- subtle scanline and corner frame -->
+    <g opacity=".12" fill="none" stroke="#1c3a43">
+      <path d="M24 24H80V42H24ZM406 24H350V42H406ZM24 496H80V478H24ZM406 496H350V478H406"/>
+    </g>
+    <rect x=".75" y=".75" width="428.5" height="518.5" rx="2" fill="none" stroke="#ecf5f0" stroke-opacity=".7" stroke-width="1.5"/>
+  </g>
+</svg>

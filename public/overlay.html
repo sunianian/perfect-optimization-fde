@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>FDE-07 · OBS 人物叠加层</title>
+  <link rel="stylesheet" href="overlay.css">
+</head>
+<body>
+  <main class="overlay-root" id="overlayRoot">
+    <div class="hologram">
+      <div class="top-rule">
+        <span class="ai-tag">AI 角色配音</span>
+        <span class="serial">FDE-07 / CUSTOMER SUCCESS</span>
+      </div>
+
+      <section class="portrait-panel" aria-label="FDE-07 人物形象">
+        <span class="scan"></span>
+        <img src="assets/fde-07.svg" alt="FDE-07：驻场优化师人物形象" width="430" height="520">
+        <div class="portrait-bottom">
+          <div class="id">
+            <strong>FDE-07</strong>
+            <span>前线部署工程师</span>
+          </div>
+          <div class="busy"><i id="dot"></i><span id="statusLabel">等待中</span></div>
+        </div>
+      </section>
+
+      <section class="dialog">
+        <div class="dialog-kicker">
+          <span>此刻在忙</span>
+          <span id="activitySince"></span>
+        </div>
+        <p id="activityLine">老板，先看房租。</p>
+      </section>
+
+      <section class="mini-stats" aria-label="实时摘要">
+        <div><small>已省时间（估）</small><strong id="statTime">—</strong></div>
+        <div><small>营业日净增</small><strong id="statProfit">—</strong></div>
+        <div><small>事件利用</small><strong id="statEvents">—</strong></div>
+      </section>
+    </div>
+    <p class="overlay-foot">BROWSER SOURCE · transparent · 黑色边框仅预览可见</p>
+  </main>
+  <script type="module" src="overlay.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+node_modules/
+.DS_Store
+data/events.jsonl
+data/state.json
+data/ingest.log
+*.log
+.env
+.env.*

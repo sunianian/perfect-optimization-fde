@@ -1,0 +1,13 @@
+{
+  "timeBaselineNote": "人工基线是用于估算的默认假设，不是实测值；请按你自己的操作速度调整。",
+  "humanBaselinesSeconds": {
+    "trade": 90,
+    "pricing": 45,
+    "purchase": 60,
+    "inventory": 90,
+    "decision": 40,
+    "event_check": 30,
+    "default": 45
+  },
+  "staleAfterSeconds": 180
+}

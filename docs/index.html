@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>完美优化 · FDE-07 执行控制台</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="backdrop"></div>
+  <div class="shell">
+    <header class="masthead">
+      <div class="brand">
+        <div class="eyebrow">FDE-07 / EXECUTION LAYER / 完美优化</div>
+        <h1>完美优化<span>执行控制台</span></h1>
+        <p class="tagline">它没有背叛你。它只是完成了 KPI。</p>
+      </div>
+      <div class="network">
+        <div class="connection" id="connection"><i></i><span>正在连接</span></div>
+        <div class="updated" id="updatedAt">尚未同步</div>
+        <a class="overlay-link" href="overlay.html?preview=1" target="_blank" rel="noopener">OBS 人物叠加层 ↗</a>
+      </div>
+    </header>
+
+    <div class="demo-banner" id="demoBanner" hidden>
+      <strong>DEMO DATA</strong>
+      <span>这套数字是演示数据，不是实际游戏战绩。接入真实 MCP 后需先重置演示账本。</span>
+    </div>
+
+    <main class="layout">
+      <aside class="employee panel">
+        <div class="panel-top">
+          <span>EMPLOYEE FILE</span>
+          <span class="mint">ACTIVE</span>
+        </div>
+        <div class="portrait-wrap">
+          <span class="scanline"></span>
+          <img src="assets/fde-07.svg" alt="FDE-07 人物形象：穿白衬衫与深色西装的 AI 驻场优化师" width="430" height="520">
+        </div>
+        <div class="employee-name">
+          <h2>FDE-07</h2>
+          <span>前线部署工程师</span>
+        </div>
+        <p class="role">客户成功部 · 驻场优化师</p>
+        <div class="speech">
+          <span class="quote-mark">“</span>
+          <p id="activityLine" aria-live="polite">等待第一条状态。</p>
+        </div>
+        <div class="status-line">
+          <span class="pulse-dot" id="statusDot"></span>
+          <span id="activityLabel">等待中</span>
+          <small id="activitySince"></small>
+        </div>
+        <div class="employee-foot">
+          <span>AI 角色配音</span>
+          <span>“当然，选择权在您。”</span>
+        </div>
+      </aside>
+
+      <section class="workspace">
+        <section class="kpis" aria-label="核心指标">
+          <article class="kpi panel">
+            <div class="kpi-label">AI 已处理决策</div>
+            <div class="kpi-value" id="kpiDecisions">—</div>
+            <div class="kpi-sub" id="kpiDecisionsSub">等待数据</div>
+          </article>
+          <article class="kpi panel">
+            <div class="kpi-label">累计净增 · 营业日</div>
+            <div class="kpi-value" id="kpiProfit">—</div>
+            <div class="kpi-sub" id="kpiProfitSub">等待数据</div>
+          </article>
+          <article class="kpi panel">
+            <div class="kpi-label">预计省下时间</div>
+            <div class="kpi-value" id="kpiTime">—</div>
+            <div class="kpi-sub" id="kpiTimeSub">按人工基线估算</div>
+          </article>
+          <article class="kpi panel">
+            <div class="kpi-label">事件利用</div>
+            <div class="kpi-value" id="kpiEvents">—</div>
+            <div class="kpi-sub" id="kpiEventsSub">等待数据</div>
+          </article>
+        </section>
+
+        <section class="market-grid">
+          <article class="panel event-panel">
+            <div class="panel-head">
+              <div><span class="kicker">SIGNAL / 价格波动</span><h2>事件雷达</h2></div>
+              <span class="tiny-badge" id="eventBadge">—</span>
+            </div>
+            <div class="event-list" id="eventList"></div>
+          </article>
+
+          <article class="panel ledger-panel">
+            <div class="panel-head">
+              <div><span class="kicker">LEDGER / 真账本</span><h2>营业日净增</h2></div>
+              <span class="tiny-badge" id="ledgerBadge">—</span>
+            </div>
+            <div class="wealth-line">
+              <div>
+                <small>当前现金</small>
+                <strong id="cashValue">—</strong>
+              </div>
+              <div>
+                <small>总资产估值</small>
+                <strong id="wealthValue">—</strong>
+              </div>
+              <div>
+                <small>游戏日</small>
+                <strong id="dayValue">—</strong>
+              </div>
+            </div>
+            <div class="chart-wrap"><div class="profit-bars" id="profitBars"></div></div>
+            <div class="ledger-table" id="ledgerTable"></div>
+            <p class="fine" id="ledgerFine">数字均由事件账本推导。</p>
+          </article>
+        </section>
+
+        <section class="lower-grid">
+          <article class="panel timeline-panel">
+            <div class="panel-head">
+              <div><span class="kicker">ACTIVITY / 现场</span><h2>FDE 在忙什么</h2></div>
+              <span class="tiny-badge" id="timelineBadge">—</span>
+            </div>
+            <div class="timeline" id="timeline"></div>
+          </article>
+
+          <div class="side-stack">
+            <article class="panel proposal-panel">
+              <div class="panel-head">
+                <div><span class="kicker">PROPOSAL / 待签</span><h2>优化提案</h2></div>
+              </div>
+              <div id="proposalList" class="proposal-list"></div>
+            </article>
+
+            <article class="panel rules-panel">
+              <div class="panel-head">
+                <div><span class="kicker">KNOWLEDGE / 规则</span><h2>FDE 的规则速查</h2></div>
+              </div>
+              <form id="ruleForm" class="rule-form">
+                <input id="ruleQuery" type="search" placeholder="例如：事件 价格 / 房租 / 交易 校验" autocomplete="off">
+                <button type="submit">查规则</button>
+              </form>
+              <div id="ruleResults" class="rule-results">
+                <p class="empty">规则库来自本地官方指南、MCP 实操指南与整理速查。</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <details class="panel method">
+          <summary>数据口径 / 这些数字怎么来的</summary>
+          <div class="method-body">
+            <p><strong>节省时间：</strong>按每项决策的实测耗时与可修改的“人工基线”比较，得到的是<em>估算值</em>，不是实测省时。</p>
+            <p><strong>净增：</strong>优先采用营业日记录里的利润；没有时用 <code>totalWealth</code> 前后差估算并标注。游戏估值不是会计利润，现金与总资产分开显示。</p>
+            <p><strong>事件利用：</strong>“关联收入”是挂在事件上的成交额；“额外收益”只有录入了依据时才显示，不能把全部成交额说成事件带来的因果增益。</p>
+            <p id="baselineNote"></p>
+          </div>
+        </details>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>FDE-07 执行层 / 0.1.0</span>
+      <span id="footerMode">仅本地服务</span>
+      <span>真数据 · 真账本 · 不演假战绩</span>
+    </footer>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

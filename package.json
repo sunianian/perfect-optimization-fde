@@ -1,0 +1,18 @@
+{
+  "name": "perfect-optimization-fde",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "FDE-07 执行层：实时看板、OBS 角色叠加层、行动账本与事件利用指标",
+  "scripts": {
+    "start": "node server.mjs",
+    "seed:demo": "node scripts/seed-demo.mjs",
+    "reset": "node scripts/reset-data.mjs",
+    "build:pages": "node scripts/build-pages.mjs",
+    "test": "node tests/metrics.test.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "MIT"
+}

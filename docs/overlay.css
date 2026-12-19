@@ -1,0 +1,75 @@
+:root {
+  --ink: #070b0f;
+  --paper: #f1eee6;
+  --muted: #93a3a0;
+  --cyan: #76d8d3;
+  --mint: #8ce8b0;
+  --amber: #e6aa56;
+  --red: #e24934;
+  --sans: "Microsoft YaHei", "PingFang SC", sans-serif;
+  --serif: "Noto Serif SC", "Songti SC", "STSong", serif;
+  --mono: "Cascadia Mono", Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: transparent; }
+body { color: var(--paper); font: 14px/1.5 var(--sans); }
+body.preview {
+  min-height: 100vh; display: grid; place-items: center;
+  background:
+    radial-gradient(800px 600px at 75% 20%, rgba(21, 104, 110, .5), transparent 68%),
+    linear-gradient(135deg, #070c11, #101d2a 55%, #071218);
+}
+.overlay-root { width: 470px; padding: 0; }
+.hologram {
+  width: 470px; overflow: hidden;
+  background: linear-gradient(150deg, rgba(10, 22, 29, .97), rgba(7, 14, 20, .95));
+  border: 1px solid rgba(118,216,211,.34);
+  border-radius: 3px;
+  box-shadow: 0 22px 60px rgba(0,0,0,.5);
+}
+.top-rule {
+  height: 37px; display: flex; justify-content: space-between; align-items: center;
+  gap: 12px; padding: 0 11px; border-bottom: 1px solid rgba(241,238,230,.14);
+  font: 500 10px/1 var(--mono); letter-spacing: .07em;
+}
+.ai-tag { color: var(--amber); }
+.serial { color: var(--cyan); }
+.portrait-panel {
+  position: relative; height: 377px; margin: 10px 10px 0; overflow: hidden;
+  border: 1px solid rgba(241,238,230,.18);
+  background: linear-gradient(145deg, #f1f3ef, #cfdcdc 50%, #8faeae);
+}
+.portrait-panel img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 24%; display: block; }
+.scan {
+  position: absolute; z-index: 2; left: 0; right: 0; height: 32px; top: -35px;
+  background: linear-gradient(to bottom, transparent, rgba(118,216,211,.25), transparent);
+  animation: scan 5.8s linear infinite; mix-blend-mode: screen;
+}
+.portrait-bottom {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 3;
+  display: flex; justify-content: space-between; align-items: end; gap: 10px;
+  padding: 35px 13px 11px;
+  background: linear-gradient(to bottom, transparent, rgba(5, 13, 20, .94) 62%);
+}
+.id { display: flex; flex-direction: column; line-height: 1.2; }
+.id strong { font: 700 27px/1 var(--mono); letter-spacing: -.03em; }
+.id span { margin-top: 5px; color: var(--cyan); font-size: 11px; letter-spacing: .07em; }
+.busy { display: flex; align-items: center; gap: 7px; color: var(--paper); font-size: 12px; white-space: nowrap; }
+.busy i { width: 8px; height: 8px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 15px rgba(140,232,176,.7); animation: blink 2s ease-in-out infinite; }
+.dialog { margin: 10px 10px 0; padding: 11px 13px 14px; min-height: 104px; border-left: 2px solid var(--cyan); background: rgba(118,216,211,.075); }
+.dialog-kicker { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 6px; color: var(--cyan); font: 10px/1.2 var(--mono); letter-spacing: .06em; }
+.dialog-kicker span:last-child { color: var(--muted); letter-spacing: 0; }
+.dialog p { margin: 0; font: 600 24px/1.45 var(--serif); letter-spacing: .01em; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.mini-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; margin: 10px; background: rgba(241,238,230,.12); }
+.mini-stats > div { padding: 10px 9px 11px; background: #0b161c; min-width: 0; }
+.mini-stats small { display: block; color: var(--muted); font-size: 10px; white-space: nowrap; }
+.mini-stats strong { display: block; margin-top: 4px; color: var(--paper); font: 600 18px/1.2 var(--mono); letter-spacing: -.04em; white-space: nowrap; }
+.mini-stats > div:nth-child(2) strong { color: var(--amber); }
+.mini-stats > div:nth-child(3) strong { color: var(--cyan); }
+.overlay-foot { margin: 9px 4px 0; color: rgba(241,238,230,.45); font: 10px/1.3 var(--mono); letter-spacing: .03em; display: none; }
+body.preview .overlay-foot { display: block; }
+body.preview .overlay-root { padding: 20px 0; }
+body:not(.preview) .hologram { box-shadow: none; }
+@keyframes scan { 0% { top: -35px; } 100% { top: 100%; } }
+@keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .scan, .busy i { animation: none; } }
