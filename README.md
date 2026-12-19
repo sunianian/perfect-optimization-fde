@@ -185,6 +185,13 @@ git push
 
 发布前检查 `docs/data.json` / `docs/README.txt`，确认快照标记为 DEMO，或已去掉不适合公开的信息。
 
+如果本机 `git push` 被代理/证书拦住了，可以设置 `GITHUB_TOKEN` 后使用 REST API 同步（不会把 token 写进仓库）：
+
+```powershell
+$env:GITHUB_TOKEN = '<repo scope token>'
+node scripts/github-sync.mjs 'Update FDE snapshot'
+```
+
 ## 安全与隐私
 
 - 本地服务默认仅绑定 `127.0.0.1:8787`；不要把端口转发到公网。
