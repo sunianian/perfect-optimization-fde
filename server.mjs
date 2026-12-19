@@ -103,7 +103,11 @@ async function handleStream(req, res) {
   });
   res.write(`retry: 3000\n\n`);
   clients.add(res);
-  res.write(`event: state\ndata: ${JSON.stringify(lastState || (await getState()))}\n\n`);
+  // Always read fresh state here. Demo seeding / manual edits can change the
+  // event ledger without going through POST /api/ingest.
+  const initial = await getState();
+  lastState = initial;
+  res.write(`event: state\ndata: ${JSON.stringify(initial)}\n\n`);
   const heartbeat = setInterval(() => {
     try {
       res.write(`: heartbeat ${Date.now()}\n\n`);
