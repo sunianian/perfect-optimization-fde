@@ -17,8 +17,9 @@
 
 - **实时 Dashboard**：现金、总资产、营业日净增、事件雷达、优化提案、小蛛行动时间线。
 - **日常运营账本**：按营业日切换查看营收、商品成本、日常支出、净利、成交单数、售出件数、客流、成交率、客单价；下方有当日流水、小蛛批注和用时。顶部值班快讯条与“值班结论”会随状态更新。
+- **全店体征 / GAME PULSE**：六派系声望条（含隐藏的 13 区卡特尔）、最近成交对象（阵营、预算、不耐烦、需求、成交、声望变化）、门面吸引力与垃圾惩罚、排队、房租、夜服、代币、王尔德人情、特性、通缉海报、委托板、Exchange、库存与晨报原文。所有数字都从快照读取，未知显示 `—`。
 - **OBS 人物叠加层**：一个真正的小蛛人物形象——老板设计的**黑蜘蛛透明立绘**（圆护目镜、旧保温罐、贴满补丁的行李箱、八条腿）。画面 470px 宽、透明底，包含当前忙什么、AI 角色配音标识和三格实时摘要。
-- **真实数据通道**：`scripts/mcp-proxy.mjs` 透明包着 `probably-stolen-mcp`，不改工具协议；工具调用、`get_live_shop` 的日/现金、`get_shop_report` 的 `totalWealth` 与 `reportEvents` 会自动进入事件账本。
+- **真实数据通道**：`scripts/mcp-proxy.mjs` 透明包着 `probably-stolen-mcp`，不改工具协议；它会自动采集 `get_live_shop` 的日/现金/房租/排队/当前客人、`get_shop_report` 的吸引力/通缉/委托/交易所/夜服/晨报、`list_live_inventory` 的库存快照，并保留 `reportEvents`。
 - **可审计的指标**：所有汇总都从 `data/events.jsonl` 推导，原始事件保留。省时、资产差、事件关联收入、额外收益分开标注，不混成一张“AI 战绩”。
 - **规则速查**：本地可搜索官方模组指南、MCP 实玩指南、工具说明和整理速查（`/api/rules/search?q=`）。网页右下角也直接可查。
 - **小蛛可调用规则 CLI**：`node scripts/rules-query.mjs "罚款 被捕 条件"` 直接返回带来源章节的规则片段，无需 web 服务。
@@ -115,8 +116,9 @@ args: ["D:\...\fde-console\scripts\mcp-proxy.mjs"]
 
 代理自动完成：
 
-- `get_live_shop` → `day`、`credits`、`daysUntilRent` → `observation`
-- `get_shop_report` → `totalWealth`、`reportEvents` → `observation` / `event.observed`
+- `get_live_shop` → `day`、`credits`、`daysUntilRent` → `observation`；同时把 `queuedCustomers`、`rentAmount`、`wildFavor`、当前客人等送入 `shop.report`
+- `get_shop_report` → `totalWealth`、`reportEvents` → `observation` / `event.observed`；同时把 `storeAttractiveness`、`trashAttractivenessPenalty`、`commissaryTokens`、`requests`、`wantedPosters`、`clientele`、`exchangeOffers`、`nightlyServices`、`activePerks` 等送入 `shop.report`
+- `list_live_inventory` → 物品名称/数量/容器/重要标记 → `inventory.snapshot`
 - 每次工具调用 → 现场状态 + 一条 `note` 时间线（耗时以 ms 记录）
 
 ### 4. 让 FDE 记录高层事件（交易/决策/日结/事件利用）
@@ -138,6 +140,15 @@ node scripts/fde-ingest.mjs '{"type":"day.close","day":6,"revenue":510,"cost":33
 
 # 优化提案状态
 node scripts/fde-ingest.mjs '{"type":"proposal","proposalId":"p-001","title":"先优化老板的犹豫时间","detail":"决策超过15秒，默认采用小蛛的方案","status":"signed","day":1}'
+
+# 一次成交对象画像（budget/impatience/wants 可空）
+node scripts/fde-ingest.mjs '{"type":"customer.encounter","day":6,"name":"埃莉诺","factionId":"FACTION_UPPER_LEVEL","intent":"buy","budget":300,"impatience":10,"outcome":"deal","tradeValue":160,"reputationDelta":4,"wants":"包装食品","note":"第二次来，认品质不认赠品。"}'
+
+# 派系声望快照（amount 是游戏 StoreReputation 原值，不是估算）
+node scripts/fde-ingest.mjs '{"type":"reputation.snapshot","day":8,"factions":[{"factionId":"FACTION_LOWER_LEVEL","name":"下层区","amount":42},{"factionId":"FACTION_SECURITY","name":"治安部","amount":20}]}'
+
+# 店况/委托/库存，一般由 mcp-proxy 自动写；也可手工补
+node scripts/fde-ingest.mjs '{"type":"shop.report","day":8,"storeAttractiveness":58,"trashAttractivenessPenalty":12,"queuedCustomers":3,"rentAmount":300,"rentIsActive":true,"nightlyServicesCost":75,"commissaryTokens":18,"wildFavor":4,"propertyPrice":1800,"propertyPaid":false,"activePerks":["八面玲珑","舌灿莲花"],"wantedPosters":"李北文\n屠夫","requests":[],"exchangeOffers":[],"nightlyServices":[]}'
 ```
 
 也可以给 `fde-ingest.mjs` 传 `--file event.json` 或 `-`（从 stdin 读）。这需要 FDE 的会话有本地命令工具；若没有，可让老板的监听脚本代发。
@@ -156,6 +167,10 @@ node scripts/fde-ingest.mjs '{"type":"proposal","proposalId":"p-001","title":"�
 | `decision` | `kind`, `summary`, `seconds`, 可选 `day`, `baselineSeconds` | 节省时间的计算基础；带 `day` 时也归入当天运营面板 |
 | `trade` | `day`, `summary`, `revenue`, `cost`, `items`（`name`/`qty`）, 可选 `profit`, `eventId`, `eventUsed` | 交易与事件关联；`day` 用于归入营业日 |
 | `day.close` | `day`, `revenue`, `cost`, `expenses`, `visitors`, `profit` 或 `wealth...` | 营业日账本；还支持 `expenseNote`, `note`, `review` |
+| `shop.report` | 任一店况字段：`storeAttractiveness`, `trashAttractivenessPenalty`, `queuedCustomers`, `rentAmount`, `nightlyServicesCost`, `commissaryTokens`, `wildFavor`, `requests`, `exchangeOffers`, `nightlyServices`, `wantedPosters`, `clientele`, `activePerks`, `propertyPrice`, `propertyPaid`, … | 店况快照；后到的部分快照按字段合并 |
+| `reputation.snapshot` | `day`, `factions: [{ factionId, name, amount, color?, perks?, strength?, influence? }]` | 派系声望；`amount` 是游戏原值 |
+| `customer.encounter` | `day`, `name`, `factionId`, `intent`, `budget`, `impatience`, `wanted`, `isAug`, `outcome`, `tradeValue`, `reputationDelta`, `wants`, `note` | 成交对象画像与本次关系变化 |
+| `inventory.snapshot` | `day`, `items: [{ name, quantity, category? }]`, `containers` | 库存快照（由 `list_live_inventory` 自动写入） |
 | `proposal` | `title`, `detail`, `status` | “优化提案” |
 | `alert` / `note` | `message`, `detail`, `level` | 风控警告、过程记录 |
 
@@ -168,6 +183,14 @@ node scripts/fde-ingest.mjs '{"type":"proposal","proposalId":"p-001","title":"�
 - `grossProfit = revenue − cost`；`operatingProfit = grossProfit − expenses`。`profit` 优先级：日结记录值 → 流水推算 → 资产差估算；界面会标明口径。
 - `avgTicket = revenue / 成交单数`；`conversion = 成交单数 / visitors`；`itemsSold` 来自 `trade.items[].qty`（`day.close.itemsSold` 可覆盖）。
 - 任何字段没有记录就显示 `—`，不会自动补零。演示账本的人流、支出和成交全部是 DEMO 数据。
+
+### 全店体征与关系口径
+
+- **派系声望**：直接读 `StoreReputation.amount`（游戏范围 −200…+200）。阈值按游戏 `GetReputationStatus`（10 分一档、100+），中文状态为界面简写。首周 Δ 对比第一份与最新 `reputation.snapshot`。六个 ID 是 `FACTION_LOWER_LEVEL`、`FACTION_UPPER_LEVEL`、`FACTION_SECURITY`、`FACTION_BLACK_MARKET`、`FACTION_REVOLUTION`，以及隐藏的 `FACTION_CARTEL`（13区卡特尔，化学家专线；旧代码里还有 tourist/church 常量，不在常规 `storeReputations` 中）。
+- **成交对象 / 好感度**：游戏**没有单个 NPC 的独立好感度数值**。可核验的是所属派系的 `StoreReputation.amount`、本店的接触/成交历史（从 `customer.encounter` 账本派生）、本次成交的 `reputationDelta`、预算/不耐烦/需求。不要把这些写成“私人好感”。
+- **店况**：`storeAttractiveness` 是游戏原始门面吸引力；`trashAttractivenessPenalty` 是垃圾惩罚；界面显示两者相减后的有效值。`queuedCustomers`、`rentAmount`、`nightlyServicesCost`、`commissaryTokens`、`wildFavor`、`activePerks`、`requests`、`exchangeOffers`、`nightlyServices`、`wantedPosters`、`clientele` 全部来自快照。`wildFavor` 是乔·王尔德的人情，不是个人好感。
+- **库存**：`inventory.snapshot` 按名称合并数量，界面显示件数、种类和仓位；`important`/`inspectable` 等标记保留在原始快照，不参与经营汇总。没有快照就不显示库存。
+- 目前这些字段只在 DEMO 验证；真实游戏接入后以最新 `get_live_shop` / `get_shop_report` / `list_live_inventory` 回包为准，缺失时面板会空着而不是猜。
 
 ## OBS 设置
 
@@ -231,7 +254,7 @@ fde-console/
 │  ├─ store.mjs               # JSONL 事件账本
 │  └─ rules.mjs               # 本地规则库检索
 ├─ scripts/
-│  ├─ seed-demo.mjs           # DEMO 七日账本（73 条事件）
+│  ├─ seed-demo.mjs           # DEMO 七日账本（84 条事件）
 │  ├─ reset-data.mjs
 │  ├─ fde-ingest.mjs          # 记录高层事件
 │  ├─ rules-query.mjs         # 规则速查 CLI

@@ -1,22 +1,22 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-19T10:49:56.540Z",
+  "generatedAt": "2026-12-19T11:42:20.542Z",
   "demo": true,
   "active": true,
-  "sessionStartedAt": "2026-12-19T04:52:34.216Z",
+  "sessionStartedAt": "2026-12-19T05:21:07.466Z",
   "sessionTitle": "第一夜 · 入职",
   "game": {
     "day": 8,
     "credits": 760,
     "totalWealth": 1050,
     "rentDays": 0,
-    "lastSyncedAt": "2026-12-19T10:40:34.216Z"
+    "lastSyncedAt": "2026-12-19T11:37:07.466Z"
   },
   "activity": {
     "state": "CLOSING",
     "label": "正在准备下一张单",
     "line": "首周结案。老板，您还有最后几张单要签。",
-    "since": "2026-12-19T10:43:34.216Z"
+    "since": "2026-12-19T11:34:07.466Z"
   },
   "baselines": {
     "trade": 90,
@@ -28,7 +28,7 @@
     "default": 45
   },
   "baselineNote": "人工基线是用于估算的默认假设，不是实测值；请按你自己的操作速度调整。",
-  "staleSeconds": 382,
+  "staleSeconds": 313,
   "staleAfterSeconds": 180,
   "isStale": true,
   "totals": {
@@ -57,7 +57,7 @@
   "days": [
     {
       "day": 1,
-      "ts": "2026-12-19T05:55:34.216Z",
+      "ts": "2026-12-19T06:28:07.466Z",
       "profit": 65,
       "basis": "reported",
       "wealthStart": 410,
@@ -131,7 +131,7 @@
     },
     {
       "day": 2,
-      "ts": "2026-12-19T06:53:34.216Z",
+      "ts": "2026-12-19T07:29:07.466Z",
       "profit": 95,
       "basis": "reported",
       "wealthStart": 475,
@@ -224,7 +224,7 @@
     },
     {
       "day": 3,
-      "ts": "2026-12-19T07:40:34.216Z",
+      "ts": "2026-12-19T08:19:07.466Z",
       "profit": 80,
       "basis": "derived",
       "wealthStart": 570,
@@ -317,7 +317,7 @@
     },
     {
       "day": 4,
-      "ts": "2026-12-19T08:27:34.216Z",
+      "ts": "2026-12-19T09:09:07.466Z",
       "profit": 110,
       "basis": "reported",
       "wealthStart": 650,
@@ -429,7 +429,7 @@
     },
     {
       "day": 5,
-      "ts": "2026-12-19T09:06:34.216Z",
+      "ts": "2026-12-19T09:51:07.466Z",
       "profit": 75,
       "basis": "reported",
       "wealthStart": 760,
@@ -503,7 +503,7 @@
     },
     {
       "day": 6,
-      "ts": "2026-12-19T09:53:34.216Z",
+      "ts": "2026-12-19T10:41:07.466Z",
       "profit": 125,
       "basis": "reported",
       "wealthStart": 835,
@@ -615,7 +615,7 @@
     },
     {
       "day": 7,
-      "ts": "2026-12-19T10:36:34.216Z",
+      "ts": "2026-12-19T11:27:07.466Z",
       "profit": 90,
       "basis": "reported",
       "wealthStart": 960,
@@ -736,8 +736,8 @@
       "linkedRevenue": 320,
       "extraProfit": 45,
       "basis": "estimate",
-      "observedAt": "2026-12-19T05:02:34.216Z",
-      "useRecordedAt": "2026-12-19T06:33:34.216Z",
+      "observedAt": "2026-12-19T05:31:07.466Z",
+      "useRecordedAt": "2026-12-19T07:06:07.466Z",
       "status": "active",
       "linkedTrades": 2
     },
@@ -754,7 +754,7 @@
       "linkedRevenue": null,
       "extraProfit": null,
       "basis": null,
-      "observedAt": "2026-12-19T05:06:34.216Z",
+      "observedAt": "2026-12-19T05:35:07.466Z",
       "status": "ended",
       "linkedTrades": 0
     },
@@ -771,530 +771,989 @@
       "linkedRevenue": null,
       "extraProfit": null,
       "basis": null,
-      "observedAt": "2026-12-19T05:04:34.216Z",
+      "observedAt": "2026-12-19T05:33:07.466Z",
       "status": "active",
       "linkedTrades": 0
     }
   ],
   "proposals": [
     {
-      "id": "proposal-1797665014216-13ce00",
+      "id": "proposal-1797667147466-b6011c",
       "title": "先优化老板的睡眠时间",
       "detail": "把打烊后的复盘压缩为一张服务单，早睡 30 分钟。明天检查营业额是否受损。",
       "status": "open",
       "day": 3,
-      "ts": "2026-12-19T07:23:34.216Z"
+      "ts": "2026-12-19T07:59:07.466Z"
     },
     {
-      "id": "proposal-1797662194216-0c38b8",
+      "id": "proposal-1797664147466-e77e17",
       "title": "把‘老板讲故事’移出营业时段",
       "detail": "营业中暂停自由讲述，留到关店后复盘。先看今晚转化是否真的下降。",
       "status": "signed",
       "day": 2,
-      "ts": "2026-12-19T06:36:34.216Z"
+      "ts": "2026-12-19T07:09:07.466Z"
     },
     {
-      "id": "proposal-1797656914216-11caf5",
+      "id": "proposal-1797658627466-042e13",
       "title": "先优化老板的犹豫时间",
       "detail": "决策超过 15 秒，默认采用小蛛的方案。验收：今晚犹豫次数。",
       "status": "signed",
       "day": 1,
-      "ts": "2026-12-19T05:08:34.216Z"
+      "ts": "2026-12-19T05:37:07.466Z"
     }
   ],
   "timeline": [
     {
+      "kind": "inventory",
+      "title": "更新库存快照",
+      "detail": "5 类 · 3 个仓位",
+      "ts": "2026-12-19T11:37:07.466Z",
+      "demo": true
+    },
+    {
+      "kind": "shop",
+      "title": "重新看全店体征",
+      "detail": "门面 58 · 垃圾惩罚 12 · 排队 3 · 委托 3 · 库存快照来自 inventory.snapshot",
+      "ts": "2026-12-19T11:36:07.466Z",
+      "demo": true
+    },
+    {
+      "kind": "reputation",
+      "title": "更新派系声望",
+      "detail": "下层区 42 · 上层区 31 · 治安部 20",
+      "ts": "2026-12-19T11:35:07.466Z",
+      "demo": true
+    },
+    {
       "kind": "status",
       "title": "正在准备下一张单",
       "detail": "首周结案。老板，您还有最后几张单要签。",
-      "ts": "2026-12-19T10:43:34.216Z",
+      "ts": "2026-12-19T11:34:07.466Z",
       "demo": true
     },
     {
       "kind": "observation",
       "title": "重新读账",
       "detail": "第 8 天 · 760 信用点 · 总资产 1050",
-      "ts": "2026-12-19T10:40:34.216Z",
+      "ts": "2026-12-19T11:31:07.466Z",
       "demo": true
     },
     {
       "kind": "day",
       "title": "第 7 营业日结账",
       "detail": "利润 90 信用点",
-      "ts": "2026-12-19T10:36:34.216Z",
+      "ts": "2026-12-19T11:27:07.466Z",
+      "demo": true
+    },
+    {
+      "kind": "customer",
+      "title": "成交对象：乔·王尔德",
+      "detail": "FACTION_LOWER_LEVEL · deal · 成交 150 CR",
+      "ts": "2026-12-19T11:22:07.466Z",
       "demo": true
     },
     {
       "kind": "trade",
       "title": "化学品老客的回头单",
       "detail": "营收 110 · 利润 36",
-      "ts": "2026-12-19T10:31:34.216Z",
+      "ts": "2026-12-19T11:19:07.466Z",
       "demo": true
     },
     {
       "kind": "trade",
       "title": "日用品两件，收摊货",
       "detail": "营收 130 · 利润 44",
-      "ts": "2026-12-19T10:27:34.216Z",
+      "ts": "2026-12-19T11:15:07.466Z",
       "demo": true
     },
     {
       "kind": "trade",
       "title": "清掉最后两箱水，转做包装食品",
       "detail": "营收 150 · 利润 50",
-      "ts": "2026-12-19T10:23:34.216Z",
+      "ts": "2026-12-19T11:11:07.466Z",
       "demo": true
     },
     {
       "kind": "decision",
       "title": "把未签提案留到下一周，不追着老板要答复",
       "detail": "5 秒 · 保留悬念",
-      "ts": "2026-12-19T10:19:34.216Z",
+      "ts": "2026-12-19T11:07:07.466Z",
       "demo": true
     },
     {
       "kind": "decision",
       "title": "把剩余库存和现金核对到同一张单上",
       "detail": "10 秒 · 首周封账",
-      "ts": "2026-12-19T10:14:34.216Z",
+      "ts": "2026-12-19T11:02:07.466Z",
       "demo": true
     },
     {
       "kind": "status",
       "title": "正在核今晚的账",
       "detail": "首周最后一天。老板，今晚的净增比昨天少，但您还在。",
-      "ts": "2026-12-19T10:09:34.216Z",
+      "ts": "2026-12-19T10:57:07.466Z",
       "demo": true
     },
     {
       "kind": "observation",
       "title": "重新读账",
       "detail": "第 7 天 · 670 信用点 · 总资产 960",
-      "ts": "2026-12-19T10:05:34.216Z",
+      "ts": "2026-12-19T10:53:07.466Z",
       "demo": true
     },
     {
       "kind": "day",
       "title": "第 6 营业日结账",
       "detail": "利润 125 信用点",
-      "ts": "2026-12-19T09:53:34.216Z",
+      "ts": "2026-12-19T10:41:07.466Z",
+      "demo": true
+    },
+    {
+      "kind": "customer",
+      "title": "成交对象：埃莉诺",
+      "detail": "FACTION_UPPER_LEVEL · deal · 成交 160 CR",
+      "ts": "2026-12-19T10:36:07.466Z",
       "demo": true
     },
     {
       "kind": "trade",
       "title": "顺手卖掉一瓶水",
       "detail": "营收 90 · 利润 31",
-      "ts": "2026-12-19T09:48:34.216Z",
+      "ts": "2026-12-19T10:33:07.466Z",
       "demo": true
     },
     {
       "kind": "trade",
       "title": "化学品小单，不压价",
       "detail": "营收 120 · 利润 42",
-      "ts": "2026-12-19T09:44:34.216Z",
+      "ts": "2026-12-19T10:29:07.466Z",
       "demo": true
     },
     {
       "kind": "trade",
       "title": "两件日用品卖给夜市尾客",
       "detail": "营收 140 · 利润 49",
-      "ts": "2026-12-19T09:40:34.216Z",
+      "ts": "2026-12-19T10:25:07.466Z",
       "demo": true
     },
     {
       "kind": "trade",
       "title": "批量包装食品：老主顾回单",
       "detail": "营收 160 · 利润 58",
-      "ts": "2026-12-19T09:36:34.216Z",
+      "ts": "2026-12-19T10:21:07.466Z",
       "demo": true
     },
     {
       "kind": "decision",
       "title": "对四笔小单不抹零，一单一价",
       "detail": "7 秒 · 客单价回到 120 以上",
-      "ts": "2026-12-19T09:32:34.216Z",
+      "ts": "2026-12-19T10:17:07.466Z",
       "demo": true
     },
     {
       "kind": "decision",
       "title": "接住包装食品大单，守住单价再放量",
       "detail": "12 秒 · 当日最高营收",
-      "ts": "2026-12-19T09:27:34.216Z",
+      "ts": "2026-12-19T10:12:07.466Z",
       "demo": true
     },
     {
       "kind": "status",
       "title": "正在核大单",
       "detail": "仓库还有空间，现金也够。今天可以放量。",
-      "ts": "2026-12-19T09:22:34.216Z",
+      "ts": "2026-12-19T10:07:07.466Z",
       "demo": true
     },
     {
       "kind": "observation",
       "title": "重新读账",
       "detail": "第 6 天 · 545 信用点 · 总资产 835",
-      "ts": "2026-12-19T09:18:34.216Z",
+      "ts": "2026-12-19T10:03:07.466Z",
       "demo": true
     },
     {
       "kind": "day",
       "title": "第 5 营业日结账",
       "detail": "利润 75 信用点",
-      "ts": "2026-12-19T09:06:34.216Z",
+      "ts": "2026-12-19T09:51:07.466Z",
+      "demo": true
+    },
+    {
+      "kind": "customer",
+      "title": "成交对象：伦警官",
+      "detail": "FACTION_SECURITY · deal · 成交 180 CR",
+      "ts": "2026-12-19T09:46:07.466Z",
       "demo": true
     },
     {
       "kind": "trade",
       "title": "只补一箱日用品的缺口",
       "detail": "营收 130 · 利润 40",
-      "ts": "2026-12-19T09:01:34.216Z",
+      "ts": "2026-12-19T09:43:07.466Z",
       "demo": true
     },
     {
       "kind": "trade",
       "title": "把废金属按早盘价卖掉",
       "detail": "营收 180 · 利润 60",
-      "ts": "2026-12-19T08:57:34.216Z",
+      "ts": "2026-12-19T09:39:07.466Z",
       "demo": true
     },
     {
       "kind": "decision",
       "title": "今晚只开一次门：不接会拖到凌晨的散单",
       "detail": "8 秒 · 省下时间",
-      "ts": "2026-12-19T08:53:34.216Z",
+      "ts": "2026-12-19T09:35:07.466Z",
       "demo": true
     },
     {
       "kind": "decision",
       "title": "停掉低毛利化学品进货，改补废金属空缺",
       "detail": "16 秒 · 把现金留给周末",
-      "ts": "2026-12-19T08:48:34.216Z",
+      "ts": "2026-12-19T09:30:07.466Z",
       "demo": true
     },
     {
       "kind": "status",
       "title": "正在盯废金属",
       "detail": "废金属的价终于像样了。把昨天的等待换成现金。",
-      "ts": "2026-12-19T08:43:34.216Z",
+      "ts": "2026-12-19T09:25:07.466Z",
       "demo": true
     },
     {
       "kind": "observation",
       "title": "重新读账",
       "detail": "第 5 天 · 470 信用点 · 总资产 760",
-      "ts": "2026-12-19T08:39:34.216Z",
+      "ts": "2026-12-19T09:21:07.466Z",
       "demo": true
     },
     {
       "kind": "day",
       "title": "第 4 营业日结账",
       "detail": "利润 110 信用点",
-      "ts": "2026-12-19T08:27:34.216Z",
+      "ts": "2026-12-19T09:09:07.466Z",
+      "demo": true
+    },
+    {
+      "kind": "customer",
+      "title": "成交对象：亚瑟·拉弗勒",
+      "detail": "FACTION_REVOLUTION · walked · 成交 null CR",
+      "ts": "2026-12-19T09:04:07.466Z",
       "demo": true
     },
     {
       "kind": "trade",
       "title": "包装食品清货",
       "detail": "营收 85 · 利润 33",
-      "ts": "2026-12-19T08:22:34.216Z",
+      "ts": "2026-12-19T09:01:07.466Z",
       "demo": true
     },
     {
       "kind": "trade",
       "title": "化学品小单",
       "detail": "营收 95 · 利润 35",
-      "ts": "2026-12-19T08:18:34.216Z",
+      "ts": "2026-12-19T08:57:07.466Z",
       "demo": true
     },
     {
       "kind": "trade",
       "title": "夜市周收尾：两件日用品",
       "detail": "营收 110 · 利润 40",
-      "ts": "2026-12-19T08:14:34.216Z",
+      "ts": "2026-12-19T08:53:07.466Z",
       "demo": true
     },
     {
       "kind": "trade",
       "title": "寒潮尾巴：清掉最后一箱水",
       "detail": "营收 140 · 利润 52",
-      "ts": "2026-12-19T08:10:34.216Z",
+      "ts": "2026-12-19T08:49:07.466Z",
       "demo": true
     },
     {
       "kind": "decision",
       "title": "接下夜市周收尾单，只放日用品，不搭水",
       "detail": "11 秒 · 维持毛利",
-      "ts": "2026-12-19T08:06:34.216Z",
+      "ts": "2026-12-19T08:45:07.466Z",
       "demo": true
     },
     {
       "kind": "decision",
       "title": "把最后一批水调到晚班价，不再等下一夜",
       "detail": "9 秒 · 日用品接棒水",
-      "ts": "2026-12-19T08:01:34.216Z",
+      "ts": "2026-12-19T08:40:07.466Z",
       "demo": true
     },
     {
       "kind": "status",
       "title": "正在接夜市尾单",
       "detail": "夜市周最后一天，先把日用品卖完。",
-      "ts": "2026-12-19T07:56:34.216Z",
+      "ts": "2026-12-19T08:35:07.466Z",
       "demo": true
     },
     {
       "kind": "observation",
       "title": "重新读账",
       "detail": "第 4 天 · 360 信用点 · 总资产 650",
-      "ts": "2026-12-19T07:52:34.216Z",
+      "ts": "2026-12-19T08:31:07.466Z",
       "demo": true
     },
     {
       "kind": "day",
       "title": "第 3 营业日结账",
       "detail": "资产 570 → 650",
-      "ts": "2026-12-19T07:40:34.216Z",
+      "ts": "2026-12-19T08:19:07.466Z",
+      "demo": true
+    },
+    {
+      "kind": "customer",
+      "title": "成交对象：索耶",
+      "detail": "FACTION_BLACK_MARKET · deal · 成交 45 CR",
+      "ts": "2026-12-19T08:14:07.466Z",
       "demo": true
     },
     {
       "kind": "trade",
       "title": "把最后的水卖给晚班客",
       "detail": "营收 160 · 利润 64",
-      "ts": "2026-12-19T07:35:34.216Z",
+      "ts": "2026-12-19T08:11:07.466Z",
       "demo": true
     },
     {
       "kind": "trade",
       "title": "补一笔小额化学品订单",
       "detail": "营收 45 · 利润 17",
-      "ts": "2026-12-19T07:31:34.216Z",
+      "ts": "2026-12-19T08:07:07.466Z",
       "demo": true
     },
     {
       "kind": "trade",
       "title": "夜市周第二件日用品售出",
       "detail": "营收 75 · 利润 24",
-      "ts": "2026-12-19T07:27:34.216Z",
+      "ts": "2026-12-19T08:03:07.466Z",
       "demo": true
     },
     {
       "kind": "proposal",
       "title": "优化提案：先优化老板的睡眠时间",
       "detail": "open · 把打烊后的复盘压缩为一张服务单，早睡 30 分钟。明天检查营业额是否受损。",
-      "ts": "2026-12-19T07:23:34.216Z",
+      "ts": "2026-12-19T07:59:07.466Z",
       "demo": true
     },
     {
       "kind": "decision",
       "title": "没有抢购废金属：价格还在跌，等它跌到位",
       "detail": "7 秒 · 保留现金",
-      "ts": "2026-12-19T07:19:34.216Z",
+      "ts": "2026-12-19T07:55:07.466Z",
       "demo": true
     },
     {
       "kind": "decision",
       "title": "先买两件低成本日用品试夜市周需求",
       "detail": "14 秒 · 小额度试单",
-      "ts": "2026-12-19T07:14:34.216Z",
+      "ts": "2026-12-19T07:50:07.466Z",
       "demo": true
     },
     {
       "kind": "status",
       "title": "正在读事件",
       "detail": "夜市周开始，日用品与饰品有人问价。先观察到，不等于要立刻追。",
-      "ts": "2026-12-19T07:09:34.216Z",
+      "ts": "2026-12-19T07:45:07.466Z",
       "demo": true
     },
     {
       "kind": "observation",
       "title": "重新读账",
       "detail": "第 3 天 · 280 信用点 · 总资产 570",
-      "ts": "2026-12-19T07:05:34.216Z",
+      "ts": "2026-12-19T07:41:07.466Z",
       "demo": true
     },
     {
       "kind": "day",
       "title": "第 2 营业日结账",
       "detail": "利润 95 信用点",
-      "ts": "2026-12-19T06:53:34.216Z",
+      "ts": "2026-12-19T07:29:07.466Z",
+      "demo": true
+    },
+    {
+      "kind": "customer",
+      "title": "成交对象：埃莉诺",
+      "detail": "FACTION_UPPER_LEVEL · deal · 成交 120 CR",
+      "ts": "2026-12-19T07:24:07.466Z",
       "demo": true
     },
     {
       "kind": "trade",
       "title": "顺带的家用电池小单",
       "detail": "营收 100 · 利润 34",
-      "ts": "2026-12-19T06:48:34.216Z",
+      "ts": "2026-12-19T07:21:07.466Z",
       "demo": true
     },
     {
       "kind": "trade",
       "title": "夜市周开张：两件日用品",
       "detail": "营收 120 · 利润 45",
-      "ts": "2026-12-19T06:44:34.216Z",
+      "ts": "2026-12-19T07:17:07.466Z",
       "demo": true
     },
     {
       "kind": "trade",
       "title": "寒潮窗口内第二笔水交易",
       "detail": "营收 140 · 利润 56",
-      "ts": "2026-12-19T06:40:34.216Z",
+      "ts": "2026-12-19T07:13:07.466Z",
       "demo": true
     },
     {
       "kind": "proposal",
       "title": "优化提案：把‘老板讲故事’移出营业时段",
       "detail": "signed · 营业中暂停自由讲述，留到关店后复盘。先看今晚转化是否真的下降。",
-      "ts": "2026-12-19T06:36:34.216Z",
+      "ts": "2026-12-19T07:09:07.466Z",
       "demo": true
     },
     {
       "kind": "event-use",
       "title": "事件利用：把水库存留给物流延误窗口内的顾客；没有追高补货",
       "detail": "关联收入 320 · 额外收益 45",
-      "ts": "2026-12-19T06:33:34.216Z",
+      "ts": "2026-12-19T07:06:07.466Z",
       "demo": true
     },
     {
       "kind": "status",
       "title": "正在接第二批客",
       "detail": "老板，这一单可以卖。但不是我让您卖，是数据让您卖。",
-      "ts": "2026-12-19T06:30:34.216Z",
+      "ts": "2026-12-19T07:03:07.466Z",
       "demo": true
     },
     {
       "kind": "decision",
       "title": "将废金属留在仓库，等价格回升再卖",
       "detail": "15 秒 · 避开走低窗口",
-      "ts": "2026-12-19T06:26:34.216Z",
+      "ts": "2026-12-19T06:59:07.466Z",
       "demo": true
     },
     {
       "kind": "decision",
       "title": "只对水报价让步，不把食品库存当赠品",
       "detail": "9 秒 · 维持组合利润",
-      "ts": "2026-12-19T06:21:34.216Z",
+      "ts": "2026-12-19T06:54:07.466Z",
       "demo": true
     },
     {
       "kind": "decision",
       "title": "把剩余水库存留给午后高价时段",
       "detail": "11 秒 · 不一次性清仓",
-      "ts": "2026-12-19T06:16:34.216Z",
+      "ts": "2026-12-19T06:49:07.466Z",
       "demo": true
     },
     {
       "kind": "status",
       "title": "正在算需求",
       "detail": "水还在涨。今天不追新货，先把库存放到更愿意付钱的窗口。",
-      "ts": "2026-12-19T06:11:34.216Z",
+      "ts": "2026-12-19T06:44:07.466Z",
       "demo": true
     },
     {
       "kind": "observation",
       "title": "重新读账",
       "detail": "第 2 天 · 185 信用点 · 总资产 475",
-      "ts": "2026-12-19T06:07:34.216Z",
+      "ts": "2026-12-19T06:40:07.466Z",
       "demo": true
     },
     {
       "kind": "day",
       "title": "第 1 营业日结账",
       "detail": "利润 65 信用点",
-      "ts": "2026-12-19T05:55:34.216Z",
+      "ts": "2026-12-19T06:28:07.466Z",
+      "demo": true
+    },
+    {
+      "kind": "customer",
+      "title": "成交对象：乔·王尔德",
+      "detail": "FACTION_LOWER_LEVEL · deal · 成交 180 CR",
+      "ts": "2026-12-19T06:23:07.466Z",
       "demo": true
     },
     {
       "kind": "trade",
       "title": "补一箱包装食品，走正常毛利",
       "detail": "营收 60 · 利润 23",
-      "ts": "2026-12-19T05:50:34.216Z",
+      "ts": "2026-12-19T06:20:07.466Z",
       "demo": true
     },
     {
       "kind": "trade",
       "title": "第一单：两箱瓶装水",
       "detail": "营收 180 · 利润 72",
-      "ts": "2026-12-19T05:46:34.216Z",
+      "ts": "2026-12-19T06:16:07.466Z",
       "demo": true
     },
     {
       "kind": "decision",
       "title": "确认寒潮物流延误仍只影响水与包装食品",
       "detail": "5 秒 · 事件窗口第 1–8 天",
-      "ts": "2026-12-19T05:42:34.216Z",
-      "demo": true
-    },
-    {
-      "kind": "decision",
-      "title": "只补水和即食食品，不买平时低毛利的装饰品",
-      "detail": "18 秒 · 采购单已确认",
-      "ts": "2026-12-19T05:37:34.216Z",
-      "demo": true
-    },
-    {
-      "kind": "decision",
-      "title": "接住第一单水交易，拒绝搭售的废金属",
-      "detail": "12 秒 · 水卖出，废金属留在仓里",
-      "ts": "2026-12-19T05:32:34.216Z",
-      "demo": true
-    },
-    {
-      "kind": "decision",
-      "title": "把水从平价档移入高价档，先不做买一送一",
-      "detail": "8 秒 · 报价上调",
-      "ts": "2026-12-19T05:27:34.216Z",
-      "demo": true
-    },
-    {
-      "kind": "decision",
-      "title": "清点可卖的瓶装水与食品，标记废金属仓位",
-      "detail": "24 秒 · 可用库存已分级",
-      "ts": "2026-12-19T05:22:34.216Z",
-      "demo": true
-    },
-    {
-      "kind": "decision",
-      "title": "先用 15 秒限时做过第一轮决策测试",
-      "detail": "6 秒 · 老板犹豫 4 次，超时 1 次",
-      "ts": "2026-12-19T05:17:34.216Z",
-      "demo": true
-    },
-    {
-      "kind": "status",
-      "title": "正在核价",
-      "detail": "先从你本人开始：开门前你已经犹豫七次。",
-      "ts": "2026-12-19T05:12:34.216Z",
-      "demo": true
-    },
-    {
-      "kind": "proposal",
-      "title": "优化提案：先优化老板的犹豫时间",
-      "detail": "signed · 决策超过 15 秒，默认采用小蛛的方案。验收：今晚犹豫次数。",
-      "ts": "2026-12-19T05:08:34.216Z",
-      "demo": true
-    },
-    {
-      "kind": "event",
-      "title": "观察到事件：废金属倾销",
-      "detail": "废金属收购价 −10%。",
-      "ts": "2026-12-19T05:06:34.216Z",
-      "demo": true
-    },
-    {
-      "kind": "event",
-      "title": "观察到事件：下层区夜市周",
-      "detail": "日用品与饰品需求上升。",
-      "ts": "2026-12-19T05:04:34.216Z",
-      "demo": true
-    },
-    {
-      "kind": "event",
-      "title": "观察到事件：寒潮物流延误",
-      "detail": "水与包装食品收购价短期走高。",
-      "ts": "2026-12-19T05:02:34.216Z",
+      "ts": "2026-12-19T06:12:07.466Z",
       "demo": true
     }
   ],
+  "reputation": {
+    "observedAt": "2026-12-19T11:35:07.466Z",
+    "day": 8,
+    "factions": [
+      {
+        "id": "FACTION_LOWER_LEVEL",
+        "name": "下层区",
+        "amount": 42,
+        "band": "dependable",
+        "bandLabel": "可靠",
+        "previousAmount": 12,
+        "delta": 30,
+        "color": "#b39b84",
+        "hidden": false,
+        "perks": [],
+        "strength": null,
+        "influence": null,
+        "maxInfluence": null,
+        "currentReportPenalty": null,
+        "repLossMultiplier": null
+      },
+      {
+        "id": "FACTION_UPPER_LEVEL",
+        "name": "上层区",
+        "amount": 31,
+        "band": "recognized",
+        "bandLabel": "认可",
+        "previousAmount": 6,
+        "delta": 25,
+        "color": "#c38baf",
+        "hidden": false,
+        "perks": [],
+        "strength": null,
+        "influence": null,
+        "maxInfluence": null,
+        "currentReportPenalty": null,
+        "repLossMultiplier": null
+      },
+      {
+        "id": "FACTION_SECURITY",
+        "name": "治安部",
+        "amount": 20,
+        "band": "established",
+        "bandLabel": "已立足",
+        "previousAmount": 15,
+        "delta": 5,
+        "color": "#d85c47",
+        "hidden": false,
+        "perks": [],
+        "strength": null,
+        "influence": null,
+        "maxInfluence": null,
+        "currentReportPenalty": null,
+        "repLossMultiplier": null
+      },
+      {
+        "id": "FACTION_BLACK_MARKET",
+        "name": "黑市",
+        "amount": -3,
+        "band": "neutral",
+        "bandLabel": "中立",
+        "previousAmount": -8,
+        "delta": 5,
+        "color": "#5d6665",
+        "hidden": false,
+        "perks": [],
+        "strength": null,
+        "influence": null,
+        "maxInfluence": null,
+        "currentReportPenalty": null,
+        "repLossMultiplier": null
+      },
+      {
+        "id": "FACTION_REVOLUTION",
+        "name": "革命军",
+        "amount": 18,
+        "band": "known",
+        "bandLabel": "相识",
+        "previousAmount": 4,
+        "delta": 14,
+        "color": "#9ebd76",
+        "hidden": false,
+        "perks": [],
+        "strength": null,
+        "influence": null,
+        "maxInfluence": null,
+        "currentReportPenalty": null,
+        "repLossMultiplier": null
+      },
+      {
+        "id": "FACTION_CARTEL",
+        "name": "13区卡特尔",
+        "amount": 10,
+        "band": "known",
+        "bandLabel": "相识",
+        "previousAmount": 0,
+        "delta": 10,
+        "color": "#c7a657",
+        "hidden": true,
+        "perks": [],
+        "strength": null,
+        "influence": null,
+        "maxInfluence": null,
+        "currentReportPenalty": null,
+        "repLossMultiplier": null
+      }
+    ]
+  },
+  "storePulse": {
+    "updatedAt": "2026-12-19T11:36:07.466Z",
+    "day": 8,
+    "storeAttractiveness": 58,
+    "trashAttractivenessPenalty": 12,
+    "effectiveAttractiveness": 46,
+    "queuedCustomers": 3,
+    "hasCustomer": null,
+    "customerName": "",
+    "customerIntent": "",
+    "customerBudget": null,
+    "rentAmount": 300,
+    "rentIsActive": true,
+    "nightlyServicesCost": 75,
+    "commissaryTokens": 18,
+    "wildFavor": 4,
+    "propertyPrice": 1800,
+    "propertyPaid": false,
+    "mortgageActive": false,
+    "mortgagePaymentsLeft": null,
+    "mortgagePayment": null,
+    "mortgagePayoffAmount": null,
+    "activePerks": [
+      "八面玲珑",
+      "舌灿莲花"
+    ],
+    "wantedPosters": [
+      "李北文",
+      "屠夫"
+    ],
+    "clientele": "下层区：工人、拾荒客偏多\n上层区：少量买家\n展示柜：包装食品、日用品会带客",
+    "requests": [
+      {
+        "requestId": "demo-req-bandages",
+        "title": "补齐诊所的绷带",
+        "description": "下层区诊所：绷带快用完了。",
+        "requester": "杰克逊博士",
+        "faction": "下层区",
+        "item": "绷带",
+        "count": 5,
+        "owned": 2,
+        "daysLeft": 2,
+        "creditReward": 120,
+        "reputationReward": 10,
+        "canFill": false
+      },
+      {
+        "requestId": "demo-req-meal",
+        "title": "夜班工人的热饭",
+        "description": "夜班工人；需要能直接吃的包装食品。",
+        "requester": "食堂阿姨",
+        "faction": "下层区",
+        "item": "包装食品",
+        "count": 2,
+        "owned": 3,
+        "daysLeft": 2,
+        "creditReward": 140,
+        "reputationReward": 8,
+        "canFill": true
+      },
+      {
+        "requestId": "demo-req-water",
+        "title": "治安部夜间补给",
+        "description": "治安部：夜间值班需要三瓶水。",
+        "requester": "伦警官",
+        "faction": "治安部",
+        "item": "瓶装水",
+        "count": 3,
+        "owned": 2,
+        "daysLeft": 1,
+        "creditReward": 160,
+        "reputationReward": 12,
+        "canFill": false
+      }
+    ],
+    "exchangeOffers": [
+      {
+        "exchangeId": "demo-ex-metal",
+        "requires": "废金属 ×3",
+        "promotional": false,
+        "readyTonight": true
+      },
+      {
+        "exchangeId": "demo-ex-chem",
+        "requires": "化学品 ×1",
+        "promotional": true,
+        "readyTonight": false
+      }
+    ],
+    "nightlyServices": [
+      {
+        "serviceId": "demo-svc-security",
+        "name": "夜间安保",
+        "cost": 35,
+        "mandatory": false,
+        "selected": true,
+        "cooldownDays": 0
+      },
+      {
+        "serviceId": "demo-svc-clean",
+        "name": "夜间清洁",
+        "cost": 20,
+        "mandatory": true,
+        "selected": true,
+        "cooldownDays": 0
+      },
+      {
+        "serviceId": "demo-svc-insurance",
+        "name": "货物保险",
+        "cost": 20,
+        "mandatory": false,
+        "selected": true,
+        "cooldownDays": 0
+      }
+    ],
+    "nightlyReport": "昨夜没有闯入。夜服费 75 CR 已扣。今天交租 300 CR。",
+    "landlordNotice": "今天交租：300 CR。",
+    "propertyNotice": "店铺买断价：1,800 CR。",
+    "shopState": "OPEN",
+    "reportOpen": false,
+    "marketplaceRequestsUnlocked": true,
+    "exchangeUnlocked": true
+  },
+  "customers": {
+    "recent": [
+      {
+        "id": "demo-c-jo",
+        "name": "乔·王尔德",
+        "factionId": "FACTION_LOWER_LEVEL",
+        "intent": "buy",
+        "budget": 160,
+        "impatience": 26,
+        "wanted": false,
+        "isAug": false,
+        "outcome": "deal",
+        "tradeValue": 150,
+        "reputationDelta": 2,
+        "wants": "瓶装水",
+        "refuses": "",
+        "attractedBy": "",
+        "note": "首周最后一位老主顾。少收一点，声望多一点。",
+        "day": 7,
+        "ts": "2026-12-19T11:22:07.466Z",
+        "encounters": 2,
+        "deals": 2
+      },
+      {
+        "id": "demo-c-eleanor",
+        "name": "埃莉诺",
+        "factionId": "FACTION_UPPER_LEVEL",
+        "intent": "buy",
+        "budget": 300,
+        "impatience": 10,
+        "wanted": false,
+        "isAug": false,
+        "outcome": "deal",
+        "tradeValue": 160,
+        "reputationDelta": 4,
+        "wants": "包装食品",
+        "refuses": "",
+        "attractedBy": "",
+        "note": "第二次来。记得她认品质，不认赠品。",
+        "day": 6,
+        "ts": "2026-12-19T10:36:07.466Z",
+        "encounters": 2,
+        "deals": 2
+      },
+      {
+        "id": "demo-c-lun",
+        "name": "伦警官",
+        "factionId": "FACTION_SECURITY",
+        "intent": "buy",
+        "budget": 300,
+        "impatience": 8,
+        "wanted": false,
+        "isAug": false,
+        "outcome": "deal",
+        "tradeValue": 180,
+        "reputationDelta": 4,
+        "wants": "废金属",
+        "refuses": "",
+        "attractedBy": "",
+        "note": "没多问，按报价收走货。",
+        "day": 5,
+        "ts": "2026-12-19T09:46:07.466Z",
+        "encounters": 1,
+        "deals": 1
+      },
+      {
+        "id": "demo-c-arthur",
+        "name": "亚瑟·拉弗勒",
+        "factionId": "FACTION_REVOLUTION",
+        "intent": "buy",
+        "budget": 160,
+        "impatience": 18,
+        "wanted": false,
+        "isAug": false,
+        "outcome": "walked",
+        "tradeValue": null,
+        "reputationDelta": -2,
+        "wants": "包装食品",
+        "refuses": "",
+        "attractedBy": "",
+        "note": "嫌报价太高，没成交就走了。",
+        "day": 4,
+        "ts": "2026-12-19T09:04:07.466Z",
+        "encounters": 1,
+        "deals": 0
+      },
+      {
+        "id": "demo-c-sawyer",
+        "name": "索耶",
+        "factionId": "FACTION_BLACK_MARKET",
+        "intent": "buy",
+        "budget": 80,
+        "impatience": 20,
+        "wanted": true,
+        "isAug": false,
+        "outcome": "deal",
+        "tradeValue": 45,
+        "reputationDelta": 1,
+        "wants": "化学品",
+        "refuses": "",
+        "attractedBy": "",
+        "note": "只问化学品，出价低于平时；成交。",
+        "day": 3,
+        "ts": "2026-12-19T08:14:07.466Z",
+        "encounters": 1,
+        "deals": 1
+      },
+      {
+        "id": "demo-c-eleanor",
+        "name": "埃莉诺",
+        "factionId": "FACTION_UPPER_LEVEL",
+        "intent": "buy",
+        "budget": 260,
+        "impatience": 12,
+        "wanted": false,
+        "isAug": false,
+        "outcome": "deal",
+        "tradeValue": 120,
+        "reputationDelta": 3,
+        "wants": "日用品",
+        "refuses": "",
+        "attractedBy": "",
+        "note": "夜市周开张；没砍价就拿走两件日用品。",
+        "day": 2,
+        "ts": "2026-12-19T07:24:07.466Z",
+        "encounters": 2,
+        "deals": 2
+      },
+      {
+        "id": "demo-c-jo",
+        "name": "乔·王尔德",
+        "factionId": "FACTION_LOWER_LEVEL",
+        "intent": "buy",
+        "budget": 190,
+        "impatience": 34,
+        "wanted": false,
+        "isAug": false,
+        "outcome": "deal",
+        "tradeValue": 180,
+        "reputationDelta": 2,
+        "wants": "瓶装水",
+        "refuses": "",
+        "attractedBy": "",
+        "note": "两箱瓶装水，刚好压进预算。",
+        "day": 1,
+        "ts": "2026-12-19T06:23:07.466Z",
+        "encounters": 2,
+        "deals": 2
+      }
+    ],
+    "stats": {
+      "total": 7,
+      "deals": 6,
+      "dealRate": 0.8571428571428571,
+      "totalTradeValue": 835,
+      "totalReputationDelta": 14,
+      "byFaction": [
+        {
+          "id": "FACTION_LOWER_LEVEL",
+          "name": "下层区",
+          "encounters": 2,
+          "deals": 2
+        },
+        {
+          "id": "FACTION_UPPER_LEVEL",
+          "name": "上层区",
+          "encounters": 2,
+          "deals": 2
+        },
+        {
+          "id": "FACTION_BLACK_MARKET",
+          "name": "黑市",
+          "encounters": 1,
+          "deals": 1
+        },
+        {
+          "id": "FACTION_REVOLUTION",
+          "name": "革命军",
+          "encounters": 1,
+          "deals": 0
+        },
+        {
+          "id": "FACTION_SECURITY",
+          "name": "治安部",
+          "encounters": 1,
+          "deals": 1
+        }
+      ]
+    }
+  },
+  "inventory": {
+    "updatedAt": "2026-12-19T11:37:07.466Z",
+    "day": 8,
+    "items": [
+      {
+        "name": "包装食品",
+        "quantity": 3,
+        "category": "食品"
+      },
+      {
+        "name": "废金属",
+        "quantity": 3,
+        "category": "废金属"
+      },
+      {
+        "name": "瓶装水",
+        "quantity": 2,
+        "category": "水"
+      },
+      {
+        "name": "日用品",
+        "quantity": 1,
+        "category": "日用品"
+      },
+      {
+        "name": "化学品",
+        "quantity": 1,
+        "category": "化学品"
+      }
+    ],
+    "totalQuantity": 10,
+    "kinds": 5,
+    "containers": [
+      "展示柜",
+      "柜台",
+      "后仓"
+    ]
+  },
   "counts": {
-    "rawEvents": 73
+    "rawEvents": 84
   }
 }

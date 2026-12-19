@@ -30,6 +30,7 @@
         <div class="updated" id="updatedAt">尚未同步</div>
         <a class="overlay-link" href="overlay.html?preview=1" target="_blank" rel="noopener">OBS 人物叠加层 ↗</a>
         <a class="overlay-link" href="#daily">日常运营 ↓</a>
+        <a class="overlay-link" href="#pulse">全店体征 ↓</a>
         <a class="overlay-link" href="#laohuan">老涣旧档案 ↓</a>
         <a class="overlay-link" href="#douyin">抖音二维码 ↓</a>
       </div>
@@ -117,6 +118,41 @@
           <div class="day-tabs" id="dayTabs" aria-label="选择营业日"></div>
           <div class="day-sheet" id="daySheet" aria-live="polite"></div>
           <p class="fine" id="dailyFine"></p>
+        </section>
+
+        <section class="pulse panel" id="pulse" aria-labelledby="pulseTitle">
+          <div class="panel-head pulse-head">
+            <div>
+              <span class="kicker">GAME PULSE / 全店体征</span>
+              <h2 id="pulseTitle">钱之外，还有这些在替老板做决定。</h2>
+            </div>
+            <span class="tiny-badge" id="pulseBadge">等待快照</span>
+          </div>
+          <div class="pulse-vitals" id="pulseVitals"></div>
+          <div class="pulse-grid">
+            <div class="faction-board">
+              <div class="subhead">
+                <h3>派系声望</h3>
+                <span>StoreReputation.amount · −200 → +200</span>
+              </div>
+              <div id="factionBoard" class="faction-list"></div>
+              <p class="fine" id="factionFine">还没有读到派系声望快照。</p>
+            </div>
+            <div class="customer-board">
+              <div class="subhead">
+                <h3>最近成交对象</h3>
+                <span id="customerBadge">—</span>
+              </div>
+              <div id="customerStats" class="customer-stats"></div>
+              <div id="customerBoard" class="customer-list"></div>
+              <p class="fine" id="customerFine">还没有成交对象快照。</p>
+            </div>
+          </div>
+          <div class="pulse-foot" id="pulseFoot"></div>
+          <details class="pulse-details">
+            <summary>再往下一层：委托、交易所、夜服、库存、通缉与今晨原文</summary>
+            <div class="pulse-details-body" id="pulseDetails"></div>
+          </details>
         </section>
 
         <section class="market-grid">

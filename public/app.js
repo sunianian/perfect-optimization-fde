@@ -58,6 +58,10 @@ const kindLabel = {
   observation: "账",
   event: "事",
   "event-use": "用",
+  shop: "店",
+  reputation: "望",
+  customer: "客",
+  inventory: "库",
   decision: "决",
   trade: "交",
   day: "结",
@@ -65,6 +69,34 @@ const kindLabel = {
   alert: "警",
   note: "记",
 };
+
+const FACTION_SIGIL = {
+  FACTION_LOWER_LEVEL: "下",
+  FACTION_UPPER_LEVEL: "上",
+  FACTION_SECURITY: "治",
+  FACTION_BLACK_MARKET: "黑",
+  FACTION_REVOLUTION: "革",
+  FACTION_CARTEL: "卡",
+};
+const FACTION_NOTE = {
+  FACTION_LOWER_LEVEL: "预算低 · 人多",
+  FACTION_UPPER_LEVEL: "预算高 · 重品质",
+  FACTION_SECURITY: "保护 / 盘查",
+  FACTION_BLACK_MARKET: "违禁货源",
+  FACTION_REVOLUTION: "触底会出大事",
+  FACTION_CARTEL: "化学家线 · 隐藏",
+};
+const CUSTOMER_INTENT = { buy: "来买", sell: "来卖", both: "买卖都有" };
+const CUSTOMER_OUTCOME = {
+  deal: "成交",
+  walked: "走掉",
+  reported: "举报",
+  dismissed: "打发了",
+  unknown: "未记结果",
+};
+
+const safeColor = (value) =>
+  typeof value === "string" && /^#[0-9a-f]{3,8}$/i.test(value) ? value : "var(--cyan)";
 
 function setConnection(kind, label) {
   const el = $("#connection");
@@ -345,6 +377,194 @@ function renderDaily(state) {
     `${measured} 天记录利润，${derived} 天按流水推算，${estimated} 天按资产差估算。`;
 }
 
+function renderPulse(state) {
+  const p = state.storePulse || {};
+  const reputation = state.reputation || { factions: [] };
+  const customerStats = state.customers?.stats || {};
+  const inventory = state.inventory || { items: [], containers: [] };
+  const repFactions = reputation.factions || [];
+  const byFaction = new Map((customerStats.byFaction || []).map((f) => [f.id, f]));
+  const repById = new Map(repFactions.map((f) => [f.id, f]));
+  const hasSnapshot = Boolean(p.updatedAt) || repFactions.length > 0 ||
+    (state.customers?.recent || []).length > 0 || (inventory.items || []).length > 0;
+
+  $("#pulseBadge").textContent = hasSnapshot
+    ? `快照 · 第 ${fmtInt(p.day ?? state.game?.day ?? "?")} 天`
+    : "等待快照";
+
+  const rentValue = p.propertyPaid ? "已买断" : fmtCredits(p.rentAmount);
+  const rentSub = p.propertyPaid
+    ? `买断价 ${fmtCredits(p.propertyPrice)}`
+    : finite(state.game?.rentDays)
+      ? state.game.rentDays > 0
+        ? `还有 ${fmtInt(state.game.rentDays)} 天`
+        : "今天到期"
+      : "未记录到期日";
+  const nightCount = (p.nightlyServices || []).filter((service) => service.selected).length;
+  const vitals = [
+    ["attr", "门面吸引力", fmtInt(p.storeAttractiveness), finite(p.effectiveAttractiveness)
+      ? `垃圾 −${fmtInt(p.trashAttractivenessPenalty ?? 0)} → 有效 ${fmtInt(p.effectiveAttractiveness)}`
+      : "未记录"],
+    ["", "店前排队", finite(p.queuedCustomers) ? `${fmtInt(p.queuedCustomers)} 人` : "—", "当下等候"],
+    ["", "今夜晚服", fmtCredits(p.nightlyServicesCost), finite(p.nightlyServicesCost) ? `${fmtInt(nightCount)} 项已选` : "未记录"],
+    ["rent", "房租", rentValue, rentSub],
+    ["", "现金", fmtCredits(state.game?.credits), `总资产 ${fmtCredits(state.game?.totalWealth)}`],
+    ["", "代币 / 人情", `${fmtInt(p.commissaryTokens)} / ${fmtInt(p.wildFavor)}`, "配给代币 · 王尔德人情"],
+  ];
+  $("#pulseVitals").innerHTML = vitals
+    .map(([cls, label, value, sub]) =>
+      `<div class="vital ${cls}"><span>${label}</span><strong>${escapeHtml(value)}</strong><small>${escapeHtml(sub)}</small></div>`,
+    )
+    .join("");
+
+  const factionBoard = $("#factionBoard");
+  if (!repFactions.length) {
+    factionBoard.innerHTML = '<p class="pulse-empty">还没有派系声望快照。StoreReputation.amount 没录进来，这里就不编一个“好感度”。</p>';
+    $("#factionFine").textContent = "等待 reputation.snapshot；范围、阈值与中文状态详见 README。";
+  } else {
+    factionBoard.innerHTML = repFactions
+      .map((f) => {
+        const contact = byFaction.get(f.id);
+        const pct = finite(f.amount)
+          ? Math.max(0, Math.min(100, ((f.amount + 200) / 400) * 100))
+          : null;
+        const color = safeColor(f.color);
+        const sigil = FACTION_SIGIL[f.id] || (f.name || "?").slice(0, 1);
+        const pin = pct === null ? "" : `<i class="rep-pin" style="left:${pct.toFixed(1)}%"></i>`;
+        const contactBit = contact ? ` · 接触 ${fmtInt(contact.encounters)} 次` : "";
+        return `<div class="faction-row" style="--fc:${color}">
+          <span class="faction-sigil">${escapeHtml(sigil)}</span>
+          <div class="faction-id">${escapeHtml(f.name)}${f.hidden ? '<span class="faction-hidden">隐藏</span>' : ""}<small>${escapeHtml(FACTION_NOTE[f.id] || "阵营")}</small></div>
+          <div class="rep-track" role="img" aria-label="${escapeHtml(`${f.name}：${fmtDelta(f.amount)}，${f.bandLabel || "未知"}，范围 −200 到 +200`)}">${pin}</div>
+          <div class="faction-meta"><strong>${escapeHtml(fmtDelta(f.amount))}</strong><span>${escapeHtml(f.bandLabel || "未知")}${contactBit}</span><em class="${(f.delta ?? 0) < 0 ? "negative" : ""}">首周 ${escapeHtml(fmtDelta(f.delta))}</em></div>
+        </div>`;
+      })
+      .join("");
+    $("#factionFine").textContent =
+      "阈值按游戏 StoreReputation.GetReputationStatus，范围 −200…+200；中文为界面简写。首周 Δ 对比第一份声望快照；「隐藏」为 13 区卡特尔。";
+  }
+
+  const recentCustomers = state.customers?.recent || [];
+  const totalCustomers = customerStats.total ?? 0;
+  $("#customerBadge").textContent = totalCustomers
+    ? `${fmtInt(customerStats.deals ?? 0)} / ${fmtInt(totalCustomers)} 成交`
+    : "—";
+  $("#customerStats").innerHTML = totalCustomers
+    ? `<span><b>${fmtInt(totalCustomers)}</b> 次接触</span>
+       <span><b>${fmtInt(customerStats.deals ?? 0)}</b> 笔成交</span>
+       <span><b>${fmtPercent(customerStats.dealRate)}</b> 成交率</span>
+       <span><b>${escapeHtml(fmtCredits(customerStats.totalTradeValue))}</b> 成交额</span>
+       <span><b>${escapeHtml(fmtDelta(customerStats.totalReputationDelta))}</b> 派系声望合计</span>`
+    : "";
+  if (!recentCustomers.length) {
+    $("#customerBoard").innerHTML = '<p class="pulse-empty">还没有 customer.encounter。成交对象、预算、不耐烦、需求倾向与声望反馈会在这里出现。</p>';
+    $("#customerFine").textContent = "先由 FDE 记下 customer.encounter 与成交，再谈关系。";
+  } else {
+    $("#customerBoard").innerHTML = recentCustomers
+      .slice(0, 4)
+      .map((c) => {
+        const faction = repById.get(c.factionId) || byFaction.get(c.factionId);
+        const color = safeColor(faction?.color);
+        const outcome = String(c.outcome || "unknown").toLowerCase();
+        const outcomeLabel = CUSTOMER_OUTCOME[outcome] || outcome;
+        const intent = CUSTOMER_INTENT[String(c.intent || "").toLowerCase()] || c.intent || "意图未记";
+        const facts = [intent];
+        if (finite(c.budget)) facts.push(`预算 <b>${fmtCredits(c.budget)}</b>`);
+        if (finite(c.impatience)) facts.push(`不耐烦 <b>${fmtInt(c.impatience)}</b>`);
+        const changes = [];
+        if (finite(c.tradeValue)) changes.push(`成交 <b>${fmtCredits(c.tradeValue)}</b>`);
+        if (finite(c.reputationDelta)) {
+          changes.push(`<span class="change ${c.reputationDelta < 0 ? "neg" : ""}">派系声望 ${fmtDelta(c.reputationDelta)}</span>`);
+        }
+        const repeat = c.encounters > 1
+          ? `<span class="customer-repeat">熟客 · 接触 ${fmtInt(c.encounters)} 次 / 成交 ${fmtInt(c.deals)} 次</span> `
+          : "";
+        return `<article class="customer-card" style="--fc:${color}">
+          <div class="customer-top">
+            <span class="customer-name">${escapeHtml(c.name)}</span>
+            <span class="customer-faction">${escapeHtml(faction?.name || c.factionId || "未知派系")}</span>
+            ${c.wanted ? '<span class="customer-tag">通缉</span>' : ""}${c.isAug ? '<span class="customer-tag">改造体</span>' : ""}
+            <span class="customer-pill ${escapeHtml(outcome)}">${escapeHtml(outcomeLabel)}</span>
+          </div>
+          <div class="customer-line">${facts.join(" · ")}</div>
+          ${c.wants ? `<div class="customer-line">需求：<b>${escapeHtml(c.wants)}</b></div>` : ""}
+          ${changes.length ? `<div class="customer-line">${changes.join(" · ")}</div>` : ""}
+          ${repeat}
+          ${c.note ? `<p class="customer-note">${escapeHtml(c.note)}</p>` : ""}
+        </article>`;
+      })
+      .join("");
+    $("#customerFine").textContent =
+      "游戏没有单个 NPC 的独立好感分数。可验证的关系信号是所属派系 StoreReputation、这次接触的派系声望变化，以及本店的成交/熟客记录。画面展示最近 4 位，全部接触在事件账本。";
+  }
+
+  const chips = [];
+  if (p.activePerks?.length) chips.push(`<span class="pulse-chip">特性 <b>${escapeHtml(p.activePerks.join(" / "))}</b></span>`);
+  if (p.wantedPosters?.length) chips.push(`<span class="pulse-chip hot">未结通缉 <b>${fmtInt(p.wantedPosters.length)}</b></span>`);
+  if (inventory.totalQuantity !== null) chips.push(`<span class="pulse-chip">库存 <b>${fmtInt(inventory.totalQuantity)} 件 · ${fmtInt(inventory.kinds)} 类</b></span>`);
+  if (p.requests?.length) {
+    const ready = p.requests.filter((r) => r.canFill).length;
+    chips.push(`<span class="${ready ? "pulse-chip ok" : "pulse-chip"}">可交委托 <b>${fmtInt(ready)} / ${fmtInt(p.requests.length)}</b></span>`);
+  }
+  if (p.exchangeOffers?.length) {
+    const ready = p.exchangeOffers.filter((o) => o.readyTonight).length;
+    chips.push(`<span class="${ready ? "pulse-chip ok" : "pulse-chip"}">Exchange <b>${fmtInt(ready)} / ${fmtInt(p.exchangeOffers.length)} 今晚可换</b></span>`);
+  }
+  if (finite(p.propertyPrice)) chips.push(`<span class="pulse-chip">店铺买断 <b>${p.propertyPaid ? "已买断" : fmtCredits(p.propertyPrice)}</b></span>`);
+  if (p.shopState) chips.push(`<span class="pulse-chip">店况 <b>${escapeHtml(p.shopState)}</b></span>`);
+  $("#pulseFoot").innerHTML = chips.length ? chips.join("") : '<span class="pulse-empty">还没有 storePulse / 库存快照。</span>';
+
+  const detailEl = $(".pulse-details", $("#pulse"));
+  const details = [];
+  const detail = (title, html) => `<div class="pulse-detail"><h4>${title}</h4>${html}</div>`;
+  if (p.requests?.length) {
+    details.push(
+      detail(
+        "委托板 / FACTION REQUESTS",
+        p.requests.map((r) => `<div class="request-line"><b>${escapeHtml(r.title || "未命名委托")}</b> · <span class="${r.canFill ? "ready" : ""}">${r.canFill ? "可交" : "未满足"}</span><br>${escapeHtml(r.requester || "未知")} · ${escapeHtml(r.faction || "未知阵营")} · ${escapeHtml(r.item || "物品")} ${fmtInt(r.owned)} / ${fmtInt(r.count)} · 剩 ${fmtInt(r.daysLeft)} 天 · <span class="request-money">${fmtInt(r.creditReward)} CR + ${fmtInt(r.reputationReward)} 声望</span></div>`).join(""),
+      ),
+    );
+  }
+  if (p.exchangeOffers?.length) {
+    details.push(
+      detail(
+        "交易所 / EXCHANGE",
+        `<ul>${p.exchangeOffers.map((o) => `<li>${escapeHtml(o.requires || o.exchangeId || "未知")} · ${o.readyTonight ? '<span class="ready">今晚就绪</span>' : "未就绪"}${o.promotional ? " · 推广" : ""}</li>`).join("")}</ul>`,
+      ),
+    );
+  }
+  if (p.nightlyServices?.length) {
+    details.push(
+      detail(
+        "夜间服务 / NIGHTLY SERVICES",
+        `<ul>${p.nightlyServices.map((s) => `<li>${escapeHtml(s.name || s.serviceId)} · ${fmtInt(s.cost)} CR${s.selected ? " · 已选" : " · 未选"}${s.mandatory ? " · 强制" : ""}</li>`).join("")}</ul>`,
+      ),
+    );
+  }
+  if (inventory.items?.length || p.wantedPosters?.length) {
+    const wanted = p.wantedPosters?.length ? `<p>通缉海报：${p.wantedPosters.map(escapeHtml).join(" · ")}</p>` : "";
+    details.push(
+      detail(
+        "库存与通缉 / STOCK · WANTED",
+        `<div class="inventory-chips">${inventory.items.map((item) => `<span class="inventory-chip">${escapeHtml(item.name)} <b>×${fmtInt(item.quantity)}</b></span>`).join("")}</div>
+         <p>${inventory.totalQuantity !== null ? `${fmtInt(inventory.totalQuantity)} 件 · ${fmtInt(inventory.kinds)} 类` : "未记录库存"}${inventory.containers?.length ? ` · 仓位：${inventory.containers.map(escapeHtml).join(" / ")}` : ""}</p>${wanted}`,
+      ),
+    );
+  }
+  const morning = [
+    p.clientele ? `<p><b>客流板：</b>${escapeHtml(p.clientele)}</p>` : "",
+    p.nightlyReport ? `<p><b>昨夜报告：</b>${escapeHtml(p.nightlyReport)}</p>` : "",
+    p.landlordNotice ? `<p><b>房东通知：</b>${escapeHtml(p.landlordNotice)}</p>` : "",
+    p.propertyNotice ? `<p><b>物业通知：</b>${escapeHtml(p.propertyNotice)}</p>` : "",
+  ].filter(Boolean);
+  if (morning.length) details.push(detail("今晨原文 / MORNING NOTES", morning.join("")));
+
+  $("#pulseDetails").innerHTML = details.length
+    ? details.join("")
+    : '<p class="pulse-empty">这份快照还没有委托、交易所、夜服、库存或晨报字段。</p>';
+  if (detailEl) detailEl.hidden = false;
+}
+
 function eventStatusLabel(event) {
   if (event.status === "active") return "生效中";
   if (event.status === "upcoming") return "即将生效";
@@ -441,7 +661,7 @@ function renderTimeline(state) {
   }
   el.innerHTML = rows
     .map((row) => {
-      const kind = ["session", "status", "observation", "event", "event-use", "decision", "trade", "day", "proposal", "alert", "note"].includes(row.kind)
+      const kind = ["session", "status", "observation", "event", "event-use", "shop", "reputation", "customer", "inventory", "decision", "trade", "day", "proposal", "alert", "note"].includes(row.kind)
         ? row.kind
         : "note";
       return `<div class="timeline-row">
@@ -484,6 +704,7 @@ function render(state) {
   renderActivity(state);
   renderKpis(state);
   renderDaily(state);
+  renderPulse(state);
   renderEvents(state);
   renderLedger(state);
   renderTimeline(state);

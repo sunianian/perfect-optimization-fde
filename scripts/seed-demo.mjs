@@ -169,6 +169,66 @@ const daily = [
 const startingCredits = 120;
 const startingWealth = 410;
 
+// 派系声望：参考游戏 StoreReputation.amount（−200…+200）。
+// 两份快照只用于演示“首周变化”，不是从流水倒推的。
+const reputationStart = [
+  { factionId: "FACTION_LOWER_LEVEL", name: "下层区", amount: 12, color: "#b39b84" },
+  { factionId: "FACTION_UPPER_LEVEL", name: "上层区", amount: 6, color: "#c38baf" },
+  { factionId: "FACTION_SECURITY", name: "治安部", amount: 15, color: "#d85c47" },
+  { factionId: "FACTION_BLACK_MARKET", name: "黑市", amount: -8, color: "#5d6665" },
+  { factionId: "FACTION_REVOLUTION", name: "革命军", amount: 4, color: "#9ebd76" },
+  { factionId: "FACTION_CARTEL", name: "13区卡特尔", amount: 0, color: "#c7a657", hidden: true },
+];
+const reputationEnd = [
+  { factionId: "FACTION_LOWER_LEVEL", name: "下层区", amount: 42, color: "#b39b84" },
+  { factionId: "FACTION_UPPER_LEVEL", name: "上层区", amount: 31, color: "#c38baf" },
+  { factionId: "FACTION_SECURITY", name: "治安部", amount: 20, color: "#d85c47" },
+  { factionId: "FACTION_BLACK_MARKET", name: "黑市", amount: -3, color: "#5d6665" },
+  { factionId: "FACTION_REVOLUTION", name: "革命军", amount: 18, color: "#9ebd76" },
+  { factionId: "FACTION_CARTEL", name: "13区卡特尔", amount: 10, color: "#c7a657", hidden: true },
+];
+
+const customerEncounters = {
+  1: [
+    { customerId: "demo-c-jo", name: "乔·王尔德", factionId: "FACTION_LOWER_LEVEL", intent: "buy", budget: 190, impatience: 34, outcome: "deal", tradeValue: 180, reputationDelta: 2, wants: "瓶装水", note: "两箱瓶装水，刚好压进预算。" },
+  ],
+  2: [
+    { customerId: "demo-c-eleanor", name: "埃莉诺", factionId: "FACTION_UPPER_LEVEL", intent: "buy", budget: 260, impatience: 12, outcome: "deal", tradeValue: 120, reputationDelta: 3, wants: "日用品", note: "夜市周开张；没砍价就拿走两件日用品。" },
+  ],
+  3: [
+    { customerId: "demo-c-sawyer", name: "索耶", factionId: "FACTION_BLACK_MARKET", intent: "buy", budget: 80, impatience: 20, wanted: true, outcome: "deal", tradeValue: 45, reputationDelta: 1, wants: "化学品", note: "只问化学品，出价低于平时；成交。" },
+  ],
+  4: [
+    { customerId: "demo-c-arthur", name: "亚瑟·拉弗勒", factionId: "FACTION_REVOLUTION", intent: "buy", budget: 160, impatience: 18, outcome: "walked", tradeValue: null, reputationDelta: -2, wants: "包装食品", note: "嫌报价太高，没成交就走了。" },
+  ],
+  5: [
+    { customerId: "demo-c-lun", name: "伦警官", factionId: "FACTION_SECURITY", intent: "buy", budget: 300, impatience: 8, outcome: "deal", tradeValue: 180, reputationDelta: 4, wants: "废金属", note: "没多问，按报价收走货。" },
+  ],
+  6: [
+    { customerId: "demo-c-eleanor", name: "埃莉诺", factionId: "FACTION_UPPER_LEVEL", intent: "buy", budget: 300, impatience: 10, outcome: "deal", tradeValue: 160, reputationDelta: 4, wants: "包装食品", note: "第二次来。记得她认品质，不认赠品。" },
+  ],
+  7: [
+    { customerId: "demo-c-jo", name: "乔·王尔德", factionId: "FACTION_LOWER_LEVEL", intent: "buy", budget: 160, impatience: 26, outcome: "deal", tradeValue: 150, reputationDelta: 2, wants: "瓶装水", note: "首周最后一位老主顾。少收一点，声望多一点。" },
+  ],
+};
+
+const demoRequests = [
+  { requestId: "demo-req-bandages", title: "补齐诊所的绷带", description: "下层区诊所：绷带快用完了。", requester: "杰克逊博士", faction: "下层区", item: "绷带", count: 5, owned: 2, daysLeft: 2, creditReward: 120, reputationReward: 10, canFill: false },
+  { requestId: "demo-req-meal", title: "夜班工人的热饭", description: "夜班工人；需要能直接吃的包装食品。", requester: "食堂阿姨", faction: "下层区", item: "包装食品", count: 2, owned: 3, daysLeft: 2, creditReward: 140, reputationReward: 8, canFill: true },
+  { requestId: "demo-req-water", title: "治安部夜间补给", description: "治安部：夜间值班需要三瓶水。", requester: "伦警官", faction: "治安部", item: "瓶装水", count: 3, owned: 2, daysLeft: 1, creditReward: 160, reputationReward: 12, canFill: false },
+];
+
+const demoExchangeOffers = [
+  { exchangeId: "demo-ex-metal", requires: "废金属 ×3", promotional: false, readyTonight: true },
+  { exchangeId: "demo-ex-chem", requires: "化学品 ×1", promotional: true, readyTonight: false },
+];
+
+const demoNightlyServices = [
+  { serviceId: "demo-svc-security", name: "夜间安保", cost: 35, mandatory: false, selected: true, cooldownDays: 0 },
+  { serviceId: "demo-svc-clean", name: "夜间清洁", cost: 20, mandatory: true, selected: true, cooldownDays: 0 },
+  { serviceId: "demo-svc-insurance", name: "货物保险", cost: 20, mandatory: false, selected: true, cooldownDays: 0 },
+];
+
 // ── 开场：第一夜入职 ─────────────────────────────────────────────────────────
 addStamped(8, { type: "session.start", sessionId: "demo-season-01", title: "第一夜 · 入职", note: "演示值：首周七夜，小蛛从第一夜开始接管经营决策。" });
 addStamped(3, { type: "status", state: "READING", label: "正在读入职材料", line: "先把规则和账本对齐。老板，我开始了。" });
@@ -177,6 +237,7 @@ addStamped(3, { type: "event.observed", eventId: "demo-water-logistics", name: "
 addStamped(2, { type: "event.observed", eventId: "demo-festival", name: "下层区夜市周", kind: "festival", description: "居民聚到下城，日用品与饰品更好卖。", priceEffects: "日用品与饰品需求上升。", firstDay: 2, lastDay: 8 });
 addStamped(2, { type: "event.observed", eventId: "demo-scrap-glut", name: "废金属倾销", kind: "market", description: "回收商集中出货，废金属收购走低。", priceEffects: "废金属收购价 −10%。", firstDay: 1, lastDay: 2 });
 addStamped(2, { type: "proposal", proposalId: "demo-proposal-001", title: "先优化老板的犹豫时间", detail: "决策超过 15 秒，默认采用小蛛的方案。验收：今晚犹豫次数。", status: "signed", day: 1 });
+addStamped(1, { type: "reputation.snapshot", day: 1, source: "DEMO · StoreReputation", factions: reputationStart });
 
 let credits = startingCredits;
 let wealth = startingWealth;
@@ -224,6 +285,10 @@ for (const row of daily) {
     addStamped(4, { type: "trade", day, ...order });
   }
 
+  for (const encounter of customerEncounters[day] || []) {
+    addStamped(3, { type: "customer.encounter", day, ...encounter });
+  }
+
   addStamped(5, {
     type: "day.close",
     day,
@@ -247,6 +312,49 @@ for (const row of daily) {
 
 addStamped(4, { type: "observation", day: 8, credits, totalWealth: wealth, rentDays: 0, source: "DEMO · 第八天开盘", note: "演示营业日 1–7 已结账；房租今天到期。" });
 addStamped(3, { type: "status", state: "CLOSING", label: "正在准备下一张单", line: "首周结案。老板，您还有最后几张单要签。" });
+addStamped(1, { type: "reputation.snapshot", day: 8, source: "DEMO · StoreReputation", factions: reputationEnd });
+addStamped(1, {
+  type: "shop.report",
+  day: 8,
+  source: "DEMO · get_shop_report + get_live_shop",
+  storeAttractiveness: 58,
+  trashAttractivenessPenalty: 12,
+  queuedCustomers: 3,
+  rentAmount: 300,
+  rentIsActive: true,
+  nightlyServicesCost: 75,
+  commissaryTokens: 18,
+  wildFavor: 4,
+  propertyPrice: 1800,
+  propertyPaid: false,
+  mortgageActive: false,
+  activePerks: ["八面玲珑", "舌灿莲花"],
+  wantedPosters: "李北文\n屠夫",
+  clientele: "下层区：工人、拾荒客偏多\n上层区：少量买家\n展示柜：包装食品、日用品会带客",
+  requests: demoRequests,
+  exchangeOffers: demoExchangeOffers,
+  nightlyServices: demoNightlyServices,
+  nightlyReport: "昨夜没有闯入。夜服费 75 CR 已扣。今天交租 300 CR。",
+  landlordNotice: "今天交租：300 CR。",
+  propertyNotice: "店铺买断价：1,800 CR。",
+  reportOpen: false,
+  marketplaceRequestsUnlocked: true,
+  exchangeUnlocked: true,
+  shopState: "OPEN",
+});
+addStamped(1, {
+  type: "inventory.snapshot",
+  day: 8,
+  source: "DEMO · list_live_inventory",
+  items: [
+    { name: "瓶装水", quantity: 2, category: "水" },
+    { name: "包装食品", quantity: 3, category: "食品" },
+    { name: "日用品", quantity: 1, category: "日用品" },
+    { name: "化学品", quantity: 1, category: "化学品" },
+    { name: "废金属", quantity: 3, category: "废金属" },
+  ],
+  containers: ["展示柜", "柜台", "后仓"],
+});
 
 await resetEvents();
 await appendEvents(withTs());

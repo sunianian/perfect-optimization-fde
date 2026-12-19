@@ -113,3 +113,44 @@ test('day.close financial fields can override or complete missing trade details'
   assert.equal(day.avgTicket, 130);
   assert.equal(day.conversion, 0.25);
 });
+
+test('reputation snapshots keep the game amount, band and first-to-last delta', () => {
+  const state = deriveState([
+    { type: 'reputation.snapshot', day: 1, ts: ts(1), factions: [
+      { factionId: 'FACTION_LOWER_LEVEL', name: '下层区', amount: 12 },
+      { factionId: 'FACTION_UPPER_LEVEL', name: '上层区', amount: 6 },
+    ] },
+    { type: 'reputation.snapshot', day: 8, ts: ts(2), factions: [
+      { factionId: 'FACTION_LOWER_LEVEL', name: '下层区', amount: 42 },
+      { factionId: 'FACTION_UPPER_LEVEL', name: '上层区', amount: -15 },
+    ] },
+  ]);
+  const lower = state.reputation.factions.find((f) => f.id === 'FACTION_LOWER_LEVEL');
+  assert.equal(lower.amount, 42);
+  assert.equal(lower.band, 'dependable');
+  assert.equal(lower.delta, 30);
+  assert.equal(state.reputation.factions.find((f) => f.id === 'FACTION_UPPER_LEVEL').band, 'inconsistent');
+});
+
+test('shop snapshots merge partial fields and keep request/customer signals', () => {
+  const state = deriveState([
+    { type: 'shop.report', day: 1, ts: ts(1), storeAttractiveness: 32, trashAttractivenessPenalty: 12, requests: [{ requestId: 'r1' }], wantedPosters: '甲\n乙' },
+    { type: 'shop.report', day: 8, ts: ts(2), storeAttractiveness: 58, activePerks: '八面玲珑, 舌灿莲花', nightlyServicesCost: 75 },
+    { type: 'customer.encounter', day: 1, name: '客人甲', factionId: 'FACTION_LOWER_LEVEL', outcome: 'deal', tradeValue: 120, reputationDelta: 2, ts: ts(3) },
+    { type: 'customer.encounter', day: 2, name: '客人乙', factionId: 'FACTION_UPPER_LEVEL', outcome: 'walked', budget: 80, ts: ts(4) },
+    { type: 'inventory.snapshot', day: 8, ts: ts(5), items: [{ name: '水', quantity: 2 }, { name: '水', quantity: 3 }, { name: '电池', quantity: 1 }], containers: ['展示柜'] },
+  ]);
+  assert.equal(state.storePulse.storeAttractiveness, 58);
+  assert.equal(state.storePulse.effectiveAttractiveness, 46);
+  assert.deepEqual(state.storePulse.activePerks, ['八面玲珑', '舌灿莲花']);
+  assert.deepEqual(state.storePulse.wantedPosters, ['甲', '乙']);
+  assert.equal(state.storePulse.requests.length, 1);
+  assert.equal(state.customers.stats.total, 2);
+  assert.equal(state.customers.stats.deals, 1);
+  assert.equal(state.customers.stats.totalTradeValue, 120);
+  assert.equal(state.customers.stats.totalReputationDelta, 2);
+  assert.equal(state.customers.recent[0].name, '客人乙');
+  assert.equal(state.inventory.totalQuantity, 6);
+  assert.equal(state.inventory.kinds, 2);
+  assert.deepEqual(state.inventory.containers, ['展示柜']);
+});

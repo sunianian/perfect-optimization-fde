@@ -45,8 +45,10 @@ const STATUS_BY_TOOL = {
 };
 
 const seenEvents = new Map();
+const seenShopReports = new Set();
 const pending = new Map();
 let lastObservation = "";
+let lastInventoryKey = "";
 let consoleWarned = false;
 let stdinBuffer = "";
 let stdoutBuffer = "";
@@ -77,6 +79,77 @@ function postEvent(event) {
 
 function postStatus(status) {
   postEvent({ type: "status", ...status });
+}
+
+const SHOP_REPORT_FIELDS = [
+  "storeAttractiveness",
+  "trashAttractivenessPenalty",
+  "commissaryTokens",
+  "queuedCustomers",
+  "rentAmount",
+  "rentIsActive",
+  "nightlyServicesCost",
+  "nightlyServices",
+  "wildFavor",
+  "propertyPrice",
+  "propertyPaid",
+  "mortgageActive",
+  "mortgagePaymentsLeft",
+  "mortgagePayment",
+  "mortgagePayoffAmount",
+  "activePerks",
+  "wantedPosters",
+  "clientele",
+  "requests",
+  "exchangeOffers",
+  "nightlyReport",
+  "landlordNotice",
+  "propertyNotice",
+  "marketplaceRequestsUnlocked",
+  "exchangeUnlocked",
+  "reportOpen",
+  "shopState",
+  "hasCustomer",
+  "customerName",
+  "customerIntent",
+  "customerBudget",
+];
+
+function recordShopReport(data, source) {
+  const snapshot = {};
+  for (const field of SHOP_REPORT_FIELDS) {
+    if (data[field] !== undefined && data[field] !== null) snapshot[field] = data[field];
+  }
+  if (data.day !== undefined) snapshot.day = data.day;
+  if (Object.keys(snapshot).length <= 1) return;
+  const key = JSON.stringify(snapshot);
+  if (seenShopReports.has(key)) return;
+  seenShopReports.add(key);
+  postEvent({ type: "shop.report", source, ...snapshot });
+}
+
+function recordInventory(data, source) {
+  if (!Array.isArray(data.inventoryItems)) return;
+  const containersById = new Map(
+    (Array.isArray(data.inventoryContainers) ? data.inventoryContainers : []).map((c) => [c.containerId, c.name]),
+  );
+  const snapshot = {
+    items: data.inventoryItems.map((item) => ({
+      name: item.name,
+      quantity: item.quantity,
+      container: containersById.get(item.containerId) || "",
+      category: item.category || "",
+      important: item.important === true,
+      inspectable: item.inspectable === true,
+      machinePart: item.machinePart || "",
+    })),
+    containers: [...containersById.values()].filter(Boolean),
+  };
+  if (!snapshot.items.length) return;
+  const key = JSON.stringify(snapshot);
+  if (key === lastInventoryKey) return;
+  lastInventoryKey = key;
+  postEvent({ type: "inventory.snapshot", source, ...snapshot });
 }
 
 function resultData(message) {
@@ -134,9 +207,11 @@ function handleToolResult(pendingCall, message) {
       lastObservation = key;
       postEvent({ type: "observation", ...snapshot, source: "mcp-proxy · get_live_shop" });
     }
+    recordShopReport(data, "mcp-proxy · get_live_shop");
   }
 
   if (name === "get_shop_report" && data) {
+    recordShopReport(data, "mcp-proxy · get_shop_report");
     if (data.totalWealth !== undefined) {
       postEvent({
         type: "observation",
@@ -161,6 +236,10 @@ function handleToolResult(pendingCall, message) {
       seenEvents.set(id, hash);
       postEvent({ type: "event.observed", ...normalized });
     }
+  }
+
+  if (name === "list_live_inventory" && data) {
+    recordInventory(data, "mcp-proxy · list_live_inventory");
   }
 
   // Every call gets a compact, timestamped trace in the activity feed. This is not
