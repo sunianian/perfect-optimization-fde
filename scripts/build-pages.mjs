@@ -44,7 +44,7 @@ await fs.writeFile(path.join(DOCS, '.nojekyll'), '', 'utf8');
 await fs.writeFile(
   path.join(DOCS, 'README.txt'),
   [
-    '完美优化 · FDE-07 控制台（GitHub Pages 静态快照）',
+    '完美优化 ·小蛛控制台（GitHub Pages 静态快照）',
     '',
     `构建时间：${state.generatedAt}`,
     state.demo

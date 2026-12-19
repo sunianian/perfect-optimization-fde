@@ -59,7 +59,7 @@ const events = [
     type: "proposal",
     proposalId: "demo-proposal-001",
     title: "先优化老板的犹豫时间",
-    detail: "决策超过 15 秒，默认采用 FDE-07 的方案。验收：今晚犹豫次数。",
+    detail: "决策超过 15 秒，默认采用小蛛的方案。验收：今晚犹豫次数。",
     status: "signed",
     day: 1,
   }),

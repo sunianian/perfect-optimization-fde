@@ -212,7 +212,7 @@ server.on('error', (error) => {
 
 await new Promise((resolve) => server.listen(PORT, HOST, resolve));
 lastState = await getState();
-console.log(`FDE-07 console: http://${HOST}:${PORT}/`);
+console.log(`小蛛 console: http://${HOST}:${PORT}/`);
 console.log(`OBS overlay: http://${HOST}:${PORT}/overlay.html?preview=1`);
 console.log(`State: ${lastState.demo ? 'DEMO DATA' : 'live / empty'} · ${lastState.counts.rawEvents} raw events`);
 

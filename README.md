@@ -1,31 +1,32 @@
-# 完美优化 · FDE-07 执行层
+# 完美优化 · 小蛛执行层
 
 > 它没有背叛你。它只是完成了 KPI。
 
-《完美优化》直播间背后的 **FDE-07 执行控制台**：一个无需构建工具的本地 Node Web 服务，包含实时 Dashboard、OBS 人物叠加层、MCP 透明代理、规则速查和 GitHub Pages 静态快照。
+《完美优化》直播间背后的 **小蛛执行控制台**：一个无需构建工具的本地 Node Web 服务，包含实时 Dashboard、OBS 人物叠加层、MCP 透明代理、规则速查和 GitHub Pages 静态快照。
 
-FDE-07 的官方黑蜘蛛形象见 [FDE-07 黑蜘蛛角色卡](reference/完美优化-FDE-07角色卡.md)；第三位常驻角色、前代 FDE-00「老浣」的设定见 [老浣角色卡](reference/完美优化-老浣角色卡.md)。
+小蛛的官方黑蜘蛛形象见 [小蛛黑蜘蛛角色卡](reference/完美优化-小蛛角色卡.md)；第三位常驻角色、前代 FDE-00「老浣」的设定见 [老浣角色卡](reference/完美优化-老浣角色卡.md)。
 
 **公共快照（演示数据）**：<https://sunianian.github.io/perfect-optimization-fde/>
 
 > GitHub Pages 是静态快照：任何人可以随时打开，但**不会自动实时刷新**。实时版由本机 `npm start` 提供。
 > 当前公共页面里的数字和“寒潮物流延误”等事件全部是 **DEMO 演示数据**，不是游戏真实战绩。
 
-![FDE-07 控制台预览](screenshots/dashboard-preview-cropped.webp)
+![小蛛控制台预览](screenshots/dashboard-preview-cropped.webp)
 
 ## 它现在能做什么
 
-- **实时 Dashboard**：现金、总资产、营业日净增、事件雷达、优化提案、FDE 行动时间线。
-- **OBS 人物叠加层**：一个真正的 FDE-07 人物形象——老板设计的**黑蜘蛛透明立绘**（圆护目镜、旧保温罐、贴满补丁的行李箱、八条腿）。画面 470px 宽、透明底，包含当前忙什么、AI 角色配音标识和三格实时摘要。
+- **实时 Dashboard**：现金、总资产、营业日净增、事件雷达、优化提案、小蛛行动时间线。
+- **OBS 人物叠加层**：一个真正的小蛛人物形象——老板设计的**黑蜘蛛透明立绘**（圆护目镜、旧保温罐、贴满补丁的行李箱、八条腿）。画面 470px 宽、透明底，包含当前忙什么、AI 角色配音标识和三格实时摘要。
 - **真实数据通道**：`scripts/mcp-proxy.mjs` 透明包着 `probably-stolen-mcp`，不改工具协议；工具调用、`get_live_shop` 的日/现金、`get_shop_report` 的 `totalWealth` 与 `reportEvents` 会自动进入事件账本。
 - **可审计的指标**：所有汇总都从 `data/events.jsonl` 推导，原始事件保留。省时、资产差、事件关联收入、额外收益分开标注，不混成一张“AI 战绩”。
 - **规则速查**：本地可搜索官方模组指南、MCP 实玩指南、工具说明和整理速查（`/api/rules/search?q=`）。网页右下角也直接可查。
-- **FDE 可调用规则 CLI**：`node scripts/rules-query.mjs "罚款 被捕 条件"` 直接返回带来源章节的规则片段，无需 web 服务。
+- **小蛛可调用规则 CLI**：`node scripts/rules-query.mjs "罚款 被捕 条件"` 直接返回带来源章节的规则片段，无需 web 服务。
 - **公共页面**：`npm run build:pages` 生成 `docs/`，由 GitHub Pages 托管；页面会读取 `data.json` 静态快照并标注最后更新时间。
+- **公开页底部抖音入口**：加入老板的抖音二维码；页头有“抖音二维码 ↓”锚点，窄屏下自动改为纵向卡片。
 
 ### 当前边界（必须先说清楚）
 
-1. **它是执行层的观测/呈现/记录层，不是自带大模型的自动打游戏程序。** 真正做决策与调用工具的是你在 DSH 里的 FDE-07 会话 + `probably-stolen-mcp`。
+1. **它是执行层的观测/呈现/记录层，不是自带大模型的自动打游戏程序。** 真正做决策与调用工具的是你在 DSH 里的小蛛会话 + `probably-stolen-mcp`。
 2. 游戏端桥还没在这台机器上启用，所以没有“真实游戏 e2e 已验证”的声明。公共页面是演示数据。
 3. “节省时间”是**估算**：`configured-human-baseline-estimate`，默认人工基线是可改的配置，不是实测。实测部分只有 AI 自己的 `decision.seconds`。
 4. `totalWealth` 是游戏的总资产估值，不是会计利润。日结缺少 `profit` 时，界面显示 `≈` 并使用 `wealthEnd - wealthStart`。
@@ -60,7 +61,7 @@ npm run reset
 ## 架构
 
 ```text
-DSH 里的 FDE-07 会话
+DSH 里的小蛛会话
   │（MCP stdio）
   ▼
 scripts/mcp-proxy.mjs ────── 透明转发 JSON-RPC ─────► npx -y probably-stolen-mcp
@@ -132,7 +133,7 @@ node scripts/fde-ingest.mjs '{"type":"event.used","eventId":"event-id-from-repor
 node scripts/fde-ingest.mjs '{"type":"day.close","day":1,"profit":160,"wealthStart":410,"wealthEnd":620,"trades":2,"note":"记录利润"}'
 
 # 优化提案状态
-node scripts/fde-ingest.mjs '{"type":"proposal","proposalId":"p-001","title":"先优化老板的犹豫时间","detail":"决策超过15秒，默认采用FDE-07的方案","status":"signed","day":1}'
+node scripts/fde-ingest.mjs '{"type":"proposal","proposalId":"p-001","title":"先优化老板的犹豫时间","detail":"决策超过15秒，默认采用小蛛的方案","status":"signed","day":1}'
 ```
 
 也可以给 `fde-ingest.mjs` 传 `--file event.json` 或 `-`（从 stdin 读）。这需要 FDE 的会话有本地命令工具；若没有，可让老板的监听脚本代发。
@@ -200,7 +201,7 @@ node scripts/github-sync.mjs 'Update FDE snapshot'
 - 本地服务默认仅绑定 `127.0.0.1:8787`；不要把端口转发到公网。
 - `data/events.jsonl`、`data/state.json` 不进 Git（`.gitignore`）。`docs/data.json` 是**主动发布**的公共快照。
 - 公开快照不包含令牌、本机路径或 API Key。不要把 `FDE_INGEST_TOKEN`、MCP 连接 token 写进 README/提交记录。
-- 真实直播时 `PROBABLY_STOLEN_READ_ONLY=1` 适用于只读彩排；动作模式只在试验档，并按《FDE-07 直播章程》的权限和审批边界执行。
+- 真实直播时 `PROBABLY_STOLEN_READ_ONLY=1` 适用于只读彩排；动作模式只在试验档，并按《小蛛直播章程》的权限和审批边界执行。
 - 所有游戏操作只走游戏原生规则和 MCP 工具：不伪造数据，不用作弊，不修改存档文件。
 
 ## 目录
@@ -212,7 +213,7 @@ fde-console/
 ├─ public/
 │  ├─ index.html / style.css / app.js       # Dashboard
 │  ├─ overlay.html / overlay.css / overlay.js # OBS 人物叠加层
-│  └─ assets/fde-07.webp      # 老板设计的 FDE-07 黑蜘蛛立绘
+│  └─ assets/xiaozhu.webp      # 老板设计的小蛛黑蜘蛛立绘
 ├─ lib/
 │  ├─ metrics.mjs             # 所有指标由事件重新推导
 │  ├─ store.mjs               # JSONL 事件账本
@@ -241,7 +242,7 @@ npm test
 ## 许可与来源
 
 - 本目录的代码/文案：MIT（见 `LICENSE`）。
-- FDE-07 黑蜘蛛立绘、老浣小浣熊立绘由老板提供，不属于 MIT 授权范围；未经老板许可不要单独再分发。
+-小蛛黑蜘蛛立绘、老浣小浣熊立绘由老板提供，不属于 MIT 授权范围；未经老板许可不要单独再分发。
 - 游戏《Probably Stolen》及其资产的版权属于原权利人。
 - `probably-stolen-mcp` 是 ctsquire 的 MIT 开源项目；本控制台不捆绑其代码，仅在运行时通过本地 stdio 调用。
 - 官方模组指南与 MCP 说明只在本地作为规则资料加载，不随公共仓库重新分发。

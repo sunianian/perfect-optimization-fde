@@ -40,7 +40,7 @@ function paint(state) {
   $("#statEvents").textContent = observed > 0 ? `${t.eventsUsed ?? 0}/${observed}` : "—";
   const dot = $("#dot");
   if (dot) dot.style.background = state.demo ? "var(--amber)" : state.active ? "var(--mint)" : "var(--muted)";
-  if (qs.has("preview")) document.title = `FDE-07 overlay · ${state.activity?.label || "预览"}`;
+  if (qs.has("preview")) document.title = `小蛛 overlay · ${state.activity?.label || "预览"}`;
 }
 
 async function load() {

@@ -18,7 +18,7 @@ if (!TOKEN) {
 const OWNER = process.env.FDE_GITHUB_OWNER || 'sunianian';
 const REPO = process.env.FDE_GITHUB_REPO || 'perfect-optimization-fde';
 const BRANCH = process.env.FDE_GITHUB_BRANCH || 'main';
-const MESSAGE = process.argv.slice(2).join(' ') || 'Publish FDE-07 execution console';
+const MESSAGE = process.argv.slice(2).join(' ') || 'Publish小蛛execution console';
 const API = `https://api.github.com/repos/${OWNER}/${REPO}`;
 const SKIP_DIRS = new Set(['.git', 'node_modules', 'data']);
 

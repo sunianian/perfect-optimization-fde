@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>完美优化 · 直播画面设计稿</title>
+<style>
+  :root {
+    --ink: #080b10;
+    --white: #f2f0e8;
+    --soft: #dedcd3;
+    --muted: #8e9897;
+    --green: #8ce8b0;
+    --red: #e24934;
+    --cyan: #76d8d3;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: var(--ink); }
+  body {
+    position: relative; color: var(--white);
+    font-family: "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    background:
+      radial-gradient(850px 650px at 78% 30%, rgba(10, 60, 63, .55), transparent 67%),
+      radial-gradient(650px 420px at 9% 90%, rgba(110, 30, 20, .24), transparent 71%),
+      linear-gradient(125deg, #05080d, #0b151a 55%, #071115);
+  }
+  body::before {
+    content: ""; position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(118,216,211,.032) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(118,216,211,.032) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+  body::after {
+    content: ""; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at center, transparent 30%, rgba(0,0,0,.55) 100%);
+  }
+  .stage {
+    position: absolute; left: 86px; top: 178px; right: 86px; bottom: 132px;
+    border: 1px dashed rgba(242,240,232,.14);
+  }
+  .stage span {
+    position: absolute; left: 0; right: 0; top: 51%; transform: translateY(-50%);
+    text-align: center; color: rgba(242,240,232,.24);
+    font-size: 22px; letter-spacing: .32em;
+  }
+  .live {
+    position: absolute; left: 67px; top: 45px; display: flex; align-items: center; gap: 14px;
+    font-size: 22px; color: var(--soft);
+  }
+  .live i { width: 12px; height: 12px; border-radius: 50%; background: var(--red); }
+  .live b { font: 600 22px/1 Consolas, monospace; letter-spacing: .08em; }
+  .kicker {
+    position: absolute; left: 66px; top: 98px;
+    font: 500 20px/1 Consolas, monospace; letter-spacing: .09em; color: var(--cyan);
+  }
+  h1 {
+    position: absolute; left: 59px; top: 135px; margin: 0;
+    font-size: 132px; line-height: 1; font-weight: 800; letter-spacing: .075em;
+  }
+  .tag {
+    position: absolute; left: 702px; top: 147px; width: 245px;
+    border: 2px solid var(--cyan); padding: 13px 18px 15px; color: var(--cyan);
+  }
+  .tag b { display: block; font: 600 30px/1.1 Consolas, monospace; letter-spacing: .02em; }
+  .tag span { display: block; margin-top: 10px; font: 400 15px/1 Consolas, monospace; letter-spacing: .04em; }
+  .sub {
+    position: absolute; left: 66px; top: 312px; display: flex; align-items: center; gap: 19px;
+    font-size: 39px; line-height: 1;
+  }
+  .sub .redline { width: 62px; height: 3px; background: var(--red); }
+  .sub small { font-size: 27px; color: var(--soft); }
+
+  .card {
+    position: absolute; right: 124px; top: 109px; width: 676px; height: 740px;
+    color: #141618; background: var(--white);
+    box-shadow: 0 28px 70px rgba(0,0,0,.55);
+    padding: 33px 36px 0;
+    border-top: 8px solid var(--green);
+  }
+  .card .top { display: flex; justify-content: space-between; align-items: center; font: 600 22px/1 Consolas, monospace; padding-bottom: 17px; border-bottom: 2px solid rgba(20,22,24,.35); }
+  .card .top em { font-style: normal; color: var(--red); font-size: 24px; }
+  .card .subject { position: relative; padding: 18px 0 14px; border-bottom: 1px solid rgba(20,22,24,.26); }
+  .card .subject label { display: block; font-size: 18px; color: #535756; }
+  .card .subject strong { display: block; margin-top: 8px; font-size: 42px; font-weight: 800; line-height: 1.2; }
+  .card .subject small { position: absolute; right: 0; bottom: 22px; font-size: 17px; color: #535756; }
+  .card .field { display: flex; align-items: flex-start; gap: 12px; border-bottom: 1px solid rgba(20,22,24,.26); padding: 17px 0 15px; }
+  .card .field label { flex: 0 0 63px; font-size: 20px; font-weight: 800; color: #4c5351; }
+  .card .field p { margin: 0; font-size: 26px; line-height: 1.5; }
+  .card .approve { margin-top: 19px; }
+  .card .approve .label { font-size: 21px; font-weight: 800; margin-bottom: 13px; }
+  .card .boxes { display: flex; align-items: center; gap: 16px; }
+  .card .box { width: 200px; height: 46px; border: 2px solid rgba(20,22,24,.5); display: grid; place-items: center; font-size: 22px; }
+  .card .box.sign { border-color: var(--green); font-weight: 800; }
+  .card .boxes small { margin-left: auto; color: #525856; font-size: 19px; }
+  .card .fine { position: absolute; left: 36px; right: 36px; bottom: 20px; padding-top: 12px; border-top: 1px solid rgba(20,22,24,.18); display: flex; justify-content: space-between; font-size: 15px; color: #5e6360; }
+  .card .fine span:last-child { font: 400 15px/1 Consolas, monospace; }
+
+  .quote { position: absolute; left: 67px; bottom: 83px; }
+  .quote .who { display: flex; align-items: center; gap: 14px; color: var(--cyan); font: 600 23px/1 Consolas, monospace; margin-bottom: 20px; }
+  .quote .who span { color: var(--muted); font: 400 17px/1 "Microsoft YaHei", sans-serif; border: 1px solid rgba(142,152,151,.7); padding: 5px 8px; }
+  .quote p { margin: 0; font-family: "Noto Serif SC", "STSong", serif; font-size: 61px; font-weight: 700; letter-spacing: .035em; line-height: 1.1; }
+  .demand { position: absolute; right: 67px; bottom: 48px; text-align: right; }
+  .demand .hash { color: var(--red); font-size: 26px; font-weight: 800; margin-bottom: 13px; }
+  .demand p { margin: 6px 0 0; font-size: 23px; color: var(--soft); }
+  .foot { position: absolute; left: 0; right: 0; bottom: 21px; text-align: center; font-size: 15px; color: rgba(242,240,232,.38); letter-spacing: .03em; }
+</style>
+</head>
+<body>
+  <div class="stage"><span>此处铺 16:9 游戏画面</span></div>
+
+  <div class="live"><i></i><b>LIVE</b><span>·</span><span>每场只签一次</span></div>
+  <div class="kicker">小蛛 / OPTIMIZATION NIGHT</div>
+  <h1>完美优化</h1>
+  <div class="tag"><b>小蛛</b><span>CUSTOMER SUCCESS</span></div>
+  <div class="sub"><div class="redline"></div><span>我的 FDE 是 AI</span><small>／ 第 01 夜</small></div>
+
+  <div class="card">
+    <div class="top"><span>OPTIMIZATION PROPOSAL</span><em>#001</em></div>
+    <div class="subject">
+      <label>优化对象</label>
+      <strong>老板本人</strong>
+      <small>NIGHT 01 · 入职</small>
+    </div>
+    <div class="field"><label>问题</label><p>每次开门前，老板平均犹豫 7 次。</p></div>
+    <div class="field"><label>建议</label><p>决策超过 15 秒，默认采用小蛛的方案。</p></div>
+    <div class="field"><label>风险</label><p>您会越来越不需要亲自做决定。</p></div>
+    <div class="field"><label>复盘</label><p>今晚实际记下：犹豫几次？省下多少时间？</p></div>
+    <div class="approve">
+      <div class="label">优化委员会</div>
+      <div class="boxes">
+        <div class="box sign">□ 签字</div>
+        <div class="box">□ 打回</div>
+        <small>评论区只投一次</small>
+      </div>
+    </div>
+    <div class="fine"><span>最终交付标准：客户退出日常经营</span><span>小蛛 · CUSTOMER SUCCESS</span></div>
+  </div>
+
+  <div class="quote">
+    <div class="who">小蛛 <span>AI 角色配音</span></div>
+    <p>“当然，选择权在您。”</p>
+  </div>
+
+  <div class="demand">
+    <div class="hash">#优化老板#</div>
+    <p>需求池：评论区投稿一个待优化项</p>
+    <p>每晚一条 · 签字 / 打回</p>
+  </div>
+
+  <div class="foot">视觉概念稿 · 数字与提案为占位示意 · 直播时以最新真实游戏状态为准</div>
+</body>
+</html>

@@ -191,6 +191,30 @@ button, input { font: inherit; }
 .method-body p { margin: 6px 0; }
 .method-body code { color: var(--cyan); font: 11px var(--mono); }
 .method-body em { color: var(--amber); font-style: normal; }
+
+.douyin-follow {
+  display: flex; justify-content: space-between; align-items: center; gap: 28px;
+  position: relative; overflow: hidden; margin-top: 18px; padding: 24px 30px 24px 34px;
+  color: #1d1812; border: 1px solid rgba(180,154,112,.6); border-radius: 4px;
+  background: linear-gradient(120deg, #f3eddf 0%, #e8dec8 100%);
+  box-shadow: 0 18px 48px rgba(0,0,0,.28); scroll-margin-top: 20px;
+}
+.douyin-follow::after {
+  content: "DOUYIN"; position: absolute; right: 224px; bottom: 5px;
+  color: rgba(90,64,34,.06); font: 700 70px/1 var(--mono); letter-spacing: .05em; pointer-events: none;
+}
+.douyin-copy { position: relative; z-index: 1; max-width: 580px; }
+.douyin-copy .kicker { color: #8b603c; font-size: 11px; letter-spacing: .14em; }
+.douyin-copy h2 { margin: 8px 0 6px; font: 700 clamp(24px, 3vw, 36px)/1.25 var(--serif); letter-spacing: .04em; }
+.douyin-copy p { margin: 0; color: #63523e; font-size: 13px; line-height: 1.75; }
+.douyin-qr {
+  flex: 0 0 auto; position: relative; z-index: 1; width: 190px; margin: 0;
+  padding: 8px 8px 6px; text-align: center; border: 1px solid #b9a489; border-radius: 20px;
+  background: #f7f1e5; box-shadow: 0 12px 30px rgba(73,48,21,.25); transform: rotate(1.2deg);
+}
+.douyin-qr img { display: block; width: 100%; height: auto; border-radius: 14px; }
+.douyin-qr figcaption { margin-top: 5px; color: #715b42; font: 600 10px/1.5 var(--mono); letter-spacing: .08em; }
+.douyin-follow:target .douyin-qr { outline: 3px solid var(--amber); outline-offset: 5px; }
 .footer { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; padding: 19px 2px 5px; color: var(--dim); font-size: 10px; letter-spacing: .07em; }
 
 @keyframes pulse { 0%,100% { box-shadow: 0 0 0 3px rgba(140,232,176,.12); } 50% { box-shadow: 0 0 0 7px rgba(140,232,176,.03); } }
@@ -212,5 +236,8 @@ button, input { font: inherit; }
   .portrait-wrap { height: 370px; }
   .brand h1 span { display: block; margin: 4px 0 0; }
   .kpi-value { font-size: 30px; }
+  .douyin-follow { flex-direction: column; align-items: flex-start; gap: 18px; padding: 22px; }
+  .douyin-follow::after { display: none; }
+  .douyin-qr { width: 175px; transform: none; }
   .footer { flex-direction: column; gap: 4px; }
 }

@@ -143,7 +143,7 @@ function renderEvents(state) {
   const list = $("#eventList");
   if (!events.length) {
     list.innerHTML =
-      '<p class="empty">还没有观察到价格事件。FDE 每次读晨报时，把它看到的 <code>reportEvents</code> 记到这里；没有观察就不填。</p>';
+      '<p class="empty">还没有观察到价格事件。小蛛每次读晨报时，把它看到的 <code>reportEvents</code> 记到这里；没有观察就不填。</p>';
     return;
   }
   list.innerHTML = events
@@ -240,7 +240,7 @@ function renderProposals(state) {
   const proposals = state.proposals || [];
   const el = $("#proposalList");
   if (!proposals.length) {
-    el.innerHTML = '<p class="empty">还没有优化提案。FDE 第一次递单时，会从这里开始出现。</p>';
+    el.innerHTML = '<p class="empty">还没有优化提案。小蛛第一次递单时，会从这里开始出现。</p>';
     return;
   }
   el.innerHTML = proposals
@@ -276,7 +276,7 @@ function render(state) {
 async function askRules(query) {
   const result = $("#ruleResults");
   if (transport === "static") {
-    result.innerHTML = '<p class="empty">公开快照只带控制台画面，不提供规则搜索。请在本机启动 FDE 服务后查询。</p>';
+    result.innerHTML = '<p class="empty">公开快照只带控制台画面，不提供规则搜索。请在本机启动小蛛服务后查询。</p>';
     return;
   }
   result.innerHTML = '<p class="empty">在规则库里查……</p>';

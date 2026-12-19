@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "FDE-07 执行层：实时看板、OBS 角色叠加层、行动账本与事件利用指标",
+  "description": "小蛛执行层：实时看板、OBS 角色叠加层、行动账本与事件利用指标",
   "scripts": {
     "start": "node server.mjs",
     "seed:demo": "node scripts/seed-demo.mjs",
