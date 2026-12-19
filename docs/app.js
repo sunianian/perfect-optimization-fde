@@ -13,6 +13,8 @@ let stream = null;
 let lastReceivedAt = Date.now();
 let selectedDay = null;
 let lastWireText = "";
+let timelineFilter = "worth";
+let timelineDayFilter = "all";
 
 const escapeHtml = (value) =>
   String(value ?? "")
@@ -51,6 +53,15 @@ const fmtClock = (iso) => {
   return Number.isFinite(d.getTime()) ? timeFormat.format(d) : "—";
 };
 const fmtSince = (iso) => (iso ? `自 ${fmtClock(iso)}` : "");
+const pnlClass = (value) => (finite(value) ? (value < 0 ? "loss" : value > 0 ? "gain" : "") : "");
+const analystContent = (html) =>
+  `<span class="analyst-seal">蛛评</span><div class="analyst-copy">${html}</div>`;
+function setAnalyst(selector, html) {
+  const el = $(selector);
+  if (!el) return;
+  el.innerHTML = html ? analystContent(html) : "";
+  el.hidden = !html;
+}
 
 const kindLabel = {
   session: "启",
@@ -146,7 +157,9 @@ function renderKpis(state) {
       ? `${t.timedDecisions} 条带计时 · 实际 ${fmtDuration(t.aiSeconds)}`
       : "尚无带耗时的决策";
 
-  $("#kpiProfit").textContent = hasDays ? fmtSigned(t.netProfit ?? 0, approxProfit) : "—";
+  const kpiProfitEl = $("#kpiProfit");
+  kpiProfitEl.textContent = hasDays ? fmtSigned(t.netProfit ?? 0, approxProfit) : "—";
+  kpiProfitEl.className = `kpi-value ${hasDays ? pnlClass(t.netProfit) : ""}`.trim();
   const profitParts = [`${measuredDays} 天记录`];
   if (derivedDays) profitParts.push(`${derivedDays} 天流水推算`);
   if (estimatedDays) profitParts.push(`${estimatedDays} 天资产差估算`);
@@ -212,7 +225,7 @@ function renderVerdict(state) {
         ? "（按资产差估算）"
         : "";
   const parts = [
-    `第 ${last.day} 夜，账上净增 <b>${escapeHtml(fmtSigned(last.profit, last.basis === "wealth-delta"))}</b>${suffix}。`,
+    `第 ${last.day} 夜，账上净增 <b class="verdict-pnl ${pnlClass(last.profit)}">${escapeHtml(fmtSigned(last.profit, last.basis === "wealth-delta"))}</b>${suffix}。`,
   ];
   if ((t.decisions ?? 0) > 0) {
     parts.push(`小蛛替你动了 <b>${fmtInt(t.decisions)}</b> 次脑子，省下约 <b>${escapeHtml(fmtDuration(t.savedSeconds))}</b>。这时间归你，别又拿来犹豫。`);
@@ -263,6 +276,7 @@ function renderDaily(state) {
     tabsEl.innerHTML = "";
     sheetEl.innerHTML = '<div class="daily-empty">还没有日结记录，所以这里还没有流水。接上真实交易或载入演示账本后，每一夜都会长出一行账。</div>';
     fineEl.textContent = "没有记录，就不显示收入、成本、客单价或净利。";
+    setAnalyst("#dailyAnalysis", "");
     return;
   }
 
@@ -295,7 +309,7 @@ function renderDaily(state) {
       finite(ops.expenses) ? `${ops.daysWithOperations ?? "—"} 天合计` : "还没有日常支出",
     ),
     cell(
-      "profit",
+      `profit ${pnlClass(ops.operatingProfit)}`,
       "营业净利",
       fmtSigned(ops.operatingProfit),
       "营收 − 商品成本 − 日常支出",
@@ -321,7 +335,7 @@ function renderDaily(state) {
       const basis = basisLabel[d.basis] || "口径未知";
       return `<button type="button" class="day-tab ${active ? "active" : ""}" data-day="${d.day}" aria-pressed="${active}" title="${escapeHtml(`第 ${d.day} 营业日 · ${basis}`)}">
         <span class="dt-d">D${String(d.day).padStart(2, "0")}<span class="dt-flag">${flag[d.basis] || ""}</span></span>
-        <strong class="dt-profit ${finite(d.profit) && d.profit < 0 ? "negative" : ""}">${escapeHtml(fmtDelta(d.profit, d.basis === "wealth-delta"))}</strong>
+        <strong class="dt-profit ${pnlClass(d.profit)}">${escapeHtml(fmtDelta(d.profit, d.basis === "wealth-delta"))}</strong>
         <span class="dt-sub">${fmtInt(d.tradeCount)} 笔 · ${fmtInt(d.visitors)} 客</span>
       </button>`;
     })
@@ -368,7 +382,7 @@ function renderDaily(state) {
 
   sheetEl.innerHTML = `<div class="day-sheet-head">
       <div><span class="ds-kicker">DAY ${String(day.day).padStart(2, "0")} / NIGHT LEDGER</span><h3>第 ${day.day} 营业日</h3></div>
-      <div class="day-profit"><small>当日净利</small><strong class="${finite(day.profit) && day.profit < 0 ? "negative" : ""}">${escapeHtml(fmtSigned(day.profit, day.basis === "wealth-delta"))}</strong>${basisBadge}</div>
+      <div class="day-profit"><small>当日净利</small><strong class="${pnlClass(day.profit)}">${escapeHtml(fmtSigned(day.profit, day.basis === "wealth-delta"))}</strong>${basisBadge}</div>
     </div>
     ${opsWaterfall(day)}
     <div class="ops-metrics">${metrics}</div>
@@ -376,6 +390,29 @@ function renderDaily(state) {
       <div><h4>当晚流水 / ${fmtInt(day.tradeCount)} 笔</h4>${orderRows}</div>
       <div class="day-voice">${review}<div class="shift-stats">${shifts.join("")}</div><p class="fine">${escapeHtml(day.note || "本日无额外备注。")}</p></div>
     </div>`;
+  const dailyBits = [];
+  const topOrder = [...orders].filter((o) => finite(o.profit)).sort((a, b) => b.profit - a.profit)[0];
+  if (topOrder) {
+    dailyBits.push(
+      `最赚的一笔是「${escapeHtml(topOrder.summary)}」，落袋 <b class="${pnlClass(topOrder.profit)}">${escapeHtml(fmtSigned(topOrder.profit))}</b>。`,
+    );
+  }
+  if (finite(day.grossMargin) && finite(ops.grossMargin)) {
+    dailyBits.push(
+      `毛利率 ${fmtPercent(day.grossMargin)}，${day.grossMargin >= ops.grossMargin ? "高于" : "低于"}全周 ${fmtPercent(ops.grossMargin)}。`,
+    );
+  }
+  if (finite(day.conversion) && finite(ops.conversion)) {
+    dailyBits.push(
+      `成交率 ${fmtPercent(day.conversion)}（全周 ${fmtPercent(ops.conversion)}），${day.conversion >= ops.conversion ? "今天客人比较给面子。" : "今天客人只是来看看。"}`,
+    );
+  }
+  if ((day.timedDecisions ?? 0) > 0) {
+    dailyBits.push(
+      `小蛛花 ${fmtDuration(day.aiSeconds)} 处理了 ${fmtInt(day.decisionCount)} 件事${finite(day.savedSeconds) ? `，按基线省下约 ${fmtDuration(day.savedSeconds)}` : ""}。`,
+    );
+  }
+  setAnalyst("#dailyAnalysis", dailyBits.join(""));
   fineEl.textContent =
     `日结口径：营收与商品成本来自带 day 的逐笔成交，day.close 可覆盖；日常支出为日结中的非商品成本。` +
     `${measured} 天记录利润，${derived} 天按流水推算，${estimated} 天按资产差估算。`;
@@ -567,6 +604,37 @@ function renderPulse(state) {
     ? details.join("")
     : '<p class="pulse-empty">这份快照还没有委托、交易所、夜服、库存或晨报字段。</p>';
   if (detailEl) detailEl.hidden = false;
+
+  const pulseBits = [];
+  const topFaction = [...repFactions].filter((f) => finite(f.amount)).sort((a, b) => b.amount - a.amount)[0];
+  if (topFaction) {
+    const contact = byFaction.get(topFaction.id);
+    pulseBits.push(
+      `声望最高的是 ${escapeHtml(topFaction.name)}（${escapeHtml(fmtDelta(topFaction.amount))}，${escapeHtml(topFaction.bandLabel || "未知")}）` +
+        `${finite(topFaction.delta) ? `，首周 ${escapeHtml(fmtDelta(topFaction.delta))}` : ""}` +
+        `${contact ? `，接触 ${fmtInt(contact.encounters)} 次` : ""}。`,
+    );
+  }
+  const negativeFactions = repFactions.filter((f) => finite(f.amount) && f.amount < 0);
+  if (negativeFactions.length) {
+    pulseBits.push(
+      `${negativeFactions.map((f) => `${escapeHtml(f.name)} ${escapeHtml(fmtDelta(f.amount))}`).join("、")} 还没转正。先把人缘补上，别只顾着数钱。`,
+    );
+  }
+  if ((customerStats.total ?? 0) > 0) {
+    const missed = (customerStats.total ?? 0) - (customerStats.deals ?? 0);
+    pulseBits.push(
+      `接待 ${fmtInt(customerStats.total)} 次，成交 ${fmtInt(customerStats.deals ?? 0)} 笔；` +
+        `${missed > 0 ? `${fmtInt(missed)} 位没掏钱就走了。` : "一个没跑。"}`,
+    );
+  }
+  if (finite(p.rentAmount) && finite(state.game?.credits)) {
+    const afterRent = state.game.credits - p.rentAmount;
+    pulseBits.push(
+      `交完今天的 ${fmtCredits(p.rentAmount)} 房租，账上还剩 ${fmtCredits(afterRent)}${afterRent < 0 ? "，还差一口。先别装没事。" : "。"}`,
+    );
+  }
+  setAnalyst("#pulseAnalysis", pulseBits.join(""));
 }
 
 function eventStatusLabel(event) {
@@ -584,6 +652,7 @@ function renderEvents(state) {
   if (!events.length) {
     list.innerHTML =
       '<p class="empty">还没有观察到价格事件。小蛛每次读晨报时，把它看到的 <code>reportEvents</code> 记到这里；没有观察就不填。</p>';
+    setAnalyst("#eventAnalysis", "");
     return;
   }
   list.innerHTML = events
@@ -613,6 +682,31 @@ function renderEvents(state) {
         </article>`;
     })
     .join("");
+
+  const eventBits = [];
+  const usedEvents = events
+    .filter((ev) => ev.used)
+    .sort((a, b) => (b.extraProfit ?? b.linkedRevenue ?? 0) - (a.extraProfit ?? a.linkedRevenue ?? 0));
+  if (usedEvents.length) {
+    const best = usedEvents[0];
+    const gain = finite(best.extraProfit)
+      ? `额外收益 ${fmtSigned(best.extraProfit, best.basis === "estimate")}`
+      : finite(best.linkedRevenue)
+        ? `关联收入 ${fmtCredits(best.linkedRevenue)}`
+        : "已利用";
+    eventBits.push(`真正薅到的是「${escapeHtml(best.name || best.id)}」：${gain}。`);
+  } else {
+    eventBits.push("一条事件都没用上。雷达亮着，不代表钱会自己来。");
+  }
+  const activeUnused = events.filter((ev) => ev.status === "active" && !ev.used);
+  if (activeUnused.length) {
+    eventBits.push(`还在窗口里没动手的：${activeUnused.map((ev) => escapeHtml(ev.name || ev.id)).join("、")}。别等它凉了再拍大腿。`);
+  }
+  const expiredUnused = events.filter((ev) => ev.status === "ended" && !ev.used).length;
+  if (expiredUnused) {
+    eventBits.push(`已经过期 ${fmtInt(expiredUnused)} 条。记在账上当学费。`);
+  }
+  setAnalyst("#eventAnalysis", eventBits.join(""));
 }
 
 function renderLedger(state) {
@@ -623,6 +717,7 @@ function renderLedger(state) {
     $("#profitBars").innerHTML = '<p class="empty">还没有营业日结账记录。数字会从 day.close 事件长出来。</p>';
     $("#ledgerTable").innerHTML = "";
     $("#ledgerFine").textContent = "没有记录，就不显示赚了多少。";
+    setAnalyst("#ledgerAnalysis", "");
     return;
   }
   const values = days.map((d) => (finite(d.profit) ? d.profit : 0));
@@ -631,7 +726,7 @@ function renderLedger(state) {
     .map((day) => {
       const value = finite(day.profit) ? day.profit : 0;
       const h = Math.max(3, Math.round((Math.abs(value) / maxAbs) * 42));
-      const cls = `${value < 0 ? "negative" : ""} ${day.basis === "wealth-delta" ? "estimated" : ""}`;
+      const cls = `${pnlClass(value)} ${day.basis === "wealth-delta" ? "estimated" : ""}`;
       return `<div class="profit-bar ${cls}" title="${escapeHtml(`第 ${day.day} 天：${fmtSigned(value, day.basis === "wealth-delta")}`)}">
         <span class="bval">${escapeHtml(fmtSigned(value, day.basis === "wealth-delta"))}</span>
         <div class="bar" style="height:${h}px"></div>
@@ -645,43 +740,166 @@ function renderLedger(state) {
         <span>第 ${escapeHtml(day.day ?? "?")} 天 · ${day.basis === "reported" ? "记录利润" : day.basis === "derived" ? "流水推算" : day.basis === "wealth-delta" ? "资产差估算" : "口径缺失"}
           ${day.note ? `<small>${escapeHtml(day.note)}</small>` : ""}
         </span>
-        <strong class="${day.profit < 0 ? "negative" : ""}">${escapeHtml(fmtSigned(day.profit, day.basis === "wealth-delta"))}</strong>
+        <strong class="${pnlClass(day.profit)}">${escapeHtml(fmtSigned(day.profit, day.basis === "wealth-delta"))}</strong>
       </div>`,
     )
     .join("");
+  const plotted = days.filter((d) => finite(d.profit));
+  const bestDay = [...plotted].sort((a, b) => b.profit - a.profit)[0];
+  const worstDay = [...plotted].sort((a, b) => a.profit - b.profit)[0];
+  const lossDays = plotted.filter((d) => d.profit < 0).length;
+  const ledgerBits = [];
+  if (bestDay && worstDay && bestDay.day !== worstDay.day) {
+    ledgerBits.push(
+      `最赚的是第 ${bestDay.day} 夜 ${fmtSigned(bestDay.profit, bestDay.basis === "wealth-delta")}，最薄的是第 ${worstDay.day} 夜 ${fmtSigned(worstDay.profit, worstDay.basis === "wealth-delta")}。`,
+    );
+  }
+  if (plotted.length) {
+    ledgerBits.push(
+      lossDays
+        ? `${fmtInt(lossDays)} 天是绿的；整周合计 ${fmtSigned(t.netProfit ?? 0, (t.profitEstimatedDays ?? 0) > 0)}。`
+        : `${fmtInt(plotted.length)} 天全是红的，最薄的一天也没让你倒贴。`,
+    );
+    ledgerBits.push(`日均 ${fmtSigned(t.netProfit / plotted.length, (t.profitEstimatedDays ?? 0) > 0)}。`);
+  }
+  setAnalyst("#ledgerAnalysis", ledgerBits.join(""));
   const derivedDays = t.profitDerivedDays ?? 0;
   $("#ledgerFine").textContent =
     `合计按日结：${t.profitMeasuredDays} 天有记录利润，${derivedDays} 天按流水推算，${t.profitEstimatedDays} 天用 totalWealth 前后差估算。` +
-    (t.profitEstimatedDays ? " 有估算口径时总额前带 ≈。" : " 未使用资产差估算。");
+    (t.profitEstimatedDays ? " 有估算口径时总额前带 ≈。" : " 未使用资产差估算。") +
+    " 配色按 A 股习惯：红涨、绿跌。";
+}
+
+const TIMELINE_KINDS = ["session", "status", "observation", "event", "event-use", "shop", "reputation", "customer", "inventory", "decision", "trade", "day", "proposal", "alert", "note"];
+const TIMELINE_FILTERS = [
+  ["worth", "值得看"],
+  ["decision", "决策"],
+  ["trade", "成交"],
+  ["event", "事件"],
+  ["customer", "对象"],
+  ["day", "账本"],
+  ["all", "全部"],
+];
+const TIMELINE_WORTH_QUOTA = { trade: 3, decision: 3, "event-use": 1, customer: 1 };
+
+function timelineRowsWorth(rows) {
+  const picked = [];
+  for (const [kind, limit] of Object.entries(TIMELINE_WORTH_QUOTA)) {
+    picked.push(
+      ...rows
+        .filter((row) => row.kind === kind)
+        .sort((a, b) => (finite(b.impact) ? b.impact : -Infinity) - (finite(a.impact) ? a.impact : -Infinity))
+        .slice(0, limit),
+    );
+  }
+  picked.push(...rows.filter((row) => row.kind === "alert"));
+  return picked.sort((a, b) => Date.parse(b.ts || 0) - Date.parse(a.ts || 0));
+}
+
+function timelineFiltered(rows, filter) {
+  if (filter === "all") return rows;
+  if (filter === "event") return rows.filter((row) => row.kind === "event" || row.kind === "event-use");
+  return rows.filter((row) => row.kind === filter);
 }
 
 function renderTimeline(state) {
   const rows = state.timeline || [];
-  $("#timelineBadge").textContent = rows.length ? `最近 ${Math.min(rows.length, 70)} 条` : "暂无活动";
+  const badge = $("#timelineBadge");
+  const digestEl = $("#timelineDigest");
+  const filtersEl = $("#timelineFilters");
+  const dayEl = $("#timelineDay");
   const el = $("#timeline");
+  const fineEl = $("#timelineFine");
+  badge.textContent = rows.length ? `原始 ${fmtInt(rows.length)} 条` : "暂无记录";
+
   if (!rows.length) {
-    el.innerHTML = '<div class="timeline-empty">还没有现场记录。接入 MCP 或载入演示数据后，这里会亮起来。</div>';
+    digestEl.hidden = true;
+    digestEl.innerHTML = "";
+    filtersEl.innerHTML = "";
+    dayEl.innerHTML = '<option value="all">全部营业日</option>';
+    el.innerHTML = '<div class="timeline-empty">还没有记录。接上真实的 MCP，或者载入演示账本，才有东西可复盘。</div>';
+    fineEl.textContent = "没有记录，就没有价值可谈。";
     return;
   }
-  el.innerHTML = rows
-    .map((row) => {
-      const kind = ["session", "status", "observation", "event", "event-use", "shop", "reputation", "customer", "inventory", "decision", "trade", "day", "proposal", "alert", "note"].includes(row.kind)
-        ? row.kind
-        : "note";
-      return `<div class="timeline-row">
-        <div class="t-time">${escapeHtml(fmtClock(row.ts))}</div>
-        <div class="t-kind ${kind}">${escapeHtml(kindLabel[kind] || "记")}</div>
-        <div class="t-copy"><strong>${escapeHtml(row.title || "事件")}</strong><p>${escapeHtml(row.detail || "")}</p></div>
-      </div>`;
-    })
-    .join("");
+
+  const recordedDays = (state.days || []).map((day) => day.day).filter(finite);
+  const dayValues = [
+    ...new Set(recordedDays.length ? recordedDays : rows.map((row) => row.day).filter(finite)),
+  ].sort((a, b) => a - b);
+  if (timelineDayFilter !== "all" && !dayValues.includes(Number(timelineDayFilter))) timelineDayFilter = "all";
+  dayEl.innerHTML =
+    '<option value="all">全部营业日</option>' +
+    dayValues.map((day) => `<option value="${day}">D${day}</option>`).join("");
+  dayEl.value = timelineDayFilter;
+
+  const allValidFilters = TIMELINE_FILTERS.map(([id]) => id);
+  if (!allValidFilters.includes(timelineFilter)) timelineFilter = "worth";
+  const dayRows = timelineDayFilter === "all"
+    ? rows
+    : rows.filter((row) => row.day === Number(timelineDayFilter));
+  const worthCount = timelineRowsWorth(dayRows).length;
+  const counts = { worth: worthCount, all: dayRows.length };
+  for (const [id] of TIMELINE_FILTERS) {
+    if (id !== "worth" && id !== "all") counts[id] = timelineFiltered(dayRows, id).length;
+  }
+  filtersEl.innerHTML = TIMELINE_FILTERS.map(([id, label]) =>
+    `<button type="button" data-tl-filter="${id}" aria-pressed="${timelineFilter === id}" class="${timelineFilter === id ? "active" : ""}">${label}<b>${fmtInt(counts[id] ?? 0)}</b></button>`,
+  ).join("");
+
+  const topTrade = [...rows].filter((row) => row.kind === "trade" && finite(row.impact)).sort((a, b) => b.impact - a.impact)[0];
+  const topDecision = [...rows].filter((row) => row.kind === "decision" && finite(row.impact)).sort((a, b) => b.impact - a.impact)[0];
+  const topEvent = [...rows].filter((row) => row.kind === "event-use" && finite(row.impact)).sort((a, b) => b.impact - a.impact)[0];
+  const digestBits = [];
+  if (topTrade) {
+    digestBits.push(`最赚的一笔是「${escapeHtml(topTrade.title)}」，${escapeHtml(topTrade.valueLabel)}。`);
+  }
+  if (topDecision) {
+    digestBits.push(`最省时的一签是「${escapeHtml(topDecision.title)}」，${escapeHtml(topDecision.valueLabel)}。`);
+  }
+  if (topEvent) {
+    const eventName = topEvent.eventName || topEvent.title.replace(/^事件利用：/, "");
+    digestBits.push(`薅得最狠的是「${escapeHtml(eventName)}」，${escapeHtml(topEvent.valueLabel)}。`);
+  }
+  if (digestBits.length) {
+    digestBits.push(`下面默认只留 ${fmtInt(timelineRowsWorth(rows).length)} 条值得看的；其余是过程记录，想查再用筛选。`);
+  }
+  digestEl.hidden = !digestBits.length;
+  digestEl.innerHTML = digestBits.length ? analystContent(`<p>${digestBits.join("")}</p>`) : "";
+
+  let visible;
+  if (timelineFilter === "worth") visible = timelineRowsWorth(dayRows);
+  else visible = timelineFiltered(dayRows, timelineFilter);
+  visible = [...visible].sort((a, b) => Date.parse(b.ts || 0) - Date.parse(a.ts || 0));
+
+  if (!visible.length) {
+    el.innerHTML = '<div class="timeline-empty">这个筛选下没记录。换个类别，或者去「全部」翻旧账。</div>';
+  } else {
+    el.innerHTML = visible
+      .map((row) => {
+        const kind = TIMELINE_KINDS.includes(row.kind) ? row.kind : "note";
+        const tone = ["gain", "loss", "time", "relation", "info", "alert"].includes(row.valueTone) ? row.valueTone : "system";
+        const dayText = finite(row.day) ? `D${fmtInt(row.day)}` : "—";
+        return `<div class="timeline-row">
+          <div class="t-time"><span>${dayText}</span><small>${escapeHtml(fmtClock(row.ts))}</small></div>
+          <div class="t-kind ${kind}">${escapeHtml(kindLabel[kind] || "记")}</div>
+          <div class="t-copy"><strong>${escapeHtml(row.title || "事件")}</strong><p>${escapeHtml(row.detail || "")}</p></div>
+          <span class="t-value ${tone}">${escapeHtml(row.valueLabel || "留档")}</span>
+        </div>`;
+      })
+      .join("");
+  }
+  fineEl.textContent =
+    "「值得看」按类别挑影响最大的几条：成交看落袋利润，决策看相对人工基线省下的时间（估），事件看额外收益。其余记录用筛选和营业日查。";
 }
 
 function renderProposals(state) {
   const proposals = state.proposals || [];
   const el = $("#proposalList");
+  const badge = $("#proposalBadge");
   if (!proposals.length) {
     el.innerHTML = '<p class="empty">还没有优化提案。小蛛第一次递单时，会从这里开始出现。</p>';
+    if (badge) badge.textContent = "暂无提案";
+    setAnalyst("#proposalAnalysis", "");
     return;
   }
   el.innerHTML = proposals
@@ -695,6 +913,23 @@ function renderProposals(state) {
       </article>`;
     })
     .join("");
+
+  const open = proposals.filter((p) => p.status === "open");
+  const signed = proposals.filter((p) => p.status === "signed").length;
+  if (badge) badge.textContent = open.length ? `${fmtInt(open.length)} 张待签` : `${fmtInt(signed)} 张已签`;
+  const proposalBits = [];
+  if (open.length) {
+    const oldest = [...open].sort((a, b) => (a.day ?? 999) - (b.day ?? 999))[0];
+    const age = finite(oldest.day) && finite(state.game?.day) ? state.game.day - oldest.day : null;
+    proposalBits.push(
+      `还有 ${fmtInt(open.length)} 张单等你签` +
+        (age !== null ? `；最老那张第 ${fmtInt(oldest.day)} 天递的，已经压了 ${fmtInt(age)} 天。` : "。") +
+        "签不完就先打回，别让它当传家宝。",
+    );
+  } else {
+    proposalBits.push(`没有待签单。已签 ${fmtInt(signed)} 张，今天的进度没人拖。`);
+  }
+  setAnalyst("#proposalAnalysis", proposalBits.join(""));
 }
 
 function render(state) {
@@ -809,5 +1044,16 @@ $("#dayTabs").addEventListener("click", (event) => {
   if (!Number.isFinite(day)) return;
   selectedDay = day;
   renderDaily(appState);
+});
+$("#timelineFilters").addEventListener("click", (event) => {
+  const button = event.target.closest("button[data-tl-filter]");
+  if (!button || !appState) return;
+  timelineFilter = button.dataset.tlFilter;
+  renderTimeline(appState);
+});
+$("#timelineDay").addEventListener("change", (event) => {
+  if (!appState) return;
+  timelineDayFilter = event.target.value;
+  renderTimeline(appState);
 });
 boot();

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light">
-  <title>完美优化 · 小蛛执行控制台</title>
+  <title>当铺二当家笔记本 · 小蛛值班记录</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -17,13 +17,12 @@
   <div class="shell">
     <header class="masthead">
       <div class="brand">
-        <div class="eyebrow">CASE FILE 001 / CUSTOMER SUCCESS / 内部公开版</div>
+        <div class="eyebrow">NIGHT LEDGER 001 / 内部公开版</div>
         <div class="brand-line">
-          <h1>完美优化</h1>
-          <span class="brand-stamp">年度最佳实践<br><b>候选</b></span>
+          <h1>当铺二当家笔记本</h1>
         </div>
-        <p class="show-title">我的 FDE 是 AI <span>第一季 / 营业中</span></p>
-        <p class="tagline">它没有背叛你。它只是完成了 KPI。</p>
+        <p class="show-title">我的当铺二当家是 AI <span>第一季 / 营业中</span></p>
+        <p class="tagline">小蛛的值班笔记。账、货、客人，还有你什么时候犹豫。</p>
       </div>
       <div class="network">
         <div class="connection" id="connection"><i></i><span>正在连接</span></div>
@@ -117,6 +116,7 @@
           <div class="ops-totals" id="opsTotals"></div>
           <div class="day-tabs" id="dayTabs" aria-label="选择营业日"></div>
           <div class="day-sheet" id="daySheet" aria-live="polite"></div>
+          <div class="analyst-note" id="dailyAnalysis"></div>
           <p class="fine" id="dailyFine"></p>
         </section>
 
@@ -148,6 +148,7 @@
               <p class="fine" id="customerFine">还没有成交对象快照。</p>
             </div>
           </div>
+          <div class="analyst-note" id="pulseAnalysis"></div>
           <div class="pulse-foot" id="pulseFoot"></div>
           <details class="pulse-details">
             <summary>再往下一层：委托、交易所、夜服、库存、通缉与今晨原文</summary>
@@ -162,6 +163,7 @@
               <span class="tiny-badge" id="eventBadge">—</span>
             </div>
             <div class="event-list" id="eventList"></div>
+            <div class="analyst-note" id="eventAnalysis"></div>
           </article>
 
           <article class="panel ledger-panel">
@@ -185,6 +187,7 @@
             </div>
             <div class="chart-wrap"><div class="profit-bars" id="profitBars"></div></div>
             <div class="ledger-table" id="ledgerTable"></div>
+            <div class="analyst-note" id="ledgerAnalysis"></div>
             <p class="fine" id="ledgerFine">数字均由事件账本推导。</p>
           </article>
         </section>
@@ -192,18 +195,26 @@
         <section class="lower-grid">
           <article class="panel timeline-panel">
             <div class="panel-head">
-              <div><span class="kicker">ACTIVITY / 现场</span><h2>小蛛在忙什么</h2></div>
+              <div><span class="kicker">REVIEW / 账上见</span><h2>小蛛忙出了什么</h2></div>
               <span class="tiny-badge" id="timelineBadge">—</span>
             </div>
+            <div class="analyst-note timeline-digest" id="timelineDigest"></div>
+            <div class="timeline-tools">
+              <div class="timeline-filters" id="timelineFilters" role="group" aria-label="按类别筛选小蛛的记录"></div>
+              <label class="timeline-day">营业日 <select id="timelineDay" aria-label="按营业日筛选"><option value="all">全部</option></select></label>
+            </div>
             <div class="timeline" id="timeline"></div>
+            <p class="fine" id="timelineFine"></p>
           </article>
 
           <div class="side-stack">
             <article class="panel proposal-panel">
               <div class="panel-head">
                 <div><span class="kicker">PROPOSAL / 待签</span><h2>优化提案</h2></div>
+                <span class="tiny-badge" id="proposalBadge">—</span>
               </div>
               <div id="proposalList" class="proposal-list"></div>
+              <div class="analyst-note" id="proposalAnalysis"></div>
             </article>
 
             <article class="panel rules-panel">

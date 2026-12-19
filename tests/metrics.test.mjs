@@ -154,3 +154,31 @@ test('shop snapshots merge partial fields and keep request/customer signals', ()
   assert.equal(state.inventory.kinds, 2);
   assert.deepEqual(state.inventory.containers, ['展示柜']);
 });
+
+test('timeline explains the value of decisions, trades, events and customer contacts', () => {
+  const state = deriveState([
+    { type: 'decision', day: 2, kind: 'trade', summary: '守住单价', seconds: 9, outcome: '没让步', ts: ts(1) },
+    { type: 'trade', day: 2, summary: '包装食品大单', revenue: 160, cost: 102, ts: ts(2) },
+    { type: 'trade', day: 2, summary: '折价清货', revenue: 30, cost: 70, ts: ts(3) },
+    { type: 'event.used', day: 2, eventId: 'e1', summary: '寒潮窗口留水', linkedRevenue: 320, extraProfit: 45, basis: 'estimate', ts: ts(4) },
+    { type: 'customer.encounter', day: 2, name: '埃莉诺', factionName: '上层区', outcome: 'deal', tradeValue: 160, reputationDelta: 4, ts: ts(5) },
+    { type: 'day.close', day: 2, revenue: 160, cost: 102, expenses: 20, visitors: 3, trades: 2, ts: ts(6) },
+  ]);
+  const decision = state.timeline.find((row) => row.kind === 'decision');
+  const bestTrade = state.timeline.find((row) => row.kind === 'trade' && row.impact === 58);
+  const lossTrade = state.timeline.find((row) => row.kind === 'trade' && row.impact === -40);
+  const event = state.timeline.find((row) => row.kind === 'event-use');
+  const customer = state.timeline.find((row) => row.kind === 'customer');
+  assert.equal(decision.valueLabel, '省约 81 秒（估）');
+  assert.equal(decision.impact, 81);
+  assert.equal(decision.day, 2);
+  assert.equal(bestTrade.valueLabel, '落袋 +58 CR');
+  assert.equal(bestTrade.detail, '营收 160 · 成本 102');
+  assert.equal(bestTrade.valueTone, 'gain');
+  assert.equal(lossTrade.valueTone, 'loss');
+  assert.equal(event.valueLabel, '额外收益 +45 CR（估）');
+  assert.equal(event.day, 2);
+  assert.equal(customer.valueLabel, '160 CR · +4 声望');
+  assert.equal(customer.day, 2);
+  assert.equal(state.timeline.find((row) => row.kind === 'day').valueLabel, '日结 +38 CR');
+});

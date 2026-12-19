@@ -272,7 +272,7 @@ for (const row of daily) {
 
   if (day === 2) {
     addStamped(4, { type: "status", state: "NEGOTIATING", label: "正在接第二批客", line: "这单能卖。不是我心软，是数据先点的头。" });
-    addStamped(3, { type: "event.used", eventId: "demo-water-logistics", used: true, summary: "把水库存留给物流延误窗口内的顾客；没有追高补货", linkedRevenue: 320, extraProfit: 45, basis: "estimate" });
+    addStamped(3, { type: "event.used", day: 2, eventId: "demo-water-logistics", used: true, summary: "把水库存留给物流延误窗口内的顾客；没有追高补货", linkedRevenue: 320, extraProfit: 45, basis: "estimate" });
   }
   if (day === 2) {
     addStamped(3, { type: "proposal", proposalId: "demo-proposal-002", title: "把‘老板讲故事’移出营业时段", detail: "营业中暂停自由讲述，留到关店后复盘。先看今晚转化是否真的下降。", status: "signed", day: 2 });
