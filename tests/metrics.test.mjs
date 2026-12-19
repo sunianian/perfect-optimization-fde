@@ -71,3 +71,45 @@ test('a later partial observation keeps earlier day, credits and rent fields', (
   assert.equal(state.game.rentDays, 5);
   assert.equal(state.game.totalWealth, 1170);
 });
+
+test('daily operations derive revenue, cost, margin and tickets from that day\'s trades', () => {
+  const state = deriveState([
+    { type: 'trade', day: 1, revenue: 100, cost: 60, items: [{ name: '水', qty: 2 }, { name: '食品', qty: 1 }], ts: ts(1) },
+    { type: 'trade', day: 1, revenue: 50, cost: 30, items: [{ name: '水', qty: 1 }], ts: ts(2) },
+    { type: 'trade', day: 2, revenue: 999, cost: 1, ts: ts(3) }, // another day must not leak in
+    { type: 'decision', day: 1, kind: 'trade', seconds: 20, ts: ts(4) },
+    { type: 'decision', day: 1, kind: 'pricing', seconds: 10, ts: ts(5) },
+    { type: 'day.close', day: 1, expenses: 20, visitors: 5, ts: ts(6) },
+  ]);
+  const day1 = state.days.find((d) => d.day === 1);
+  assert.equal(day1.revenue, 150);
+  assert.equal(day1.cost, 90);
+  assert.equal(day1.grossProfit, 60);
+  assert.equal(day1.profit, 40);
+  assert.equal(day1.basis, 'derived');
+  assert.equal(day1.tradeCount, 2);
+  assert.equal(day1.itemsSold, 4);
+  assert.equal(day1.avgTicket, 75);
+  assert.equal(day1.visitors, 5);
+  assert.equal(day1.conversion, 0.4);
+  assert.equal(day1.decisionCount, 2);
+  assert.equal(day1.savedSeconds, 105);
+  assert.equal(state.opsTotals.revenue, 150);
+  assert.equal(state.opsTotals.tradeCount, 2);
+  assert.equal(state.totals.trades, 3);
+});
+
+test('day.close financial fields can override or complete missing trade details', () => {
+  const state = deriveState([
+    { type: 'trade', day: 1, revenue: 100, cost: 50, ts: ts(1) },
+    { type: 'day.close', day: 1, revenue: 130, cost: 70, expenses: 15, visitors: 4, ts: ts(2) },
+  ]);
+  const day = state.days[0];
+  assert.equal(day.revenue, 130);
+  assert.equal(day.cost, 70);
+  assert.equal(day.grossProfit, 60);
+  assert.equal(day.profit, 45);
+  assert.equal(day.tradeCount, 1);
+  assert.equal(day.avgTicket, 130);
+  assert.equal(day.conversion, 0.25);
+});

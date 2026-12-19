@@ -11,6 +11,8 @@ let appState = null;
 let transport = "local";
 let stream = null;
 let lastReceivedAt = Date.now();
+let selectedDay = null;
+let lastWireText = "";
 
 const escapeHtml = (value) =>
   String(value ?? "")
@@ -37,6 +39,12 @@ const fmtDuration = (seconds) => {
   const rest = s % 60;
   if (hours) return `${hours} 小时 ${minutes} 分`;
   return `${minutes} 分 ${String(rest).padStart(2, "0")} 秒`;
+};
+const fmtPercent = (value, digits = 1) => (finite(value) ? `${(value * 100).toFixed(digits)}%` : "—");
+const fmtDelta = (value, approx = false) => {
+  if (!finite(value)) return "—";
+  const sign = value > 0 ? "+" : "";
+  return `${approx ? "≈ " : ""}${sign}${fmtInt(value)}`;
 };
 const fmtClock = (iso) => {
   const d = new Date(iso ?? "");
@@ -97,6 +105,7 @@ function renderKpis(state) {
   const hasDays = workdays > 0;
   const approxProfit = (t.profitEstimatedDays ?? 0) > 0;
   const measuredDays = t.profitMeasuredDays ?? 0;
+  const derivedDays = t.profitDerivedDays ?? 0;
   const estimatedDays = t.profitEstimatedDays ?? 0;
 
   $("#kpiDecisions").textContent = Number.isFinite(t.decisions) ? fmtInt(t.decisions) : "—";
@@ -106,8 +115,11 @@ function renderKpis(state) {
       : "尚无带耗时的决策";
 
   $("#kpiProfit").textContent = hasDays ? fmtSigned(t.netProfit ?? 0, approxProfit) : "—";
+  const profitParts = [`${measuredDays} 天记录`];
+  if (derivedDays) profitParts.push(`${derivedDays} 天流水推算`);
+  if (estimatedDays) profitParts.push(`${estimatedDays} 天资产差估算`);
   $("#kpiProfitSub").textContent = hasDays
-    ? `${workdays} 个营业日 · ${measuredDays} 天记录 / ${estimatedDays} 天估算`
+    ? `${workdays} 个营业日 · ${profitParts.join(" / ")}`
     : "等待第一个营业日结账";
 
   $("#kpiTime").textContent = (t.timedDecisions ?? 0) > 0 ? `≈ ${fmtDuration(t.savedSeconds)}` : "—";
@@ -127,6 +139,210 @@ function renderKpis(state) {
   $("#cashValue").textContent = fmtCredits(state.game?.credits);
   $("#wealthValue").textContent = fmtCredits(state.game?.totalWealth);
   $("#dayValue").textContent = finite(state.game?.day) ? `第 ${fmtInt(state.game.day)} 天` : "—";
+}
+
+function renderWire(state) {
+  const el = $("#wireTrack");
+  if (!el) return;
+  const t = state.totals || {};
+  const parts = [];
+  if ((t.workdays ?? 0) > 0) parts.push(`营业日 ${fmtInt(t.workdays)}`);
+  if ((t.workdays ?? 0) > 0) parts.push(`累计净增 ${fmtSigned(t.netProfit, (t.profitEstimatedDays ?? 0) > 0)}`);
+  if ((t.decisions ?? 0) > 0) parts.push(`小蛛决策 ${fmtInt(t.decisions)} 次`);
+  if ((t.timedDecisions ?? 0) > 0) parts.push(`省时约 ${fmtDuration(t.savedSeconds)}（估）`);
+  if (finite(state.game?.rentDays)) {
+    parts.push(state.game.rentDays > 0 ? `房租倒计时 ${state.game.rentDays} 天` : "房租今天到期");
+  }
+  if ((t.eventsObserved ?? 0) > 0) parts.push(`事件利用 ${t.eventsUsed}/${t.eventsObserved}`);
+  parts.push("当然，选择权在您。");
+  const text = ` ${parts.join("  ◆  ")} `;
+  if (text === lastWireText) return;
+  lastWireText = text;
+  el.innerHTML = `<span>${escapeHtml(text)}</span><span aria-hidden="true">${escapeHtml(text)}</span>`;
+}
+
+function renderVerdict(state) {
+  const el = $("#verdict");
+  if (!el) return;
+  const t = state.totals || {};
+  const days = state.days || [];
+  if (!days.length) {
+    el.innerHTML = "还没有营业日结账。今晚的决定只能您自己来——这很危险。";
+    return;
+  }
+  const last = days[days.length - 1];
+  const suffix =
+    last.basis === "derived"
+      ? "（按经营流水推算）"
+      : last.basis === "wealth-delta"
+        ? "（按资产差估算）"
+        : "";
+  const parts = [
+    `第 ${last.day} 夜，账上净增 <b>${escapeHtml(fmtSigned(last.profit, last.basis === "wealth-delta"))}</b>${suffix}。`,
+  ];
+  if ((t.decisions ?? 0) > 0) {
+    parts.push(`小蛛已替您处理 <b>${fmtInt(t.decisions)}</b> 个决策，约省 <b>${escapeHtml(fmtDuration(t.savedSeconds))}</b>。`);
+  }
+  if (finite(state.game?.rentDays)) {
+    parts.push(state.game.rentDays > 0 ? `距交租还有 <b>${fmtInt(state.game.rentDays)}</b> 天。` : "今天交租。");
+  }
+  parts.push("您只需继续签字。");
+  el.innerHTML = parts.join("");
+}
+
+function opsWaterfall(day) {
+  const { revenue, cost, expenses, profit } = day;
+  if (![revenue, cost, expenses, profit].every(finite) || revenue <= 0 || profit < 0) return "";
+  if (Math.abs(revenue - (cost + expenses + profit)) > 0.01) return "";
+  const pc = (value) => `${Math.max(0, (value / revenue) * 100).toFixed(2)}%`;
+  const legend = [
+    ["cost", "商品成本", cost],
+    ["expense", "日常支出", expenses],
+    ["profit", "净利", profit],
+  ]
+    .map(
+      ([cls, label, value]) =>
+        `<span><i class="wf-swatch ${cls}"></i>${label} <b>${escapeHtml(fmtInt(value))} CR</b> · ${fmtPercent(value / revenue)}</span>`,
+    )
+    .join("");
+  return `<div class="wf-wrap">
+    <div class="wf-bar" role="img" aria-label="营收 ${escapeHtml(fmtInt(revenue))} CR：商品成本 ${escapeHtml(fmtInt(cost))}，日常支出 ${escapeHtml(fmtInt(expenses))}，净利 ${escapeHtml(fmtInt(profit))}">
+      <i class="wf-seg cost" style="width:${pc(cost)}"></i><i class="wf-seg expense" style="width:${pc(expenses)}"></i><i class="wf-seg profit" style="width:${pc(profit)}"></i>
+    </div>
+    <div class="wf-legend">${legend}</div>
+  </div>`;
+}
+
+function renderDaily(state) {
+  const days = (state.days || []).filter((d) => finite(d.day));
+  const ops = state.opsTotals || {};
+  const totalsEl = $("#opsTotals");
+  const tabsEl = $("#dayTabs");
+  const sheetEl = $("#daySheet");
+  const fineEl = $("#dailyFine");
+  $("#opsDays").textContent = ops.daysWithOperations ? fmtInt(ops.daysWithOperations) : "—";
+
+  if (!days.length) {
+    totalsEl.innerHTML = "";
+    tabsEl.innerHTML = "";
+    sheetEl.innerHTML = '<div class="daily-empty">还没有日结记录，所以这里还没有流水。接上真实交易或载入演示账本后，每一夜都会长出一行账。</div>';
+    fineEl.textContent = "没有记录，就不显示收入、成本、客单价或净利。";
+    return;
+  }
+
+  if (!days.some((d) => d.day === selectedDay)) selectedDay = days[days.length - 1].day;
+  const day = days.find((d) => d.day === selectedDay);
+  const measured = state.totals?.profitMeasuredDays ?? 0;
+  const derived = state.totals?.profitDerivedDays ?? 0;
+  const estimated = state.totals?.profitEstimatedDays ?? 0;
+
+  const cell = (cls, label, value, sub) =>
+    `<div class="ops-total ${cls}"><span>${label}</span><strong>${escapeHtml(value)}</strong><small>${escapeHtml(sub)}</small></div>`;
+  const noData = "—";
+  totalsEl.innerHTML = [
+    cell(
+      "revenue",
+      "营业收入",
+      fmtCredits(ops.revenue),
+      finite(ops.tradeCount) ? `${fmtInt(ops.tradeCount)} 笔成交 · 客单 ${fmtCredits(ops.avgTicket)}` : "还没有成交明细",
+    ),
+    cell(
+      "cost",
+      "商品成本",
+      fmtCredits(ops.cost),
+      finite(ops.grossMargin) ? `毛利率 ${fmtPercent(ops.grossMargin)}` : "还没有成本明细",
+    ),
+    cell(
+      "expense",
+      "日常支出",
+      fmtCredits(ops.expenses),
+      finite(ops.expenses) ? `${ops.daysWithOperations ?? "—"} 天合计` : "还没有日常支出",
+    ),
+    cell(
+      "profit",
+      "营业净利",
+      fmtSigned(ops.operatingProfit),
+      "营收 − 商品成本 − 日常支出",
+    ),
+    cell(
+      "people",
+      "客流 / 成交",
+      finite(ops.visitors) ? `${fmtInt(ops.visitors)} 人` : noData,
+      finite(ops.conversion) ? `成交率 ${fmtPercent(ops.conversion)} · 售出 ${fmtInt(ops.itemsSold)} 件` : "还没有客流记录",
+    ),
+  ].join("");
+
+  const basisLabel = {
+    reported: "日结记录",
+    derived: "流水推算",
+    "wealth-delta": "资产差估算",
+    missing: "口径缺失",
+  };
+  const flag = { reported: "", derived: "推", "wealth-delta": "估", missing: "缺" };
+  tabsEl.innerHTML = days
+    .map((d) => {
+      const active = d.day === selectedDay;
+      const basis = basisLabel[d.basis] || "口径未知";
+      return `<button type="button" class="day-tab ${active ? "active" : ""}" data-day="${d.day}" aria-pressed="${active}" title="${escapeHtml(`第 ${d.day} 营业日 · ${basis}`)}">
+        <span class="dt-d">D${String(d.day).padStart(2, "0")}<span class="dt-flag">${flag[d.basis] || ""}</span></span>
+        <strong class="dt-profit ${finite(d.profit) && d.profit < 0 ? "negative" : ""}">${escapeHtml(fmtDelta(d.profit, d.basis === "wealth-delta"))}</strong>
+        <span class="dt-sub">${fmtInt(d.tradeCount)} 笔 · ${fmtInt(d.visitors)} 客</span>
+      </button>`;
+    })
+    .join("");
+
+  const basisBadge = `<span class="basis-tag ${escapeHtml(day.basis)}">${escapeHtml(basisLabel[day.basis] || "口径未知")}</span>`;
+  const metrics = [
+    ["成交单数", fmtInt(day.tradeCount), "笔"],
+    ["售出件数", fmtInt(day.itemsSold), "件"],
+    ["客流", fmtInt(day.visitors), "人"],
+    ["成交率", fmtPercent(day.conversion), ""],
+    ["客单价", fmtCredits(day.avgTicket), ""],
+    ["小蛛决策", fmtInt(day.decisionCount), "项"],
+  ]
+    .map(([label, value, unit]) => `<div class="ops-metric"><span>${label}</span><strong>${escapeHtml(value)}${unit}</strong></div>`)
+    .join("");
+
+  const orders = day.orders || [];
+  const orderRows = orders.length
+    ? orders
+        .map((o, index) => {
+          const items = (o.items || [])
+            .filter((item) => item.name)
+            .map((item) => `${item.name}${finite(item.qty) ? `×${item.qty}` : ""}`)
+            .join(" · ");
+          return `<div class="order-row">
+            <span class="order-index">${String(index + 1).padStart(2, "0")}</span>
+            <div><span class="order-title">${escapeHtml(o.summary)}</span><span class="order-items">${escapeHtml(items || "未记录货品明细")}${o.eventUsed ? " · 事件单" : ""}</span></div>
+            <div class="order-money">${escapeHtml(fmtCredits(o.revenue))}<small>成本 ${escapeHtml(fmtCredits(o.cost))}</small></div>
+          </div>`;
+        })
+        .join("")
+    : '<div class="daily-empty">这一天只记了日结汇总，没有逐笔成交流水。</div>';
+
+  const shifts = [];
+  if (finite(day.decisionCount)) shifts.push(`<span>决策 <b>${fmtInt(day.decisionCount)}</b> 次</span>`);
+  if ((day.timedDecisions ?? 0) > 0) {
+    shifts.push(`<span>实测 <b>${escapeHtml(fmtDuration(day.aiSeconds))}</b></span>`);
+    shifts.push(`<span>省下约 <b>${escapeHtml(fmtDuration(day.savedSeconds))}</b></span>`);
+  }
+  const review = day.review
+    ? `<blockquote>“${escapeHtml(day.review)}”</blockquote><p class="voice-by">小蛛 · 第 ${day.day} 夜值班批注</p>`
+    : "";
+
+  sheetEl.innerHTML = `<div class="day-sheet-head">
+      <div><span class="ds-kicker">DAY ${String(day.day).padStart(2, "0")} / NIGHT LEDGER</span><h3>第 ${day.day} 营业日</h3></div>
+      <div class="day-profit"><small>当日净利</small><strong class="${finite(day.profit) && day.profit < 0 ? "negative" : ""}">${escapeHtml(fmtSigned(day.profit, day.basis === "wealth-delta"))}</strong>${basisBadge}</div>
+    </div>
+    ${opsWaterfall(day)}
+    <div class="ops-metrics">${metrics}</div>
+    <div class="day-columns">
+      <div><h4>当晚流水 / ${fmtInt(day.tradeCount)} 笔</h4>${orderRows}</div>
+      <div class="day-voice">${review}<div class="shift-stats">${shifts.join("")}</div><p class="fine">${escapeHtml(day.note || "本日无额外备注。")}</p></div>
+    </div>`;
+  fineEl.textContent =
+    `日结口径：营收与商品成本来自带 day 的逐笔成交，day.close 可覆盖；日常支出为日结中的非商品成本。` +
+    `${measured} 天记录利润，${derived} 天按流水推算，${estimated} 天按资产差估算。`;
 }
 
 function eventStatusLabel(event) {
@@ -202,16 +418,17 @@ function renderLedger(state) {
   $("#ledgerTable").innerHTML = days
     .map(
       (day) => `<div class="ledger-row">
-        <span>第 ${escapeHtml(day.day ?? "?")} 天 · ${day.basis === "reported" ? "记录利润" : day.basis === "wealth-delta" ? "资产差估算" : "口径缺失"}
+        <span>第 ${escapeHtml(day.day ?? "?")} 天 · ${day.basis === "reported" ? "记录利润" : day.basis === "derived" ? "流水推算" : day.basis === "wealth-delta" ? "资产差估算" : "口径缺失"}
           ${day.note ? `<small>${escapeHtml(day.note)}</small>` : ""}
         </span>
         <strong class="${day.profit < 0 ? "negative" : ""}">${escapeHtml(fmtSigned(day.profit, day.basis === "wealth-delta"))}</strong>
       </div>`,
     )
     .join("");
+  const derivedDays = t.profitDerivedDays ?? 0;
   $("#ledgerFine").textContent =
-    `合计按日结记录：${t.profitMeasuredDays} 天有记录利润，${t.profitEstimatedDays} 天用 totalWealth 前后差估算。` +
-    (t.profitEstimatedDays ? " 有估算口径时总额前带 ≈。" : " 当前均来自记录值。");
+    `合计按日结：${t.profitMeasuredDays} 天有记录利润，${derivedDays} 天按流水推算，${t.profitEstimatedDays} 天用 totalWealth 前后差估算。` +
+    (t.profitEstimatedDays ? " 有估算口径时总额前带 ≈。" : " 未使用资产差估算。");
 }
 
 function renderTimeline(state) {
@@ -262,8 +479,11 @@ function render(state) {
   $("#demoBanner").hidden = !state.demo;
   $("#updatedAt").textContent = `更新于 ${fmtClock(state.generatedAt)} · 账本事件 ${state.counts?.rawEvents ?? 0} 条`;
   document.body.classList.toggle("is-demo", Boolean(state.demo));
+  renderWire(state);
+  renderVerdict(state);
   renderActivity(state);
   renderKpis(state);
+  renderDaily(state);
   renderEvents(state);
   renderLedger(state);
   renderTimeline(state);
@@ -357,4 +577,12 @@ $("#ruleForm").addEventListener("submit", (event) => {
   askRules($("#ruleQuery").value.trim() || "事件 价格");
 });
 $("#ruleQuery").disabled = true;
+$("#dayTabs").addEventListener("click", (event) => {
+  const button = event.target.closest("button[data-day]");
+  if (!button || !appState) return;
+  const day = Number(button.dataset.day);
+  if (!Number.isFinite(day)) return;
+  selectedDay = day;
+  renderDaily(appState);
+});
 boot();

@@ -16,6 +16,7 @@
 ## 它现在能做什么
 
 - **实时 Dashboard**：现金、总资产、营业日净增、事件雷达、优化提案、小蛛行动时间线。
+- **日常运营账本**：按营业日切换查看营收、商品成本、日常支出、净利、成交单数、售出件数、客流、成交率、客单价；下方有当日流水、小蛛批注和用时。顶部值班快讯条与“值班结论”会随状态更新。
 - **OBS 人物叠加层**：一个真正的小蛛人物形象——老板设计的**黑蜘蛛透明立绘**（圆护目镜、旧保温罐、贴满补丁的行李箱、八条腿）。画面 470px 宽、透明底，包含当前忙什么、AI 角色配音标识和三格实时摘要。
 - **真实数据通道**：`scripts/mcp-proxy.mjs` 透明包着 `probably-stolen-mcp`，不改工具协议；工具调用、`get_live_shop` 的日/现金、`get_shop_report` 的 `totalWealth` 与 `reportEvents` 会自动进入事件账本。
 - **可审计的指标**：所有汇总都从 `data/events.jsonl` 推导，原始事件保留。省时、资产差、事件关联收入、额外收益分开标注，不混成一张“AI 战绩”。
@@ -29,7 +30,7 @@
 1. **它是执行层的观测/呈现/记录层，不是自带大模型的自动打游戏程序。** 真正做决策与调用工具的是你在 DSH 里的小蛛会话 + `probably-stolen-mcp`。
 2. 游戏端桥还没在这台机器上启用，所以没有“真实游戏 e2e 已验证”的声明。公共页面是演示数据。
 3. “节省时间”是**估算**：`configured-human-baseline-estimate`，默认人工基线是可改的配置，不是实测。实测部分只有 AI 自己的 `decision.seconds`。
-4. `totalWealth` 是游戏的总资产估值，不是会计利润。日结缺少 `profit` 时，界面显示 `≈` 并使用 `wealthEnd - wealthStart`。
+4. `totalWealth` 是游戏的总资产估值，不是会计利润。日结缺少 `profit` 时，先用营收−商品成本−日常支出推算（标“流水推算”）；仍缺才用 `wealthEnd - wealthStart`（标“资产差估算”，带 `≈`）。
 5. 事件“关联收入”只是挂在事件上的成交额；“额外收益”必须有独立依据才会显示。不要把全部关联收入说成因果增益。
 6. 规则库不是“全部规则”的保证。它是可搜索的本地文档 + 整理速查；遇到不确定，以最新游戏状态和官方指南为准。
 
@@ -38,7 +39,7 @@
 ```powershell
 cd fde-console
 
-# 可选：先灌入明确标注 DEMO 的三日演示账本
+# 可选：先灌入明确标注 DEMO 的七日演示账本
 npm run seed:demo
 
 npm start
@@ -124,13 +125,16 @@ args: ["D:\...\fde-console\scripts\mcp-proxy.mjs"]
 
 ```powershell
 # 一次决策（seconds 为本次 AI 实际处理用时；人工基线在 config.json）
-node scripts/fde-ingest.mjs '{"type":"decision","kind":"trade","summary":"接住第一单水交易","seconds":12,"outcome":"水卖出，废金属留在仓里"}'
+node scripts/fde-ingest.mjs '{"type":"decision","day":6,"kind":"trade","summary":"接住包装食品大单","seconds":12,"outcome":"当日最高营收"}'
+
+# 一笔成交：day 用来归属营业日；items 用来算售出件数
+node scripts/fde-ingest.mjs '{"type":"trade","day":6,"summary":"批量包装食品：老主顾回单","revenue":160,"cost":102,"items":[{"name":"包装食品","qty":2}]}'
 
 # 一个事件被利用（linkedRevenue 是关联成交，extraProfit 必须注明 basis）
 node scripts/fde-ingest.mjs '{"type":"event.used","eventId":"event-id-from-reportEvents","used":true,"summary":"寒潮窗口优先卖水库存","linkedRevenue":320,"extraProfit":45,"basis":"estimate"}'
 
-# 一个营业日结账（profit 有记录就传；没有就只传 wealth 头尾，让界面标 ≈）
-node scripts/fde-ingest.mjs '{"type":"day.close","day":1,"profit":160,"wealthStart":410,"wealthEnd":620,"trades":2,"note":"记录利润"}'
+# 一个营业日结账：日常运营数据 + 日结净利
+node scripts/fde-ingest.mjs '{"type":"day.close","day":6,"revenue":510,"cost":330,"expenses":55,"visitors":16,"trades":4,"profit":125,"wealthStart":835,"wealthEnd":960,"creditsStart":545,"creditsEnd":670,"note":"记录利润"}'
 
 # 优化提案状态
 node scripts/fde-ingest.mjs '{"type":"proposal","proposalId":"p-001","title":"先优化老板的犹豫时间","detail":"决策超过15秒，默认采用小蛛的方案","status":"signed","day":1}'
@@ -149,13 +153,21 @@ node scripts/fde-ingest.mjs '{"type":"proposal","proposalId":"p-001","title":"�
 | `observation` | `day`, `credits`, `totalWealth`, `daysUntilRent` | 只更新实际带上的字段，后到的部分快照不会清空其他字段 |
 | `event.observed` | `eventId`, `name`, `kind`, `description`, `priceEffects`, `firstDay`, `lastDay` | 晨报事件 |
 | `event.used` | `eventId`, `used`, `summary`, `linkedRevenue`, `extraProfit`, `basis`（`estimate`/`measured`） | 是否利用、关联收入、额外收益 |
-| `decision` | `kind`, `summary`, `seconds`, 可选 `baselineSeconds` | 节省时间的计算基础 |
-| `trade` | `summary`, `revenue`, `cost`, `profit`, `eventId`, `eventUsed` | 交易与事件关联 |
-| `day.close` | `day`, `profit` 或 `wealthStart`/`wealthEnd` | 营业日账本 |
+| `decision` | `kind`, `summary`, `seconds`, 可选 `day`, `baselineSeconds` | 节省时间的计算基础；带 `day` 时也归入当天运营面板 |
+| `trade` | `day`, `summary`, `revenue`, `cost`, `items`（`name`/`qty`）, 可选 `profit`, `eventId`, `eventUsed` | 交易与事件关联；`day` 用于归入营业日 |
+| `day.close` | `day`, `revenue`, `cost`, `expenses`, `visitors`, `profit` 或 `wealth...` | 营业日账本；还支持 `expenseNote`, `note`, `review` |
 | `proposal` | `title`, `detail`, `status` | “优化提案” |
 | `alert` / `note` | `message`, `detail`, `level` | 风控警告、过程记录 |
 
 指标口径详见代码里的 `lib/metrics.mjs` 顶部注释与页面底部“数据口径”。
+
+### 日常运营口径
+
+- 逐笔 `trade` 必须带 `day`；与 `day.close.day` 相同的成交归到当天。没有逐笔明细时，`day.close.revenue/cost` 也可单独作为日汇总。
+- `revenue` 优先取 `day.close.revenue`，否则加总当天 `trade.revenue`；`cost` 同理是商品成本。`expenses` 是日结里的非商品成本（夜服/照明/杂费）。
+- `grossProfit = revenue − cost`；`operatingProfit = grossProfit − expenses`。`profit` 优先级：日结记录值 → 流水推算 → 资产差估算；界面会标明口径。
+- `avgTicket = revenue / 成交单数`；`conversion = 成交单数 / visitors`；`itemsSold` 来自 `trade.items[].qty`（`day.close.itemsSold` 可覆盖）。
+- 任何字段没有记录就显示 `—`，不会自动补零。演示账本的人流、支出和成交全部是 DEMO 数据。
 
 ## OBS 设置
 
@@ -219,7 +231,7 @@ fde-console/
 │  ├─ store.mjs               # JSONL 事件账本
 │  └─ rules.mjs               # 本地规则库检索
 ├─ scripts/
-│  ├─ seed-demo.mjs           # DEMO 三日账本（41 条事件）
+│  ├─ seed-demo.mjs           # DEMO 七日账本（73 条事件）
 │  ├─ reset-data.mjs
 │  ├─ fde-ingest.mjs          # 记录高层事件
 │  ├─ rules-query.mjs         # 规则速查 CLI
@@ -237,7 +249,7 @@ fde-console/
 npm test
 ```
 
-（该测试只验证指标口径：节省时间、利润口径、事件利用、空数据不造数字。）
+（测试覆盖：节省时间、利润口径、事件利用、日营收/成本/净利/客单价、空数据不造数字。）
 
 ## 许可与来源
 

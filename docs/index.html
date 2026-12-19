@@ -9,17 +9,27 @@
 </head>
 <body>
   <div class="backdrop"></div>
+  <div class="wire" aria-label="实时经营快讯">
+    <span class="wire-tag">ON AIR</span>
+    <div class="wire-window"><div class="wire-track" id="wireTrack"><span>正在读取账本……</span></div></div>
+    <span class="wire-no">CASE / 001</span>
+  </div>
   <div class="shell">
     <header class="masthead">
       <div class="brand">
-        <div class="eyebrow">小蛛 / EXECUTION LAYER / 完美优化</div>
-        <h1>完美优化<span>执行控制台</span></h1>
+        <div class="eyebrow">CASE FILE 001 / CUSTOMER SUCCESS / 内部公开版</div>
+        <div class="brand-line">
+          <h1>完美优化</h1>
+          <span class="brand-stamp">年度最佳实践<br><b>候选</b></span>
+        </div>
+        <p class="show-title">我的 FDE 是 AI <span>第一季 / 营业中</span></p>
         <p class="tagline">它没有背叛你。它只是完成了 KPI。</p>
       </div>
       <div class="network">
         <div class="connection" id="connection"><i></i><span>正在连接</span></div>
         <div class="updated" id="updatedAt">尚未同步</div>
         <a class="overlay-link" href="overlay.html?preview=1" target="_blank" rel="noopener">OBS 人物叠加层 ↗</a>
+        <a class="overlay-link" href="#daily">日常运营 ↓</a>
         <a class="overlay-link" href="#laohuan">老涣旧档案 ↓</a>
         <a class="overlay-link" href="#douyin">抖音二维码 ↓</a>
       </div>
@@ -29,6 +39,12 @@
       <strong>DEMO DATA</strong>
       <span>这套数字是演示数据，不是实际游戏战绩。接入真实 MCP 后需先重置演示账本。</span>
     </div>
+
+    <section class="verdict" aria-label="小蛛值班结论">
+      <span class="verdict-kicker">SHIFT VERDICT / 值班结论</span>
+      <p id="verdict">正在读取账本……</p>
+      <span class="verdict-sign">— 小蛛 · 客户成功部</span>
+    </section>
 
     <main class="layout">
       <aside class="employee panel">
@@ -82,6 +98,25 @@
             <div class="kpi-value" id="kpiEvents">—</div>
             <div class="kpi-sub" id="kpiEventsSub">等待数据</div>
           </article>
+        </section>
+
+        <section class="daily panel" id="daily" aria-labelledby="dailyTitle">
+          <div class="daily-head">
+            <div>
+              <span class="kicker">DAILY OPS / 日常运营</span>
+              <h2 id="dailyTitle">每一夜，都有流水。</h2>
+              <p class="daily-deck">客人给钱，货离开货架，剩下的那个数字叫净利。</p>
+            </div>
+            <div class="daily-stamp" aria-label="已结账营业日">
+              <span>已结账</span>
+              <strong id="opsDays">—</strong>
+              <small>个营业日</small>
+            </div>
+          </div>
+          <div class="ops-totals" id="opsTotals"></div>
+          <div class="day-tabs" id="dayTabs" aria-label="选择营业日"></div>
+          <div class="day-sheet" id="daySheet" aria-live="polite"></div>
+          <p class="fine" id="dailyFine"></p>
         </section>
 
         <section class="market-grid">

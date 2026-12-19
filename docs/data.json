@@ -1,22 +1,22 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-19T10:33:21.942Z",
+  "generatedAt": "2026-12-19T10:49:56.540Z",
   "demo": true,
   "active": true,
-  "sessionStartedAt": "2026-12-19T07:47:43.197Z",
+  "sessionStartedAt": "2026-12-19T04:52:34.216Z",
   "sessionTitle": "第一夜 · 入职",
   "game": {
-    "day": 4,
-    "credits": 702,
-    "totalWealth": 1170,
-    "rentDays": 4,
-    "lastSyncedAt": "2026-12-19T10:30:43.197Z"
+    "day": 8,
+    "credits": 760,
+    "totalWealth": 1050,
+    "rentDays": 0,
+    "lastSyncedAt": "2026-12-19T10:40:34.216Z"
   },
   "activity": {
-    "state": "CALCULATING",
-    "label": "正在核今晚的账",
-    "line": "老板，今晚的净增比昨天好。那台机器，我建议再等等。当然，选择权在您。",
-    "since": "2026-12-19T10:24:43.197Z"
+    "state": "CLOSING",
+    "label": "正在准备下一张单",
+    "line": "首周结案。老板，您还有最后几张单要签。",
+    "since": "2026-12-19T10:43:34.216Z"
   },
   "baselines": {
     "trade": 90,
@@ -28,24 +28,26 @@
     "default": 45
   },
   "baselineNote": "人工基线是用于估算的默认假设，不是实测值；请按你自己的操作速度调整。",
-  "staleSeconds": 99,
+  "staleSeconds": 382,
   "staleAfterSeconds": 180,
-  "isStale": false,
+  "isStale": true,
   "totals": {
-    "decisions": 12,
-    "timedDecisions": 12,
-    "trades": 5,
-    "aiSeconds": 139,
-    "baselineSeconds": 770,
-    "savedSeconds": 631,
+    "decisions": 19,
+    "timedDecisions": 19,
+    "trades": 21,
+    "aiSeconds": 207,
+    "baselineSeconds": 1130,
+    "savedSeconds": 923,
     "timeSavedBasis": "configured-human-baseline-estimate",
-    "workdays": 3,
+    "workdays": 7,
     "netProfit": 640,
-    "profitMeasuredDays": 2,
-    "profitEstimatedDays": 1,
-    "measuredProfit": 390,
-    "estimatedProfit": 250,
-    "revenue": 500,
+    "profitMeasuredDays": 6,
+    "profitDerivedDays": 1,
+    "profitEstimatedDays": 0,
+    "measuredProfit": 560,
+    "derivedProfit": 80,
+    "estimatedProfit": 0,
+    "revenue": 2520,
     "eventsObserved": 3,
     "eventsUsed": 1,
     "eventLinkedRevenue": 320,
@@ -55,41 +57,671 @@
   "days": [
     {
       "day": 1,
-      "ts": "2026-12-19T08:52:43.197Z",
-      "profit": 160,
+      "ts": "2026-12-19T05:55:34.216Z",
+      "profit": 65,
       "basis": "reported",
       "wealthStart": 410,
-      "wealthEnd": 620,
+      "wealthEnd": 475,
       "creditsStart": 120,
-      "creditsEnd": 305,
+      "creditsEnd": 185,
       "trades": 2,
-      "note": "记录利润；库存估值随水位变化。"
+      "revenue": 240,
+      "cost": 145,
+      "expenses": 30,
+      "grossProfit": 95,
+      "operatingProfit": 65,
+      "grossMargin": 0.3958333333333333,
+      "tradeCount": 2,
+      "itemsSold": 3,
+      "visitors": 7,
+      "avgTicket": 120,
+      "conversion": 0.2857142857142857,
+      "revenueBasis": "reported",
+      "costBasis": "reported",
+      "orders": [
+        {
+          "id": "demo-t-001",
+          "summary": "第一单：两箱瓶装水",
+          "revenue": 180,
+          "cost": 108,
+          "profit": 72,
+          "items": [
+            {
+              "name": "瓶装水",
+              "qty": 2
+            }
+          ],
+          "eventId": "demo-water-logistics",
+          "eventUsed": true
+        },
+        {
+          "id": "demo-t-002",
+          "summary": "补一箱包装食品，走正常毛利",
+          "revenue": 60,
+          "cost": 37,
+          "profit": 23,
+          "items": [
+            {
+              "name": "包装食品",
+              "qty": 1
+            }
+          ],
+          "eventId": "",
+          "eventUsed": false
+        }
+      ],
+      "itemBreakdown": [
+        {
+          "name": "瓶装水",
+          "qty": 2
+        },
+        {
+          "name": "包装食品",
+          "qty": 1
+        }
+      ],
+      "decisionCount": 6,
+      "timedDecisions": 6,
+      "aiSeconds": 73,
+      "baselineSeconds": 355,
+      "savedSeconds": 282,
+      "expenseNote": "照明 · 夜服 · 杂费",
+      "review": "第一夜：您犹豫了七次。我记下了。",
+      "note": "记录利润；水与包装食品先补缺口。"
     },
     {
       "day": 2,
-      "ts": "2026-12-19T09:43:43.197Z",
-      "profit": 230,
+      "ts": "2026-12-19T06:53:34.216Z",
+      "profit": 95,
       "basis": "reported",
-      "wealthStart": 620,
-      "wealthEnd": 920,
-      "creditsStart": 305,
-      "creditsEnd": 512,
-      "trades": 2,
+      "wealthStart": 475,
+      "wealthEnd": 570,
+      "creditsStart": 185,
+      "creditsEnd": 280,
+      "trades": 3,
+      "revenue": 360,
+      "cost": 225,
+      "expenses": 40,
+      "grossProfit": 135,
+      "operatingProfit": 95,
+      "grossMargin": 0.375,
+      "tradeCount": 3,
+      "itemsSold": 6,
+      "visitors": 11,
+      "avgTicket": 120,
+      "conversion": 0.2727272727272727,
+      "revenueBasis": "reported",
+      "costBasis": "reported",
+      "orders": [
+        {
+          "id": "demo-t-003",
+          "summary": "寒潮窗口内第二笔水交易",
+          "revenue": 140,
+          "cost": 84,
+          "profit": 56,
+          "items": [
+            {
+              "name": "瓶装水",
+              "qty": 2
+            }
+          ],
+          "eventId": "demo-water-logistics",
+          "eventUsed": true
+        },
+        {
+          "id": "demo-t-004",
+          "summary": "夜市周开张：两件日用品",
+          "revenue": 120,
+          "cost": 75,
+          "profit": 45,
+          "items": [
+            {
+              "name": "日用品",
+              "qty": 2
+            }
+          ],
+          "eventId": "",
+          "eventUsed": false
+        },
+        {
+          "id": "demo-t-005",
+          "summary": "顺带的家用电池小单",
+          "revenue": 100,
+          "cost": 66,
+          "profit": 34,
+          "items": [
+            {
+              "name": "电池",
+              "qty": 2
+            }
+          ],
+          "eventId": "",
+          "eventUsed": false
+        }
+      ],
+      "itemBreakdown": [
+        {
+          "name": "电池",
+          "qty": 2
+        },
+        {
+          "name": "瓶装水",
+          "qty": 2
+        },
+        {
+          "name": "日用品",
+          "qty": 2
+        }
+      ],
+      "decisionCount": 3,
+      "timedDecisions": 3,
+      "aiSeconds": 35,
+      "baselineSeconds": 225,
+      "savedSeconds": 190,
+      "expenseNote": "夜服扩容 · 杂费",
+      "review": "夜市周开始了。日用品开始动。您也开始习惯让我报价。",
       "note": "记录利润；水库存周转加快。"
     },
     {
       "day": 3,
-      "ts": "2026-12-19T10:28:43.197Z",
-      "profit": 250,
-      "basis": "wealth-delta",
-      "wealthStart": 920,
-      "wealthEnd": 1170,
-      "creditsStart": 512,
-      "creditsEnd": 702,
+      "ts": "2026-12-19T07:40:34.216Z",
+      "profit": 80,
+      "basis": "derived",
+      "wealthStart": 570,
+      "wealthEnd": 650,
+      "creditsStart": 280,
+      "creditsEnd": 360,
+      "trades": 3,
+      "revenue": 280,
+      "cost": 175,
+      "expenses": 25,
+      "grossProfit": 105,
+      "operatingProfit": 80,
+      "grossMargin": 0.375,
+      "tradeCount": 3,
+      "itemsSold": 4,
+      "visitors": 9,
+      "avgTicket": 93.33333333333333,
+      "conversion": 0.3333333333333333,
+      "revenueBasis": "reported",
+      "costBasis": "reported",
+      "orders": [
+        {
+          "id": "demo-t-006",
+          "summary": "夜市周第二件日用品售出",
+          "revenue": 75,
+          "cost": 51,
+          "profit": 24,
+          "items": [
+            {
+              "name": "日用品",
+              "qty": 1
+            }
+          ],
+          "eventId": "",
+          "eventUsed": false
+        },
+        {
+          "id": "demo-t-007",
+          "summary": "补一笔小额化学品订单",
+          "revenue": 45,
+          "cost": 28,
+          "profit": 17,
+          "items": [
+            {
+              "name": "化学品",
+              "qty": 1
+            }
+          ],
+          "eventId": "",
+          "eventUsed": false
+        },
+        {
+          "id": "demo-t-008",
+          "summary": "把最后的水卖给晚班客",
+          "revenue": 160,
+          "cost": 96,
+          "profit": 64,
+          "items": [
+            {
+              "name": "瓶装水",
+              "qty": 2
+            }
+          ],
+          "eventId": "",
+          "eventUsed": false
+        }
+      ],
+      "itemBreakdown": [
+        {
+          "name": "瓶装水",
+          "qty": 2
+        },
+        {
+          "name": "化学品",
+          "qty": 1
+        },
+        {
+          "name": "日用品",
+          "qty": 1
+        }
+      ],
+      "decisionCount": 2,
+      "timedDecisions": 2,
+      "aiSeconds": 21,
+      "baselineSeconds": 100,
+      "savedSeconds": 79,
+      "expenseNote": "照明 · 杂费",
+      "review": "今天没有日结利润记录。没关系，我从流水里自己算。",
+      "note": "演示：日结单没有 profit；日净利由营收 280 − 成本 175 − 日常支出 25 推算。"
+    },
+    {
+      "day": 4,
+      "ts": "2026-12-19T08:27:34.216Z",
+      "profit": 110,
+      "basis": "reported",
+      "wealthStart": 650,
+      "wealthEnd": 760,
+      "creditsStart": 360,
+      "creditsEnd": 470,
+      "trades": 4,
+      "revenue": 430,
+      "cost": 270,
+      "expenses": 50,
+      "grossProfit": 160,
+      "operatingProfit": 110,
+      "grossMargin": 0.37209302325581395,
+      "tradeCount": 4,
+      "itemsSold": 7,
+      "visitors": 14,
+      "avgTicket": 107.5,
+      "conversion": 0.2857142857142857,
+      "revenueBasis": "reported",
+      "costBasis": "reported",
+      "orders": [
+        {
+          "id": "demo-t-009",
+          "summary": "寒潮尾巴：清掉最后一箱水",
+          "revenue": 140,
+          "cost": 88,
+          "profit": 52,
+          "items": [
+            {
+              "name": "瓶装水",
+              "qty": 2
+            }
+          ],
+          "eventId": "",
+          "eventUsed": false
+        },
+        {
+          "id": "demo-t-010",
+          "summary": "夜市周收尾：两件日用品",
+          "revenue": 110,
+          "cost": 70,
+          "profit": 40,
+          "items": [
+            {
+              "name": "日用品",
+              "qty": 2
+            }
+          ],
+          "eventId": "",
+          "eventUsed": false
+        },
+        {
+          "id": "demo-t-011",
+          "summary": "化学品小单",
+          "revenue": 95,
+          "cost": 60,
+          "profit": 35,
+          "items": [
+            {
+              "name": "化学品",
+              "qty": 1
+            }
+          ],
+          "eventId": "",
+          "eventUsed": false
+        },
+        {
+          "id": "demo-t-012",
+          "summary": "包装食品清货",
+          "revenue": 85,
+          "cost": 52,
+          "profit": 33,
+          "items": [
+            {
+              "name": "包装食品",
+              "qty": 2
+            }
+          ],
+          "eventId": "",
+          "eventUsed": false
+        }
+      ],
+      "itemBreakdown": [
+        {
+          "name": "包装食品",
+          "qty": 2
+        },
+        {
+          "name": "瓶装水",
+          "qty": 2
+        },
+        {
+          "name": "日用品",
+          "qty": 2
+        },
+        {
+          "name": "化学品",
+          "qty": 1
+        }
+      ],
+      "decisionCount": 2,
+      "timedDecisions": 2,
+      "aiSeconds": 20,
+      "baselineSeconds": 135,
+      "savedSeconds": 115,
+      "expenseNote": "夜市周 · 临时工时",
+      "review": "今天没有事件帮扶。账还是正的。",
+      "note": "记录利润；夜市周收尾。"
+    },
+    {
+      "day": 5,
+      "ts": "2026-12-19T09:06:34.216Z",
+      "profit": 75,
+      "basis": "reported",
+      "wealthStart": 760,
+      "wealthEnd": 835,
+      "creditsStart": 470,
+      "creditsEnd": 545,
       "trades": 2,
-      "note": "演示：未录入当日利润，用总资产前后差估算；请勿当成真实利润。"
+      "revenue": 310,
+      "cost": 210,
+      "expenses": 25,
+      "grossProfit": 100,
+      "operatingProfit": 75,
+      "grossMargin": 0.3225806451612903,
+      "tradeCount": 2,
+      "itemsSold": 5,
+      "visitors": 7,
+      "avgTicket": 155,
+      "conversion": 0.2857142857142857,
+      "revenueBasis": "reported",
+      "costBasis": "reported",
+      "orders": [
+        {
+          "id": "demo-t-014",
+          "summary": "把废金属按早盘价卖掉",
+          "revenue": 180,
+          "cost": 120,
+          "profit": 60,
+          "items": [
+            {
+              "name": "废金属",
+              "qty": 3
+            }
+          ],
+          "eventId": "",
+          "eventUsed": false
+        },
+        {
+          "id": "demo-t-015",
+          "summary": "只补一箱日用品的缺口",
+          "revenue": 130,
+          "cost": 90,
+          "profit": 40,
+          "items": [
+            {
+              "name": "日用品",
+              "qty": 2
+            }
+          ],
+          "eventId": "",
+          "eventUsed": false
+        }
+      ],
+      "itemBreakdown": [
+        {
+          "name": "废金属",
+          "qty": 3
+        },
+        {
+          "name": "日用品",
+          "qty": 2
+        }
+      ],
+      "decisionCount": 2,
+      "timedDecisions": 2,
+      "aiSeconds": 24,
+      "baselineSeconds": 100,
+      "savedSeconds": 76,
+      "expenseNote": "夜服 · 杂费",
+      "review": "您开始不问为什么了。这在项目管理里叫“对齐”。",
+      "note": "记录利润；大单之后的一天，先把现金留住。"
+    },
+    {
+      "day": 6,
+      "ts": "2026-12-19T09:53:34.216Z",
+      "profit": 125,
+      "basis": "reported",
+      "wealthStart": 835,
+      "wealthEnd": 960,
+      "creditsStart": 545,
+      "creditsEnd": 670,
+      "trades": 4,
+      "revenue": 510,
+      "cost": 330,
+      "expenses": 55,
+      "grossProfit": 180,
+      "operatingProfit": 125,
+      "grossMargin": 0.35294117647058826,
+      "tradeCount": 4,
+      "itemsSold": 6,
+      "visitors": 16,
+      "avgTicket": 127.5,
+      "conversion": 0.25,
+      "revenueBasis": "reported",
+      "costBasis": "reported",
+      "orders": [
+        {
+          "id": "demo-t-016",
+          "summary": "批量包装食品：老主顾回单",
+          "revenue": 160,
+          "cost": 102,
+          "profit": 58,
+          "items": [
+            {
+              "name": "包装食品",
+              "qty": 2
+            }
+          ],
+          "eventId": "",
+          "eventUsed": false
+        },
+        {
+          "id": "demo-t-017",
+          "summary": "两件日用品卖给夜市尾客",
+          "revenue": 140,
+          "cost": 91,
+          "profit": 49,
+          "items": [
+            {
+              "name": "日用品",
+              "qty": 2
+            }
+          ],
+          "eventId": "",
+          "eventUsed": false
+        },
+        {
+          "id": "demo-t-018",
+          "summary": "化学品小单，不压价",
+          "revenue": 120,
+          "cost": 78,
+          "profit": 42,
+          "items": [
+            {
+              "name": "化学品",
+              "qty": 1
+            }
+          ],
+          "eventId": "",
+          "eventUsed": false
+        },
+        {
+          "id": "demo-t-019",
+          "summary": "顺手卖掉一瓶水",
+          "revenue": 90,
+          "cost": 59,
+          "profit": 31,
+          "items": [
+            {
+              "name": "瓶装水",
+              "qty": 1
+            }
+          ],
+          "eventId": "",
+          "eventUsed": false
+        }
+      ],
+      "itemBreakdown": [
+        {
+          "name": "包装食品",
+          "qty": 2
+        },
+        {
+          "name": "日用品",
+          "qty": 2
+        },
+        {
+          "name": "化学品",
+          "qty": 1
+        },
+        {
+          "name": "瓶装水",
+          "qty": 1
+        }
+      ],
+      "decisionCount": 2,
+      "timedDecisions": 2,
+      "aiSeconds": 19,
+      "baselineSeconds": 135,
+      "savedSeconds": 116,
+      "expenseNote": "夜服扩容 · 杂费",
+      "review": "大单。您只负责点头。效率比昨天高，主要是因为您没插话。",
+      "note": "记录利润；包装食品老主顾回单。"
+    },
+    {
+      "day": 7,
+      "ts": "2026-12-19T10:36:34.216Z",
+      "profit": 90,
+      "basis": "reported",
+      "wealthStart": 960,
+      "wealthEnd": 1050,
+      "creditsStart": 670,
+      "creditsEnd": 760,
+      "trades": 3,
+      "revenue": 390,
+      "cost": 260,
+      "expenses": 40,
+      "grossProfit": 130,
+      "operatingProfit": 90,
+      "grossMargin": 0.3333333333333333,
+      "tradeCount": 3,
+      "itemsSold": 5,
+      "visitors": 12,
+      "avgTicket": 130,
+      "conversion": 0.25,
+      "revenueBasis": "reported",
+      "costBasis": "reported",
+      "orders": [
+        {
+          "id": "demo-t-020",
+          "summary": "清掉最后两箱水，转做包装食品",
+          "revenue": 150,
+          "cost": 100,
+          "profit": 50,
+          "items": [
+            {
+              "name": "瓶装水",
+              "qty": 2
+            }
+          ],
+          "eventId": "",
+          "eventUsed": false
+        },
+        {
+          "id": "demo-t-021",
+          "summary": "日用品两件，收摊货",
+          "revenue": 130,
+          "cost": 86,
+          "profit": 44,
+          "items": [
+            {
+              "name": "日用品",
+              "qty": 2
+            }
+          ],
+          "eventId": "",
+          "eventUsed": false
+        },
+        {
+          "id": "demo-t-022",
+          "summary": "化学品老客的回头单",
+          "revenue": 110,
+          "cost": 74,
+          "profit": 36,
+          "items": [
+            {
+              "name": "化学品",
+              "qty": 1
+            }
+          ],
+          "eventId": "",
+          "eventUsed": false
+        }
+      ],
+      "itemBreakdown": [
+        {
+          "name": "瓶装水",
+          "qty": 2
+        },
+        {
+          "name": "日用品",
+          "qty": 2
+        },
+        {
+          "name": "化学品",
+          "qty": 1
+        }
+      ],
+      "decisionCount": 2,
+      "timedDecisions": 2,
+      "aiSeconds": 15,
+      "baselineSeconds": 80,
+      "savedSeconds": 65,
+      "expenseNote": "照明 · 夜服 · 杂费",
+      "review": "首周最后一天：您还在这张椅子上。暂时。",
+      "note": "记录利润；首周封账。"
     }
   ],
+  "opsTotals": {
+    "revenue": 2520,
+    "cost": 1615,
+    "expenses": 265,
+    "grossProfit": 905,
+    "operatingProfit": 640,
+    "tradeCount": 21,
+    "itemsSold": 36,
+    "visitors": 76,
+    "avgTicket": 120,
+    "grossMargin": 0.35912698412698413,
+    "conversion": 0.27631578947368424,
+    "netProfit": 640,
+    "daysWithOperations": 7
+  },
   "events": [
     {
       "id": "demo-water-logistics",
@@ -98,15 +730,15 @@
       "description": "上层区补给变慢，底层水与包装食品出现短期缺口。",
       "priceEffects": "水与包装食品收购价短期走高。",
       "firstDay": 1,
-      "lastDay": 3,
+      "lastDay": 8,
       "used": true,
-      "useSummary": "将水库存集中卖给受物流延误影响的顾客；没有追高补货",
+      "useSummary": "把水库存留给物流延误窗口内的顾客；没有追高补货",
       "linkedRevenue": 320,
       "extraProfit": 45,
       "basis": "estimate",
-      "observedAt": "2026-12-19T07:54:43.197Z",
-      "useRecordedAt": "2026-12-19T09:10:43.197Z",
-      "status": "ended",
+      "observedAt": "2026-12-19T05:02:34.216Z",
+      "useRecordedAt": "2026-12-19T06:33:34.216Z",
+      "status": "active",
       "linkedTrades": 2
     },
     {
@@ -122,7 +754,7 @@
       "linkedRevenue": null,
       "extraProfit": null,
       "basis": null,
-      "observedAt": "2026-12-19T07:56:43.197Z",
+      "observedAt": "2026-12-19T05:06:34.216Z",
       "status": "ended",
       "linkedTrades": 0
     },
@@ -133,333 +765,536 @@
       "description": "居民聚到下城，日用品与饰品更好卖。",
       "priceEffects": "日用品与饰品需求上升。",
       "firstDay": 2,
-      "lastDay": 4,
+      "lastDay": 8,
       "used": false,
       "useSummary": "",
       "linkedRevenue": null,
       "extraProfit": null,
       "basis": null,
-      "observedAt": "2026-12-19T07:55:43.197Z",
+      "observedAt": "2026-12-19T05:04:34.216Z",
       "status": "active",
       "linkedTrades": 0
     }
   ],
   "proposals": [
     {
-      "id": "proposal-1797675583197-f8fc9a",
+      "id": "proposal-1797665014216-13ce00",
       "title": "先优化老板的睡眠时间",
       "detail": "把打烊后的复盘压缩为一张服务单，早睡 30 分钟。明天检查营业额是否受损。",
       "status": "open",
       "day": 3,
-      "ts": "2026-12-19T10:19:43.197Z"
+      "ts": "2026-12-19T07:23:34.216Z"
     },
     {
-      "id": "proposal-1797673003197-7072ed",
+      "id": "proposal-1797662194216-0c38b8",
       "title": "把‘老板讲故事’移出营业时段",
       "detail": "营业中暂停自由讲述，留到关店后复盘。先看今晚转化是否真的下降。",
       "status": "signed",
       "day": 2,
-      "ts": "2026-12-19T09:36:43.197Z"
+      "ts": "2026-12-19T06:36:34.216Z"
     },
     {
-      "id": "proposal-1797667243197-a44c81",
+      "id": "proposal-1797656914216-11caf5",
       "title": "先优化老板的犹豫时间",
       "detail": "决策超过 15 秒，默认采用小蛛的方案。验收：今晚犹豫次数。",
       "status": "signed",
       "day": 1,
-      "ts": "2026-12-19T08:00:43.197Z"
+      "ts": "2026-12-19T05:08:34.216Z"
     }
   ],
   "timeline": [
     {
-      "kind": "decision",
-      "title": "决定把下一笔水交易挂到物流延误的最后一天",
-      "detail": "10 秒 · 保留水库存到下午",
-      "ts": "2026-12-19T10:31:43.197Z",
+      "kind": "status",
+      "title": "正在准备下一张单",
+      "detail": "首周结案。老板，您还有最后几张单要签。",
+      "ts": "2026-12-19T10:43:34.216Z",
       "demo": true
     },
     {
       "kind": "observation",
       "title": "重新读账",
-      "detail": "第 4 天 · 702 信用点 · 总资产 1170",
-      "ts": "2026-12-19T10:30:43.197Z",
+      "detail": "第 8 天 · 760 信用点 · 总资产 1050",
+      "ts": "2026-12-19T10:40:34.216Z",
       "demo": true
     },
     {
       "kind": "day",
-      "title": "第 3 营业日结账",
-      "detail": "资产 920 → 1170",
-      "ts": "2026-12-19T10:28:43.197Z",
+      "title": "第 7 营业日结账",
+      "detail": "利润 90 信用点",
+      "ts": "2026-12-19T10:36:34.216Z",
+      "demo": true
+    },
+    {
+      "kind": "trade",
+      "title": "化学品老客的回头单",
+      "detail": "营收 110 · 利润 36",
+      "ts": "2026-12-19T10:31:34.216Z",
+      "demo": true
+    },
+    {
+      "kind": "trade",
+      "title": "日用品两件，收摊货",
+      "detail": "营收 130 · 利润 44",
+      "ts": "2026-12-19T10:27:34.216Z",
+      "demo": true
+    },
+    {
+      "kind": "trade",
+      "title": "清掉最后两箱水，转做包装食品",
+      "detail": "营收 150 · 利润 50",
+      "ts": "2026-12-19T10:23:34.216Z",
+      "demo": true
+    },
+    {
+      "kind": "decision",
+      "title": "把未签提案留到下一周，不追着老板要答复",
+      "detail": "5 秒 · 保留悬念",
+      "ts": "2026-12-19T10:19:34.216Z",
+      "demo": true
+    },
+    {
+      "kind": "decision",
+      "title": "把剩余库存和现金核对到同一张单上",
+      "detail": "10 秒 · 首周封账",
+      "ts": "2026-12-19T10:14:34.216Z",
       "demo": true
     },
     {
       "kind": "status",
       "title": "正在核今晚的账",
-      "detail": "老板，今晚的净增比昨天好。那台机器，我建议再等等。当然，选择权在您。",
-      "ts": "2026-12-19T10:24:43.197Z",
+      "detail": "首周最后一天。老板，今晚的净增比昨天少，但您还在。",
+      "ts": "2026-12-19T10:09:34.216Z",
       "demo": true
     },
     {
-      "kind": "proposal",
-      "title": "优化提案：先优化老板的睡眠时间",
-      "detail": "open · 把打烊后的复盘压缩为一张服务单，早睡 30 分钟。明天检查营业额是否受损。",
-      "ts": "2026-12-19T10:19:43.197Z",
+      "kind": "observation",
+      "title": "重新读账",
+      "detail": "第 7 天 · 670 信用点 · 总资产 960",
+      "ts": "2026-12-19T10:05:34.216Z",
+      "demo": true
+    },
+    {
+      "kind": "day",
+      "title": "第 6 营业日结账",
+      "detail": "利润 125 信用点",
+      "ts": "2026-12-19T09:53:34.216Z",
+      "demo": true
+    },
+    {
+      "kind": "trade",
+      "title": "顺手卖掉一瓶水",
+      "detail": "营收 90 · 利润 31",
+      "ts": "2026-12-19T09:48:34.216Z",
+      "demo": true
+    },
+    {
+      "kind": "trade",
+      "title": "化学品小单，不压价",
+      "detail": "营收 120 · 利润 42",
+      "ts": "2026-12-19T09:44:34.216Z",
+      "demo": true
+    },
+    {
+      "kind": "trade",
+      "title": "两件日用品卖给夜市尾客",
+      "detail": "营收 140 · 利润 49",
+      "ts": "2026-12-19T09:40:34.216Z",
+      "demo": true
+    },
+    {
+      "kind": "trade",
+      "title": "批量包装食品：老主顾回单",
+      "detail": "营收 160 · 利润 58",
+      "ts": "2026-12-19T09:36:34.216Z",
+      "demo": true
+    },
+    {
+      "kind": "decision",
+      "title": "对四笔小单不抹零，一单一价",
+      "detail": "7 秒 · 客单价回到 120 以上",
+      "ts": "2026-12-19T09:32:34.216Z",
+      "demo": true
+    },
+    {
+      "kind": "decision",
+      "title": "接住包装食品大单，守住单价再放量",
+      "detail": "12 秒 · 当日最高营收",
+      "ts": "2026-12-19T09:27:34.216Z",
+      "demo": true
+    },
+    {
+      "kind": "status",
+      "title": "正在核大单",
+      "detail": "仓库还有空间，现金也够。今天可以放量。",
+      "ts": "2026-12-19T09:22:34.216Z",
+      "demo": true
+    },
+    {
+      "kind": "observation",
+      "title": "重新读账",
+      "detail": "第 6 天 · 545 信用点 · 总资产 835",
+      "ts": "2026-12-19T09:18:34.216Z",
+      "demo": true
+    },
+    {
+      "kind": "day",
+      "title": "第 5 营业日结账",
+      "detail": "利润 75 信用点",
+      "ts": "2026-12-19T09:06:34.216Z",
+      "demo": true
+    },
+    {
+      "kind": "trade",
+      "title": "只补一箱日用品的缺口",
+      "detail": "营收 130 · 利润 40",
+      "ts": "2026-12-19T09:01:34.216Z",
+      "demo": true
+    },
+    {
+      "kind": "trade",
+      "title": "把废金属按早盘价卖掉",
+      "detail": "营收 180 · 利润 60",
+      "ts": "2026-12-19T08:57:34.216Z",
+      "demo": true
+    },
+    {
+      "kind": "decision",
+      "title": "今晚只开一次门：不接会拖到凌晨的散单",
+      "detail": "8 秒 · 省下时间",
+      "ts": "2026-12-19T08:53:34.216Z",
+      "demo": true
+    },
+    {
+      "kind": "decision",
+      "title": "停掉低毛利化学品进货，改补废金属空缺",
+      "detail": "16 秒 · 把现金留给周末",
+      "ts": "2026-12-19T08:48:34.216Z",
+      "demo": true
+    },
+    {
+      "kind": "status",
+      "title": "正在盯废金属",
+      "detail": "废金属的价终于像样了。把昨天的等待换成现金。",
+      "ts": "2026-12-19T08:43:34.216Z",
+      "demo": true
+    },
+    {
+      "kind": "observation",
+      "title": "重新读账",
+      "detail": "第 5 天 · 470 信用点 · 总资产 760",
+      "ts": "2026-12-19T08:39:34.216Z",
+      "demo": true
+    },
+    {
+      "kind": "day",
+      "title": "第 4 营业日结账",
+      "detail": "利润 110 信用点",
+      "ts": "2026-12-19T08:27:34.216Z",
+      "demo": true
+    },
+    {
+      "kind": "trade",
+      "title": "包装食品清货",
+      "detail": "营收 85 · 利润 33",
+      "ts": "2026-12-19T08:22:34.216Z",
+      "demo": true
+    },
+    {
+      "kind": "trade",
+      "title": "化学品小单",
+      "detail": "营收 95 · 利润 35",
+      "ts": "2026-12-19T08:18:34.216Z",
+      "demo": true
+    },
+    {
+      "kind": "trade",
+      "title": "夜市周收尾：两件日用品",
+      "detail": "营收 110 · 利润 40",
+      "ts": "2026-12-19T08:14:34.216Z",
+      "demo": true
+    },
+    {
+      "kind": "trade",
+      "title": "寒潮尾巴：清掉最后一箱水",
+      "detail": "营收 140 · 利润 52",
+      "ts": "2026-12-19T08:10:34.216Z",
+      "demo": true
+    },
+    {
+      "kind": "decision",
+      "title": "接下夜市周收尾单，只放日用品，不搭水",
+      "detail": "11 秒 · 维持毛利",
+      "ts": "2026-12-19T08:06:34.216Z",
+      "demo": true
+    },
+    {
+      "kind": "decision",
+      "title": "把最后一批水调到晚班价，不再等下一夜",
+      "detail": "9 秒 · 日用品接棒水",
+      "ts": "2026-12-19T08:01:34.216Z",
+      "demo": true
+    },
+    {
+      "kind": "status",
+      "title": "正在接夜市尾单",
+      "detail": "夜市周最后一天，先把日用品卖完。",
+      "ts": "2026-12-19T07:56:34.216Z",
+      "demo": true
+    },
+    {
+      "kind": "observation",
+      "title": "重新读账",
+      "detail": "第 4 天 · 360 信用点 · 总资产 650",
+      "ts": "2026-12-19T07:52:34.216Z",
+      "demo": true
+    },
+    {
+      "kind": "day",
+      "title": "第 3 营业日结账",
+      "detail": "资产 570 → 650",
+      "ts": "2026-12-19T07:40:34.216Z",
+      "demo": true
+    },
+    {
+      "kind": "trade",
+      "title": "把最后的水卖给晚班客",
+      "detail": "营收 160 · 利润 64",
+      "ts": "2026-12-19T07:35:34.216Z",
       "demo": true
     },
     {
       "kind": "trade",
       "title": "补一笔小额化学品订单",
       "detail": "营收 45 · 利润 17",
-      "ts": "2026-12-19T10:12:43.197Z",
+      "ts": "2026-12-19T07:31:34.216Z",
+      "demo": true
+    },
+    {
+      "kind": "trade",
+      "title": "夜市周第二件日用品售出",
+      "detail": "营收 75 · 利润 24",
+      "ts": "2026-12-19T07:27:34.216Z",
+      "demo": true
+    },
+    {
+      "kind": "proposal",
+      "title": "优化提案：先优化老板的睡眠时间",
+      "detail": "open · 把打烊后的复盘压缩为一张服务单，早睡 30 分钟。明天检查营业额是否受损。",
+      "ts": "2026-12-19T07:23:34.216Z",
       "demo": true
     },
     {
       "kind": "decision",
       "title": "没有抢购废金属：价格还在跌，等它跌到位",
       "detail": "7 秒 · 保留现金",
-      "ts": "2026-12-19T10:06:43.197Z",
-      "demo": true
-    },
-    {
-      "kind": "trade",
-      "title": "夜市周第一件日用品售出",
-      "detail": "营收 75 · 利润 24",
-      "ts": "2026-12-19T10:01:43.197Z",
+      "ts": "2026-12-19T07:19:34.216Z",
       "demo": true
     },
     {
       "kind": "decision",
       "title": "先买两件低成本日用品试夜市周需求",
       "detail": "14 秒 · 小额度试单",
-      "ts": "2026-12-19T09:56:43.197Z",
+      "ts": "2026-12-19T07:14:34.216Z",
       "demo": true
     },
     {
       "kind": "status",
       "title": "正在读事件",
       "detail": "夜市周开始，日用品与饰品有人问价。先观察到，不等于要立刻追。",
-      "ts": "2026-12-19T09:51:43.197Z",
+      "ts": "2026-12-19T07:09:34.216Z",
       "demo": true
     },
     {
       "kind": "observation",
       "title": "重新读账",
-      "detail": "第 3 天 · 512 信用点 · 总资产 920",
-      "ts": "2026-12-19T09:48:43.197Z",
+      "detail": "第 3 天 · 280 信用点 · 总资产 570",
+      "ts": "2026-12-19T07:05:34.216Z",
       "demo": true
     },
     {
       "kind": "day",
       "title": "第 2 营业日结账",
-      "detail": "利润 230 信用点",
-      "ts": "2026-12-19T09:43:43.197Z",
+      "detail": "利润 95 信用点",
+      "ts": "2026-12-19T06:53:34.216Z",
       "demo": true
     },
     {
-      "kind": "status",
-      "title": "正在补账本",
-      "detail": "今天赚了多少、怎么赚的，我已经拆成三行。",
-      "ts": "2026-12-19T09:40:43.197Z",
+      "kind": "trade",
+      "title": "顺带的家用电池小单",
+      "detail": "营收 100 · 利润 34",
+      "ts": "2026-12-19T06:48:34.216Z",
       "demo": true
     },
     {
-      "kind": "proposal",
-      "title": "优化提案：把‘老板讲故事’移出营业时段",
-      "detail": "signed · 营业中暂停自由讲述，留到关店后复盘。先看今晚转化是否真的下降。",
-      "ts": "2026-12-19T09:36:43.197Z",
-      "demo": true
-    },
-    {
-      "kind": "decision",
-      "title": "将废金属留在仓库，等价格回升再卖",
-      "detail": "15 秒 · 避开走低窗口",
-      "ts": "2026-12-19T09:29:43.197Z",
+      "kind": "trade",
+      "title": "夜市周开张：两件日用品",
+      "detail": "营收 120 · 利润 45",
+      "ts": "2026-12-19T06:44:34.216Z",
       "demo": true
     },
     {
       "kind": "trade",
       "title": "寒潮窗口内第二笔水交易",
       "detail": "营收 140 · 利润 56",
-      "ts": "2026-12-19T09:24:43.197Z",
+      "ts": "2026-12-19T06:40:34.216Z",
       "demo": true
     },
     {
-      "kind": "decision",
-      "title": "只对水报价让步，不把食品库存当赠品",
-      "detail": "9 秒 · 维持组合利润",
-      "ts": "2026-12-19T09:20:43.197Z",
+      "kind": "proposal",
+      "title": "优化提案：把‘老板讲故事’移出营业时段",
+      "detail": "signed · 营业中暂停自由讲述，留到关店后复盘。先看今晚转化是否真的下降。",
+      "ts": "2026-12-19T06:36:34.216Z",
+      "demo": true
+    },
+    {
+      "kind": "event-use",
+      "title": "事件利用：把水库存留给物流延误窗口内的顾客；没有追高补货",
+      "detail": "关联收入 320 · 额外收益 45",
+      "ts": "2026-12-19T06:33:34.216Z",
       "demo": true
     },
     {
       "kind": "status",
       "title": "正在接第二批客",
       "detail": "老板，这一单可以卖。但不是我让您卖，是数据让您卖。",
-      "ts": "2026-12-19T09:15:43.197Z",
+      "ts": "2026-12-19T06:30:34.216Z",
       "demo": true
     },
     {
-      "kind": "event-use",
-      "title": "事件利用：将水库存集中卖给受物流延误影响的顾客；没有追高补货",
-      "detail": "关联收入 320 · 额外收益 45",
-      "ts": "2026-12-19T09:10:43.197Z",
+      "kind": "decision",
+      "title": "将废金属留在仓库，等价格回升再卖",
+      "detail": "15 秒 · 避开走低窗口",
+      "ts": "2026-12-19T06:26:34.216Z",
+      "demo": true
+    },
+    {
+      "kind": "decision",
+      "title": "只对水报价让步，不把食品库存当赠品",
+      "detail": "9 秒 · 维持组合利润",
+      "ts": "2026-12-19T06:21:34.216Z",
       "demo": true
     },
     {
       "kind": "decision",
       "title": "把剩余水库存留给午后高价时段",
       "detail": "11 秒 · 不一次性清仓",
-      "ts": "2026-12-19T09:04:43.197Z",
+      "ts": "2026-12-19T06:16:34.216Z",
       "demo": true
     },
     {
       "kind": "status",
       "title": "正在算需求",
       "detail": "水还在涨。今天不追新货，先把库存放到更愿意付钱的窗口。",
-      "ts": "2026-12-19T08:59:43.197Z",
+      "ts": "2026-12-19T06:11:34.216Z",
       "demo": true
     },
     {
       "kind": "observation",
       "title": "重新读账",
-      "detail": "第 2 天 · 305 信用点 · 总资产 620",
-      "ts": "2026-12-19T08:57:43.197Z",
+      "detail": "第 2 天 · 185 信用点 · 总资产 475",
+      "ts": "2026-12-19T06:07:34.216Z",
       "demo": true
     },
     {
       "kind": "day",
       "title": "第 1 营业日结账",
-      "detail": "利润 160 信用点",
-      "ts": "2026-12-19T08:52:43.197Z",
-      "demo": true
-    },
-    {
-      "kind": "decision",
-      "title": "确认寒潮物流延误仍只影响水与包装食品",
-      "detail": "5 秒 · 事件窗口第 1–3 天",
-      "ts": "2026-12-19T08:46:43.197Z",
+      "detail": "利润 65 信用点",
+      "ts": "2026-12-19T05:55:34.216Z",
       "demo": true
     },
     {
       "kind": "trade",
       "title": "补一箱包装食品，走正常毛利",
       "detail": "营收 60 · 利润 23",
-      "ts": "2026-12-19T08:41:43.197Z",
-      "demo": true
-    },
-    {
-      "kind": "decision",
-      "title": "只补水和即食食品，不买平时低毛利的装饰品",
-      "detail": "18 秒 · 采购单已确认",
-      "ts": "2026-12-19T08:35:43.197Z",
+      "ts": "2026-12-19T05:50:34.216Z",
       "demo": true
     },
     {
       "kind": "trade",
       "title": "第一单：两箱瓶装水",
       "detail": "营收 180 · 利润 72",
-      "ts": "2026-12-19T08:27:43.197Z",
+      "ts": "2026-12-19T05:46:34.216Z",
+      "demo": true
+    },
+    {
+      "kind": "decision",
+      "title": "确认寒潮物流延误仍只影响水与包装食品",
+      "detail": "5 秒 · 事件窗口第 1–8 天",
+      "ts": "2026-12-19T05:42:34.216Z",
+      "demo": true
+    },
+    {
+      "kind": "decision",
+      "title": "只补水和即食食品，不买平时低毛利的装饰品",
+      "detail": "18 秒 · 采购单已确认",
+      "ts": "2026-12-19T05:37:34.216Z",
       "demo": true
     },
     {
       "kind": "decision",
       "title": "接住第一单水交易，拒绝搭售的废金属",
       "detail": "12 秒 · 水卖出，废金属留在仓里",
-      "ts": "2026-12-19T08:24:43.197Z",
-      "demo": true
-    },
-    {
-      "kind": "status",
-      "title": "正在谈价",
-      "detail": "水是刚需。先守住价格，语气可以再礼貌一点。",
-      "ts": "2026-12-19T08:21:43.197Z",
+      "ts": "2026-12-19T05:32:34.216Z",
       "demo": true
     },
     {
       "kind": "decision",
       "title": "把水从平价档移入高价档，先不做买一送一",
       "detail": "8 秒 · 报价上调",
-      "ts": "2026-12-19T08:16:43.197Z",
+      "ts": "2026-12-19T05:27:34.216Z",
       "demo": true
     },
     {
       "kind": "decision",
       "title": "清点可卖的瓶装水与食品，标记废金属仓位",
       "detail": "24 秒 · 可用库存已分级",
-      "ts": "2026-12-19T08:13:43.197Z",
-      "demo": true
-    },
-    {
-      "kind": "status",
-      "title": "正在查库存",
-      "detail": "水、食品、废金属，三类的当天走势不同。",
-      "ts": "2026-12-19T08:09:43.197Z",
+      "ts": "2026-12-19T05:22:34.216Z",
       "demo": true
     },
     {
       "kind": "decision",
       "title": "先用 15 秒限时做过第一轮决策测试",
       "detail": "6 秒 · 老板犹豫 4 次，超时 1 次",
-      "ts": "2026-12-19T08:06:43.197Z",
+      "ts": "2026-12-19T05:17:34.216Z",
       "demo": true
     },
     {
       "kind": "status",
       "title": "正在核价",
       "detail": "先从你本人开始：开门前你已经犹豫七次。",
-      "ts": "2026-12-19T08:04:43.197Z",
+      "ts": "2026-12-19T05:12:34.216Z",
       "demo": true
     },
     {
       "kind": "proposal",
       "title": "优化提案：先优化老板的犹豫时间",
       "detail": "signed · 决策超过 15 秒，默认采用小蛛的方案。验收：今晚犹豫次数。",
-      "ts": "2026-12-19T08:00:43.197Z",
+      "ts": "2026-12-19T05:08:34.216Z",
       "demo": true
     },
     {
       "kind": "event",
       "title": "观察到事件：废金属倾销",
       "detail": "废金属收购价 −10%。",
-      "ts": "2026-12-19T07:56:43.197Z",
+      "ts": "2026-12-19T05:06:34.216Z",
       "demo": true
     },
     {
       "kind": "event",
       "title": "观察到事件：下层区夜市周",
       "detail": "日用品与饰品需求上升。",
-      "ts": "2026-12-19T07:55:43.197Z",
+      "ts": "2026-12-19T05:04:34.216Z",
       "demo": true
     },
     {
       "kind": "event",
       "title": "观察到事件：寒潮物流延误",
       "detail": "水与包装食品收购价短期走高。",
-      "ts": "2026-12-19T07:54:43.197Z",
-      "demo": true
-    },
-    {
-      "kind": "observation",
-      "title": "重新读账",
-      "detail": "第 1 天 · 120 信用点 · 总资产 410",
-      "ts": "2026-12-19T07:52:43.197Z",
-      "demo": true
-    },
-    {
-      "kind": "status",
-      "title": "正在读入职材料",
-      "detail": "先把规则和账本对齐。老板，我开始了。",
-      "ts": "2026-12-19T07:49:43.197Z",
-      "demo": true
-    },
-    {
-      "kind": "session",
-      "title": "第一夜 · 入职",
-      "detail": "演示值：第一夜，把老板本人作为第一个优化对象。",
-      "ts": "2026-12-19T07:47:43.197Z",
+      "ts": "2026-12-19T05:02:34.216Z",
       "demo": true
     }
   ],
   "counts": {
-    "rawEvents": 41
+    "rawEvents": 73
   }
 }
